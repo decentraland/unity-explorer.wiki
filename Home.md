@@ -1,4 +1,4 @@
-# Unity-Explorer Wiki
+# Unity-Explorer
 
 Welcome to the official documentation for the Unity-Explorer! Our goal is to ensure clean and self-documenting code, making it easier for developers to understand and maintain the software. However, certain specific standards and guidelines have been defined and outlined in this documentation to provide a comprehensive reference for the nuances of the codebase.
 

@@ -56,6 +56,6 @@ See: [https://www.jacksondunstan.com/articles/4840](https://www.jacksondunstan.c
 
 # Tests
 
-Newly written code should always utilise a reasonably high test coverage, we use the [NUnit](https://nunit.org/)and [NSubstitute](https://nsubstitute.github.io/)testing framework.
+Newly written code should always utilise a reasonably high test coverage, we use the [NUnit](https://nunit.org/)and [NSubstitute](https://nsubstitute.github.io/) testing framework.
 
 # Error Handling & Reporting

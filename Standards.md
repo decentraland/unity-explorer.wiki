@@ -37,9 +37,11 @@ Instead, use StringBuilder or string.Format for efficient string concatenation a
 
 If your code uses objects that implement the IDisposable interface (e.g., FileStream, Texture2D), ensure proper disposal.
 Call Dispose() or use the "using" statement to release unmanaged resources promptly.
-Profile and Optimize:
 
-### Always profile your code to identify memory allocation hotspots and optimize them.
+
+### Profile and Optimize
+
+Always profile your code to identify memory allocation hotspots and optimize them.
 
 Unity provides profiling tools like the Unity Profiler to help you identify performance bottlenecks and memory issues.
 

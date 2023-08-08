@@ -8,7 +8,7 @@ Systems **can** contain temporary collections used for data aggregation: take a 
 
 Systems **can't** contain a state. All states should be written and stored in `ECS` Worlds.
 
-## How to construct:
+## How to construct
 Systems should have an `internal` constructor, it clearly indicates that we can't instantiate the system directly but are obliged to use `ArchSystemsWorldBuilder`.
 
 Systems may accept shared dependencies in the `.ctor` such as:

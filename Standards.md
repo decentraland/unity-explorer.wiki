@@ -75,7 +75,7 @@ Unity provides profiling tools like the Unity Profiler to help you identify perf
 ##  Use the Unity Memory Profiler:
 Utilize the Unity Memory Profiler to analyze and optimize memory allocations.
 
-###   Do not use LINQ, it allocates too much memory.
+### Do not use LINQ, it allocates too much memory.
 
 See: [https://www.jacksondunstan.com/articles/4840](https://www.jacksondunstan.com/articles/4840)
 

@@ -23,6 +23,8 @@ Every system should be inherited from `BaseUnityLoopSystem`: it provides common 
 Every system should execute a limited scope of responsibilities. It should be reflected in its name.
 There is no strict rule of how many queries it should have but if it grows beyond **200** lines of code consider splitting it into `static` counterparts.
 
+Normally, every feature is represented by multiple systems that are bound by a certain execution order.
+
 ## Distribute in groups
 Decide in which Game Loop moment ([`SystemGroup`](https://github.com/mikhail-dcl/Arch.SystemGroups#system-groups)) it will be executed. It purely depends on the system's designation, e.g.:
 - Physics manipulation should happen in `PhysicsSystemGroup`
@@ -38,6 +40,8 @@ There are three ways of writing queries:
 3. `World.Query` is the least preferred way of doing things as it uses `delegates` and can lead to `closures` unintentionally. 
 
 ## Performance Implication
+`System`'s `Update` should be allocation-free. In order to ensure this consider profiling before sending a feature for review.
+
 When you define a system that operates in a scene context (not a global world) there will be as many instances of this system as worlds are loaded. Thus its `Update` may be executed many times in the same frame. You should keep the logic as simple as possible so every step of the system takes negligible time.
 
 Every `query` produces an overhead. Try avoiding introducing multiple queries in the same system with the same filter. Invoke several different methods from one handler instead. 
@@ -92,3 +96,9 @@ In `Tests` you can create systems directly by calling a constructor. Consider ex
    - Textures
    - Any other data from web requests
 - You may have as many `AssetPromise`s as needed and store them in a `component` or add them to an `entity` directly. Keep in mind it's a value type as well so whatever you do, ensure you operate with it by `ref`, otherwise the state won't be reflected.
+
+## Singletons
+- Some components can be natural singletons (e.g. `PhysicsTickComponent`): in our case, it means they exist in a single instance per `World`
+- They are created by systems in `ctor` or in `Initialize`
+- Then they can be used in `Update` by other systems
+- Instead of making a query every time such a component is needed consider caching it and save into a `SingleInstanceEntity` field

@@ -46,6 +46,10 @@ String concatenation using the "+" operator can create multiple intermediate str
 Instead, use `StringBuilder` or `string.Format` for efficient string concatenation and formatting. Avoid any string manipulation in hot paths.
 If it is expected that `StringBuilder` will be used frequently cache it, clear and then reuse it.
 
+### Do not use LINQ, it allocates too much memory.
+
+See: [https://www.jacksondunstan.com/articles/4840](https://www.jacksondunstan.com/articles/4840)
+
 ## Be Mindful of [Lambdas](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions)/Delegates overhead
 Avoid unintentional variable captures: every time you invoke a function with such a delegate a new instance of a class is created by the compiler leading to the temporary allocation.
 
@@ -74,10 +78,6 @@ Unity provides profiling tools like the Unity Profiler to help you identify perf
 
 ##  Use the Unity Memory Profiler:
 Utilize the Unity Memory Profiler to analyze and optimize memory allocations.
-
-### Do not use LINQ, it allocates too much memory.
-
-See: [https://www.jacksondunstan.com/articles/4840](https://www.jacksondunstan.com/articles/4840)
 
 # Performance
 

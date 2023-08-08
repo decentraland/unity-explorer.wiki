@@ -43,7 +43,7 @@ Refer to [[ Design guidelines | how-to#design-systems ]] for development practic
 We are using a [separate library](https://github.com/mikhail-dcl/Arch.SystemGroups) that automates systems creation and their dependencies resolution.
 
 ## Worlds
-A **world** is a collection of systems and entities. All worlds are:
+A **world** is a collection of systems and entities. All worlds:
 - are fully independent of each other, can't reference entities from other worlds
 - can be disposed in separation
 - may have a unique set of systems

@@ -91,3 +91,4 @@ In `Tests` you can create systems directly by calling a constructor. Consider ex
    - GLTF
    - Textures
    - Any other data from web requests
+- You may have as many `AssetPromise`s as needed and store them in a `component` or add them to an `entity` directly. Keep in mind it's a value type as well so whatever you do, ensure you operate with it by `ref`, otherwise the state won't be reflected.

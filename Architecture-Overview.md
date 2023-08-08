@@ -87,5 +87,6 @@ We should be very cautious in trying to implement more of them as the logic to k
 In order to benefit from an asynchronous resolution there is a concept of `Promises`:
 - It is represented by `AssetPromise<TAsset, TLoadingIntention>`
 - Each `Promise` is an entity
+- `Promise` is polled by a system each frame to check if it is resolved
 - Once `Promise` is consumed by the system that originated it, the `entity` is destroyed
 

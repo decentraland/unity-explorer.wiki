@@ -55,20 +55,25 @@ Avoid unintentional variable captures: every time you invoke a function with suc
 
 Use `static` keyword for a `lambda` or a `static` local function to explicitly indicate that there is no intention for capture: it will also help the compiler with caching a delegate so it will be instantiated only once.
 
-## Optimize Data Structures:
+## Optimize Data Structures
 
 Choose data structures that are efficient in terms of memory usage and access patterns.
 For example, use lists or arrays instead of dictionaries or hash sets when a key-value mapping is not required.
 
-## Use Structs for Small Data
-For small, simple data structures, consider using structs instead of classes.
-Structs are value types and are allocated on the stack, reducing memory overhead and GC pressure.
+> ⚠️ If you need to iterate over a considerable number of elements `List` and `Array` are the only good choices as they are contiguous memory regions and, thus, can be pre-loaded into the CPU cache as a single chunk. It's especially important if you perform this in a system's `Update`
+
+## Open your mind to `structures` preference
+Structs are value types and can be allocated on the stack in a short-living context, reducing memory overhead and GC pressure.
+In our environment where we try to minimize runtime allocations and, thus, pre-allocate as much as possible beforehand, it's vital to understand that `structures` are more lightweight than `classes`. All their shortcomings are easy to overcome, especially with the concept of `components` in ECS. 
+
+Familiarize yourself with [this article](https://medium.com/@norm.bryar/truly-leverage-c-structs-part-1-4a3f707c40ee). A lot of information about advantages, disadvantages, and the ways of solving them is given there: pay attention to `ref`, `ref readonly`, `in` as they enable avoiding expensive copying with ease.
 
 ## Dispose of Resources Properly:
 
 If your code uses objects that implement the IDisposable interface (e.g., `FileStream`, `Texture2D`, `UnityWebRequest`), ensure proper disposal.
 Call `Dispose()` or use the "using" statement to release unmanaged resources promptly.
 
+> ⚠️ Consider disposing of Unity's objects manually (if they implement `IDisposable` and were created explicitly), don't let `GC` do all the job. In some cases (proven with `UnityWebRequest`) objects left unattended will lead to native crashes on application exit.
 
 ## Profile and Optimize
 

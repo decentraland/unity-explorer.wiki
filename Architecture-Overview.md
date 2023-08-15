@@ -90,3 +90,51 @@ In order to benefit from an asynchronous resolution there is a concept of `Promi
 - `Promise` is polled by a system each frame to check if it is resolved
 - Once `Promise` is consumed by the system that originated it, the `entity` is destroyed
 
+# Dependencies management
+
+## Plugins System
+Each `IDCLPlugin` encapsulates its own unique dependencies that are not shared with other plugins. The responsibility of the plugin are:
+- instantiate any number of dependencies needed in a given scope
+- instantiate any number of `ECS` systems based on **shared dependencies**, **settings** provided by `Addressables`, and scoped **dependencies**.
+
+`IDCLPluginSettings` is a contract that should be implemented by all types of settings. Each type of `IDCLPluginSettings` represents a set of dependencies that belong exclusively to the context of the plugin. They may include:
+- Pure configuration values such as `int`, `float`, `string`, etc.
+- Addressable references to assets: [`AssetReferenceT<T>`](https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/AssetReferences.html). This way main assets are referenced: `Scriptable Objects`, `Material`, `Texture2D`, etc.
+- Components referenced on prefabs: `ComponentReference<TComponent>`. This way prefabs are referenced.
+
+`IAssetsProvisioner` is responsible to create an acquired instance (`ProvidedAsset<T>` or `ProvidedInstance<T>`) from the reference. They provide a capability of being disposed of [so the underlying reference counting mechanism](https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/MemoryManagement.html) is properly triggered. 
+
+It's strictly discouraged to reference assets directly (and, thus, create a strong reference): the idea is to keep the system fully dependent on `Addressables`, disconnect from the source assets come from, and prevent a widely known issue of asset duplication in memory.
+
+> ❗ There is no assumption made about where dependencies may come from: in the future we may consider distributing different versions of bundles from a remote server, thus, disconnecting binary distribution from upgradable/adjustable data.
+
+All `IDCLPluginSettings` are stored in `PluginSettingsContainer`: `[SerializeReference] internal List<IDCLPluginSettings> settings;`. The capability of adding them is provided by a custom editor script. Implementations must be `[Serializable]` so Unity is capable of storing them.
+
+if no settings are required `NoExposedPluginSettings` can be used to prevent contamination with empty classes.
+
+**There are two scopes with plugins:**
+- **Global**: corresponds to anything that exists in a single instance in a global world. E.g. camera, characters, comms, etc. Global plugins are not created for static scenes and testing purposes.
+
+  <img width="490" alt="Screenshot 2023-08-14 164048" src="https://github.com/decentraland/unity-explorer/assets/118179774/4333c6f8-89e9-4376-9ae7-6faf8ab6e818">
+
+- **World**: corresponds to everything else that exists per *scene* basis
+  
+  
+  <img width="490" alt="image" src="https://github.com/decentraland/unity-explorer/assets/118179774/5004501a-3c77-49f8-9e2a-ca2ea2426000">
+
+
+Plugins are *produced* within [**Containers**](#containers) and *initialized* from `DynamicSceneLoader` or `StaticSceneLauncher`.
+
+> ⚠️ It's mandatory for each plugin to initialize successfully; it's considered that no plugins are optional; thus, upon failure the client won't be launched and the related error will be logged.
+
+## Containers
+**Containers** are final classes that produce dependencies in a given context:
+- Created in a `static` manner
+- `StaticContainer` is the first class to create:
+   - It produces common dependencies needed for other **containers** and [**plugins**](#plugins-system)
+   - It produces **world** plugins.
+- `DynamicWorldContainer`
+   - is dependent on `StaticContainer`
+   - produces **global** plugins
+   - creates `RealmController` and `GlobalWorldFactory`
+- It's highly encouraged to break containers into smaller encapsulated pieces as the number of dependencies and contexts grows

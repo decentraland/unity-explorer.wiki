@@ -1,7 +1,66 @@
-# Concept
+# Abstract
+
+The SceneRuntime is responsible for running scenes that use SDK7.
+
+To allow that, we're using ClearScript which is a V8 Wrapper [(V8 is the most popular JavaScript Engine developed by Google)](https://v8.dev/).
+
+The JavaScript context starts evaluating the code in the [Init.js](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/StreamingAssets/Js/Init.js) to provide the following functionality:
+- require
+- console (logging)
+- fetch (not implemented yet)
+- websocket (not implemented yet)
+
+Then it evaluates the SDK7 Source Code from the User.
+
+![scene_runner](https://github.com/decentraland/unity-explorer/assets/12563266/3ebf5d2e-dc2f-45fc-bb3d-d17d5a2fb673)
+
+An SDK7 Scene exposes two methods that must be called from who manages the SceneRunner.
+- `onStart()`: called before the first frame.
+- `onUpdate(deltaTime)`: called once per frame.
+
+Then the Scene can call `require` to load [modules](#modules).
+
+# Modules
+_(aka Kernel API)_
+
+The modules are the exchange of data between the Explorer and the SDK7, to provide the functionality for the SDK7.
+Those modules are defined in the [protocol](https://github.com/decentraland/protocol/tree/main/proto/decentraland/kernel/apis).
+
+To load a module, the JavaScript code calls `require(moduleName)`.
+
+_Example: If a content creator wants to teleport the user that is running the scene, they can use the function `TeleportTo` from the `RestrictedActionsService` module. That function is part of the SDK7 and the Explorer must implement it and provide the functionality for it._
+
+## Engine API Implementation
+
+The Engine API is the main module where the [CRDT](#crdt) messages are exchanged between the Explorer and the Scene Runtime to sync the entities and components.
+
+## Going deep in `require(moduleName)` function
+
+The SDK7 scenes uses the `require` function for loading modules.
+
+![require](https://github.com/decentraland/unity-explorer/assets/12563266/ee301e7e-08a7-4066-a78b-12bae76ee81e)
+
+When an SDK7 scene calls require, the first entry point is [the Init.js](https://github.com/decentraland/unity-explorer/blob/2854a05f9a2b0264c2a8c248e70beff1a008abab/Explorer/Assets/StreamingAssets/Js/Init.js#L1-L22). There we can see that we call [UnityOpsApi.LoadAndEvaluateCode(moduleName)](https://github.com/decentraland/unity-explorer/blob/2854a05f9a2b0264c2a8c248e70beff1a008abab/Explorer/Assets/Scripts/SceneRuntime/Apis/UnityOpsApi.cs#L38-L52) that is calling the C# Implementation. That is evaluating the compiled V8 Code for that module, which is loaded [in the GetJsModuleDictionary](https://github.com/decentraland/unity-explorer/blob/2854a05f9a2b0264c2a8c248e70beff1a008abab/Explorer/Assets/Scripts/SceneRuntime/Factory/SceneRuntimeFactory.cs#L76-L92) and those JavaScript codes can be found [in the streaming assets javascript modules](https://github.com/decentraland/unity-explorer/tree/main/Explorer/Assets/StreamingAssets/Js/Modules).
+
+After the `require`, the scene can call the function for that module. The following diagram explains how it works using the `ReadFile` function from the `Runtime` Module
+
+![calling-module](https://github.com/decentraland/unity-explorer/assets/12563266/ac63bcd9-a626-44f2-ae56-7b7dda60ae94)
+
+## How to implement a module
+_(recommended to read [going deep in require](#going-deep-in-requiremodulename-function) before)_
+
+To implement a module, you need to:
+
+- Create the interface for it. [(Example)](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/Scripts/SceneRuntime/Apis/Modules/IEngineApi.cs)
+- Create the implementation of the Interface. [(Example)](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/Scripts/CrdtEcsBridge/Engine/EngineAPIImplementation.cs)
+- Create the wrapper (that is used by JavaScript). That uses the interface mentioned above. [(Example)](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/Scripts/SceneRuntime/Apis/Modules/EngineApiWrapper.cs)
+- Create the JavaScript Module. [(Example)](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/StreamingAssets/Js/Modules/EngineApi.js)
+- Adding the JavaScript Module to the list of the JS modules. [(here)](https://github.com/decentraland/unity-explorer/blob/2854a05f9a2b0264c2a8c248e70beff1a008abab/Explorer/Assets/Scripts/SceneRuntime/Factory/SceneRuntimeFactory.cs#L76-L92)
+- Register the module in the Scene Runtime Implementation. [(Example)](https://github.com/decentraland/unity-explorer/blob/13e6e830ab648e29c64bb97a6302282551fb1236/Explorer/Assets/Scripts/SceneRunner/SceneFactory.cs#L143-L154)
+
+# Implementation Flow
 
 <img width="1149" alt="image" src="https://github.com/decentraland/unity-explorer/assets/118179774/94efb171-74fe-453f-9cad-9d4bffc36545">
-
 
 Scene downloading is initiated from Unity's ECS systems. The downloading itself is performed via the usual `UnityWebRequest`. `ISceneFactory` is responsible for doing this in an `async` manner.
 `ISceneFactory` exposes additional overloads to create scenes from files for testing purposes.
@@ -53,4 +112,18 @@ We have [our own custom](https://github.com/decentraland/unity-explorer/tree/mai
 
 ## Synchronization with ECS
 
-## Engine API Implementation
+# SDK7 to SDK6 Adaptation Layer
+
+The Adaptation Layer is a bridge to adapt scenes from SDK6 to SDK7. Basically, it's an SDK7 Scene that implements SDK6. [You can see that project here](https://github.com/decentraland/sdk7-adaption-layer).
+
+## Injection Code
+
+In order to run the Adaptation Layer, the Explorer is required to inject the SDK7 Source Code when it tries to download an SDK6 Scene.
+
+We can see the difference in the following diagram:
+
+![adaptation_layer (1)](https://github.com/decentraland/unity-explorer/assets/12563266/38f539c5-16b8-4c8d-b5bc-56b9e533111d)
+
+Going a bit deep into how it works, the SDK7 Adaptation Layer loads the SDK6 Source Code of the Scene (using `RequireFile` from the `Runtime` Module), and then it evaluates it, and starts adapting the SDK6 behavior to SDK7.
+
+There is no need to take any other consideration of how the Adaptation Layer works after you load the SDK7 Adaptation Layer for the SDK6 Scene. The Explorer is running an SDK7 Scene like any other scene.

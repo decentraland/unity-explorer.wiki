@@ -127,3 +127,9 @@ We can see the difference in the following diagram:
 Going a bit deep into how it works, the SDK7 Adaptation Layer loads the SDK6 Source Code of the Scene (using `RequireFile` from the `Runtime` Module), and then it evaluates it, and starts adapting the SDK6 behavior to SDK7.
 
 There is no need to take any other consideration of how the Adaptation Layer works after you load the SDK7 Adaptation Layer for the SDK6 Scene. The Explorer is running an SDK7 Scene like any other scene.
+
+## Modifying SDK7 Adaptation Layer
+
+To change something in the SDK7 Adaptation Layer you need to go to [its repo](https://github.com/decentraland/sdk7-adaption-layer). You can debug it as an SDK7 Scene using the Unity Renderer Implementation.
+
+If you want to test it in the Explorer Alpha, you can build it using `npm run build` and copying the `index.js` that produces to the Streaming Assets, and loading it locally instead of the remote one changing [this code](https://github.com/decentraland/unity-explorer/blob/13e6e830ab648e29c64bb97a6302282551fb1236/Explorer/Assets/Scripts/SceneRunner/SceneFactory.cs#L128)

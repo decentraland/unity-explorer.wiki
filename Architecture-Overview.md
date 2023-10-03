@@ -93,12 +93,20 @@ In order to benefit from an asynchronous resolution there is a concept of `Promi
 # Dependencies management
 
 ## Plugins System
-Each `IDCLPlugin` encapsulates its own unique dependencies that are not shared with other plugins. The responsibility of the plugin are:
+Each `IDCLPlugin` encapsulates its own unique dependencies **that are not shared with other plugins** (if you need a shared dependency you should introduce it in a [container](#Containers)). The responsibility of the plugin are:
 - instantiate any number of dependencies needed in a given scope
-- instantiate any number of `ECS` systems based on **shared dependencies**, **settings** provided by `Addressables`, and scoped **dependencies**.
+- instantiate any number of `ECS` systems based on **shared dependencies**, **settings** provided by `Addressables`, and scoped **dependencies**:
+  - Inject into the real world scene
+  - Inject a subset of systems (as needed) into an empty scene (e.g. Textures Loading is not needed for Empty Scenes but Transform System are) 
 
-`IDCLPluginSettings` is a contract that should be implemented by all types of settings. Each type of `IDCLPluginSettings` represents a set of dependencies that belong exclusively to the context of the plugin. They may include:
-- Pure configuration values such as `int`, `float`, `string`, etc.
+
+Plugins are *produced* within [**Containers**](#containers) and *initialized* from `DynamicSceneLoader` or `StaticSceneLauncher`.
+
+### Plugin Settings
+Each plugin may have as many settings as needed, these settings are not shared between plugins and exist in the corresponding scope.
+
+`IDCLPluginSettings` is a contract that should be implemented by all types of setting, every type should be annotated with `Serializable` attribute. Each type of `IDCLPluginSettings` represents a set of dependencies that belong exclusively to the context of the plugin. They may include:
+- Pure configuration values such as `int`, `float`, `string`, etc. All fields/properties should be serializable by Unity.
 - Addressable references to assets: [`AssetReferenceT<T>`](https://docs.unity3d.com/Packages/com.unity.addressables@1.21/manual/AssetReferences.html). This way main assets are referenced: `Scriptable Objects`, `Material`, `Texture2D`, etc.
 - Components referenced on prefabs: `ComponentReference<TComponent>`. This way prefabs are referenced.
 
@@ -108,7 +116,7 @@ It's strictly discouraged to reference assets directly (and, thus, create a stro
 
 > ❗ There is no assumption made about where dependencies may come from: in the future we may consider distributing different versions of bundles from a remote server, thus, disconnecting binary distribution from upgradable/adjustable data.
 
-All `IDCLPluginSettings` are stored in `PluginSettingsContainer`: `[SerializeReference] internal List<IDCLPluginSettings> settings;`. The capability of adding them is provided by a custom editor script. Implementations must be `[Serializable]` so Unity is capable of storing them.
+All `IDCLPluginSettings` are stored in a single `Scriptable Object` `PluginSettingsContainer`, this capability is provided by reference serialization: `[SerializeReference] internal List<IDCLPluginSettings> settings;`. The capability of adding them is provided by a custom editor script. Implementations must be `[Serializable]` so Unity is capable of storing them.
 
 if no settings are required `NoExposedPluginSettings` can be used to prevent contamination with empty classes.
 
@@ -122,8 +130,7 @@ if no settings are required `NoExposedPluginSettings` can be used to prevent con
   
   <img width="490" alt="image" src="https://github.com/decentraland/unity-explorer/assets/118179774/5004501a-3c77-49f8-9e2a-ca2ea2426000">
 
-
-Plugins are *produced* within [**Containers**](#containers) and *initialized* from `DynamicSceneLoader` or `StaticSceneLauncher`.
+> You may have one `Global` and one `World` plugin which correspond to a single feature (logical) scope if such necessity arises. E.g. `Interaction Components` exist in two plugins as some systems should run in the Global world while others in the Scene World. 
 
 > ⚠️ It's mandatory for each plugin to initialize successfully; it's considered that no plugins are optional; thus, upon failure the client won't be launched and the related error will be logged.
 

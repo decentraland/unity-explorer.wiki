@@ -112,6 +112,18 @@ We have [our own custom](https://github.com/decentraland/unity-explorer/tree/mai
 
 ## Synchronization with ECS
 
+## Outgoing messages
+`Systems` have a capability to write and propagate messages to JavaScript scene. This communication enables JavaScript understand Player and Camera position, player input, etc.
+
+`Systems` should use `IECSToCRDTWriter` to `PUT`, `APPEND`, or `DELETE` components and entities according to the CRDT Protocol. Then these changes are propagated to the scene by `EngineAPIImplementation`.
+
+- Data should be binary serializable by `Protobuf` (most of the components) or custom logic (e.g. `SDKTransform`)
+- `Model` passed to `IECSToCRDTWriter` is not stored but directly serialized into a `byte` buffer. Thus, it's not necessary to pool `Messages`, you can have a single shared instance that is filled with data on demand, then serialized and reused.
+- `Byte` buffers are heavily amortized by pooling so this process can be counted as runtime allocation-free.
+- When this data is sent to the scene by `EngineApiImplementation` buffers are returned to the pool.
+- For `PUT` and `DELETE` messages it's assumed that a last message overrides previous one while they are not sent to the scene. **Keep in mind that you can write messages more frequently that the scene updates.** Thus, the scene will receive the most recent state on its next update.
+- You should be reasonable in writing messages, especially `APPEND` ones, to distant throttled scenes. Generally, you should limit it by the `bucket` the scene belongs to.
+
 # SDK7 to SDK6 Adaptation Layer
 
 The Adaptation Layer is a bridge to adapt scenes from SDK6 to SDK7. Basically, it's an SDK7 Scene that implements SDK6. [You can see that project here](https://github.com/decentraland/sdk7-adaption-layer).

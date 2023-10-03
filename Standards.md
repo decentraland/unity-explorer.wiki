@@ -55,6 +55,9 @@ Avoid unintentional variable captures: every time you invoke a function with suc
 
 Use `static` keyword for a `lambda` or a `static` local function to explicitly indicate that there is no intention for capture: it will also help the compiler with caching a delegate so it will be instantiated only once.
 
+## URLs handling
+TODO
+
 ## Optimize Data Structures
 
 Choose data structures that are efficient in terms of memory usage and access patterns.

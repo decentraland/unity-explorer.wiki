@@ -137,4 +137,5 @@ Plugins are *produced* within [**Containers**](#containers) and *initialized* fr
    - is dependent on `StaticContainer`
    - produces **global** plugins
    - creates `RealmController` and `GlobalWorldFactory`
-- It's highly encouraged to break containers into smaller encapsulated pieces as the number of dependencies and contexts grows
+- It's highly encouraged to break `Static` and `DynamicWorld` containers into smaller encapsulated pieces as the number of dependencies and contexts grows
+   - e.g. `ComponentsContainer` is created in the `Static` container and responsible for building up logic of utilizing `Protobuf` and other components such as pooling, serialization/deserialization and special disposal behaviour

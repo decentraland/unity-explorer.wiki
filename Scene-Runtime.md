@@ -112,6 +112,17 @@ We have [our own custom](https://github.com/decentraland/unity-explorer/tree/mai
 
 ## Synchronization with ECS
 
+`Arch` is not thread-safe so it's vital to access and modify the ECS state from one thread at a time. It does not matter though from which thread.
+To provide the best performance possible this possibility is utilized:
+- `MutexSync` is used for synchronization. It uses [`Mutex`](https://learn.microsoft.com/en-us/dotnet/api/system.threading.mutex?view=net-7.0) under the hood. 
+- Both `EngineAPIImplementation` and ECS Systems/Worlds are synchronized by the same instance of the `mutex`
+- When new changes come from the scene the last application step provided by `ICRDTWorldSynchronizer.ApplySyncCommandBuffer` acquires a mutex and forbids the main thread (where systems run) to manipulate ECS state
+- While new components are being added from `ApplySyncCommandBuffer` the rendering thread "waits" so it's vital to keep this step optimized as much as possible to ensure the stable framerate.
+- On the level of systems synchronization capability is provided by `SyncedGroup`. It ensures that `Update`, `Initialize` and `Dispose` calls are synchronized
+- When access to ECS state is used (even read-only access should be synchronized) outside of the `Update` loop, `MutexSync` corresponding to the given scene should be used explicitly by acquiring `GetScope` in a `using` block. 
+
+⚠️ **If you don't acquire a mutex, you will face random unidentifiable exceptions from `Arch` internals**
+
 ## Outgoing messages
 `Systems` have a capability to write and propagate messages to JavaScript scene. This communication enables JavaScript understand Player and Camera position, player input, etc.
 

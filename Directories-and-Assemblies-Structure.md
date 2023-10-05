@@ -7,7 +7,7 @@ Every feature can contain an arbitrary range of `Assets` which can include but a
 - Prefabs
 - Scriptable Objects
 
-The default place for a feature is a subdirectory in `Assets/DCL` directory.
+The default place for a feature is a subdirectory at `Assets/DCL` path.
 
 In order to maintain a reasonable number of assemblies and a manageable number of dependencies between them consider the following rules:
 - By default introduce **one and only one assembly** per feature.

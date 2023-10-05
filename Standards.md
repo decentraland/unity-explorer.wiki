@@ -50,7 +50,7 @@ If it is expected that `StringBuilder` will be used frequently cache it, clear a
 
 See: [https://www.jacksondunstan.com/articles/4840](https://www.jacksondunstan.com/articles/4840)
 
-## Be Mindful of [Lambdas](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions)/Delegates overhead
+## Be Mindful of [Lambdas](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions) & Delegates overhead
 Avoid unintentional variable captures: every time you invoke a function with such a delegate a new instance of a class is created by the compiler leading to the temporary allocation.
 
 Use `static` keyword for a `lambda` or a `static` local function to explicitly indicate that there is no intention for capture: it will also help the compiler with caching a delegate so it will be instantiated only once.

@@ -48,7 +48,9 @@ There are four ways of writing queries:
 
 When you define a system that operates in a scene context (not a global world) there will be as many instances of this system as worlds are loaded. Thus its `Update` may be executed many times in the same frame. You should keep the logic as simple as possible so every step of the system takes negligible time.
 
-Every `query` produces an overhead. Try avoiding introducing multiple queries in the same system with the same filter. Invoke several different methods from one handler instead. 
+Every `query` produces an overhead. Try avoiding introducing multiple queries in the same system with the same filter. Invoke several different methods from one handler instead:
+- e.g. take a look at `CalculateCharacterVelocitySystem`: it uses a single entry point `ResolveVelocity` to calculate every kind of velocity in isolated pieces of logic: `ApplyCharacterMovementVelocity`, `ApplyJump`, `ApplyGravity`, `ApplyAirDrag`, etc.
+- another example is `FinalizeGltfContainerLoadingSystem`: in `FinalizeLoading` the static method `ConfigureGltfContainerColliders.SetupColliders` is called to execute logic encapsulated in its own class
 
 ### Throttling
 In order to optimize it further there is a concept of [`throttling`](https://github.com/mikhail-dcl/Arch.SystemGroups#centralized-throttling): Systems registered in a Scene `World` do not execute unless there is a `CRDT` change from the `JavaScript` scene. This behavior is implemented in `SystemGroupsUpdateGate.cs`.

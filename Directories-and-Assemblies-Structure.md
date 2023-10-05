@@ -36,6 +36,6 @@ Regarding distribution between assemblies, the same rules are applied:
 # Container, Plugins, and Global code
 
 All containers and plugins belong to a "global" visibility level:
-- "DCL.Plugins" is the only "global" assembly that can contain any number of references but should not be referenced itself. Other "global" directories are connected to it by "Assembly Reference".
+- "DCL.Plugins" is the only "global" assembly that can contain any number of references but should not be referenced itself (apart from Tests). Other "global" directories are connected to it by "Assembly Reference".
 - Their Tests are still connected to the "DCL.Tests" assembly.
 - Plugins can reference any types from any assemblies to execute logic on them but they should produce systems and dependencies without knowledge about unrelated assemblies. Thus, we maintain a limited number of references across features.

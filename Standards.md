@@ -84,6 +84,36 @@ Always profile your code to identify memory allocation hotspots and optimize the
 
 Unity provides profiling tools like the Unity Profiler to help you identify performance bottlenecks and memory issues.
 
+## Profile multi-threaded code
+All the communication between C# and JS executes off the main thread, moreover, it's highly advised to keep all heavy processing such as serialization/deserialization and multi-iteration algorithms in a thread pool and Unity Jobs.
+
+By default, in the Profiler only the main thread is shown: it's not enough to understand allocations and computational overhead.
+It is easier to investigate background threads by switching to the "Timeline" view:
+- You have to enable thread profiling manually by calling [Profiler.BeginThreadProfiling](https://docs.unity3d.com/ScriptReference/Profiling.Profiler.BeginThreadProfiling.html) and [Profiler.EndThreadProfiling()](https://docs.unity3d.com/ScriptReference/Profiling.Profiler.EndThreadProfiling.html). It's already done in the communication layer: `Profiler.BeginThreadProfiling("SceneRuntime", "CrdtSendToRenderer")`
+Then they will appear on the Timeline
+
+![image](https://github.com/decentraland/unity-explorer/assets/118179774/a0484f16-7d41-408a-aa0d-27ba8f3ea111)
+- Unity does not instrument managed threads by default, you have to use [CustomSampler](https://docs.unity3d.com/ScriptReference/Profiling.CustomSampler.html) to instrument regions without "Deep Profile"
+- With "Deep Profile" you are able to see the whole calls' hierarchy:
+<img width="700" alt="image" src="https://github.com/decentraland/unity-explorer/assets/118179774/e6cbc77a-a80c-4ca0-bbed-7fd35e731247">
+
+⚠️ **Keep in mind that a single invocation can be distributed between several frames so you should not make any assumptions about frame rate until you start synchronizing your code**
+
+- Developing a feature and making any changes to the code being executed on the background thread it's a must to validate allocations. From the Timelane it's easier to do by switching back to "Hierarchy"
+
+<img width="350" alt="image" src="https://github.com/decentraland/unity-explorer/assets/118179774/e8772cae-17f6-40d4-ac68-7c90a5dc2abd">
+
+From there you can easily inspect allocations occurred:
+
+<img width="700" alt="image" src="https://github.com/decentraland/unity-explorer/assets/118179774/84f54aa0-2bca-4551-841e-e463d593ba2b">
+
+### Profile Jobs
+In a similar fashion, you can add custom samples to a job to profile code regions.
+However, it might be more tricky to find them in the Timeline or Hierarchy. Every iteration of a job is a tiny piece, especially if it is compiled with Burst. You can find it by searching in the Hierarchy and switching between different Jobs Threads as shown in the following picture:
+
+![Screenshot 2023-10-05 143613](https://github.com/decentraland/unity-explorer/assets/118179774/f1f5b936-a6bd-4df2-a5d3-8a086d984d07)
+<img alt="Screenshot 2023-10-05 143459" src="https://github.com/decentraland/unity-explorer/assets/118179774/1e3ea000-a5e8-402e-bdea-20e3e888ec7f">
+
 ##  Use the Unity Memory Profiler:
 Utilize the Unity Memory Profiler to analyze and optimize memory allocations.
 

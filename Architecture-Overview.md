@@ -144,5 +144,7 @@ if no settings are required `NoExposedPluginSettings` can be used to prevent con
    - is dependent on `StaticContainer`
    - produces **global** plugins
    - creates `RealmController` and `GlobalWorldFactory`
-- It's highly encouraged to break `Static` and `DynamicWorld` containers into smaller encapsulated pieces as the number of dependencies and contexts grows
-   - e.g. `ComponentsContainer` is created in the `Static` container and responsible for building up logic of utilizing `Protobuf` and other components such as pooling, serialization/deserialization and special disposal behaviour
+- It's highly encouraged to break `Static` and `DynamicWorld` containers into smaller encapsulated pieces as the number of dependencies and contexts grows to prevent creating a god-class from the container.
+   - e.g. `ComponentsContainer` and `DiagnosticsContainer` are created in the `Static` container and responsible for building up the logic of utilizing `Protobuf` and other components such as pooling, serialization/deserialization, and special disposal behavior:
+      - Each substituent is responsible for creating and holding its own context so it naturally follows the Single Responsibility principle
+   - it's possible to introduce as many containers as needed and reference them from `Static` or `DynamicWorldContainer`. All of them should live in the same assemblies: don't introduce an assembly per container, refer to [Assemblies Structure ](#wiki/Directories-and-Assemblies-Structure) for more details.

@@ -56,7 +56,11 @@ Avoid unintentional variable captures: every time you invoke a function with suc
 Use `static` keyword for a `lambda` or a `static` local function to explicitly indicate that there is no intention for capture: it will also help the compiler with caching a delegate so it will be instantiated only once.
 
 ## URLs handling
-TODO
+To simplify slashes and possible combinations handling a small library "URLHelpers" is introduced to avoid direct and error-prone `string` manipulation:
+- every part of a URL is represented by a named structure (`URLDomain`, `URLParameter`, etc)
+- unlike with `string` only valid concatenation operations are allowed on these structures. E.g. it's impossible to combine several domains together
+- `URLBuilder` serves to create a final `URLAddress` which should be used as an address in the `WebRequest`
+- you can read about URL constituents [here](https://blog.hubspot.com/marketing/parts-url): at the moment not every part is represented by a separate structure, some of them are merged together. As needed additional granularity may be added in the future
 
 ## Optimize Data Structures
 
@@ -113,6 +117,8 @@ However, it might be more tricky to find them in the Timeline or Hierarchy. Ever
 
 ![Screenshot 2023-10-05 143613](https://github.com/decentraland/unity-explorer/assets/118179774/f1f5b936-a6bd-4df2-a5d3-8a086d984d07)
 <img alt="Screenshot 2023-10-05 143459" src="https://github.com/decentraland/unity-explorer/assets/118179774/1e3ea000-a5e8-402e-bdea-20e3e888ec7f">
+
+⚠️ **Despite it's possible to make a managed allocation in a job, it's highly discouraged and leads to significant performance penalties. Thus, it must be avoided by any means.**
 
 ##  Use the Unity Memory Profiler:
 Utilize the Unity Memory Profiler to analyze and optimize memory allocations.

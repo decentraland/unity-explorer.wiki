@@ -18,9 +18,24 @@ In order to maintain a reasonable number of assemblies and a manageable number o
 
 # Pure technical implementations
 
-TODO
+Some features may include code only being purely technical ones. Among the currently implemented ones are:
+- CRDT Protocol and Bridge
+- Diagnostics Utilities
+- General Utilities
+- Scene Runtime
+- SDK Componentes handling that results in code only without settings. However, it's still advised to migrate them to a separate fully-fledged feature to be more flexible and maintain a unified structure.
+- Prioritization, Realm and Scenes lifecycle 
+
+In this case, the feature can be created inside the `Scripts` folder.
+It's a less preferable way of structuring things: in the future, we will be taking more subjects out of there and placing them as an [encapsulated feature](#encapsulated-features).
+
+Regarding distribution between assemblies, the same rules are applied:
+- Merging several folders together can be even more aggressive.
+- All Component related Tests should be connected with the single "ECS.Unity.Tests" 
 
 # Container, Plugins, and Global code
 
-TODO
-
+All containers and plugins belong to a "global" visibility level:
+- "DCL.Plugins" is the only "global" assembly that can contain any number of references but should not be referenced itself. Other "global" directories are connected to it by "Assembly Reference".
+- Their Tests are still connected to the "DCL.Tests" assembly.
+- Plugins can reference any types from any assemblies to execute logic on them but they should produce systems and dependencies without knowledge about unrelated assemblies. Thus, we maintain a limited number of references across features.

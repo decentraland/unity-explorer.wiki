@@ -52,7 +52,7 @@ We already have the original state of the mesh renderer that had been put in dur
 
 We need to use a Global Vertex Buffer because we cannot setup a custom buffer size for the AvatarCelShading material since this would break the SRP batching. This GVB  contains the VertexInfo off all avatars that are instantiated. When an avatar gets destroyed, its moved out of the buffer, leaving an empty space for the next avatar to use. This process may lead to buffer fragmentation, that why we have the `FixedComputeBufferHandler` and `MakeVertsOutBufferDefragmentationSystem` to handle it.
 
-## Avatar Cel Shading and Draw Calls
+# Avatar Cel Shading and Draw Calls
 
 We have now all the Vertex Info necessary to renderer the avatars in the GVB. Using the indexes that were set during the setup stage, the material knows where to look for the vertex, normals and tangents needed for rendering. 
 

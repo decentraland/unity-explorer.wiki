@@ -46,7 +46,37 @@ The first step is to transform the resultant animated bones from AvatarBase into
 
 The second step is to send the information into the GPU. This is done by a `SetData` call, which puts the CPU information into the GPU. This is the only communication flow we have between the processing units since this process can be very costly if abused.
 
-We already have the original state of the mesh renderer that had been put in during the setup stage. Therefore, now we can do the remaining work in the ComputeShader. We calculate the position, normals and tangents of every vertex using a 4-weight bone calculation. You can check how this is done in `ComputeShaderSkinning`
+We already have the original state of the mesh renderer that had been put in during the setup stage. Therefore, now we can do the remaining work in the ComputeShader. We calculate the position, normals and tangents of every vertex using a 4-weight bone calculation. You can check how this is done in `ComputeShaderSkinning`. The results are then dropped into a Global Vertex Buffer, which has the following form:
+
+![image](https://github.com/decentraland/unity-explorer/assets/1999557/eec8101d-0bb0-47a0-8c9f-3b455e939be6)
+
+We need to use a Global Vertex Buffer because we cannot setup a custom buffer size for the AvatarCelShading material since this would break the SRP batching. This GVB  contains the VertexInfo off all avatars that are instantiated. When an avatar gets destroyed, its moved out of the buffer, leaving an empty space for the next avatar to use. This process may lead to buffer fragmentation, that why we have the `FixedComputeBufferHandler` and `MakeVertsOutBufferDefragmentationSystem` to handle it.
+
+### Avatar Cel Shading and Draw Calls
+
+We have now all the Vertex Info necessary to renderer the avatars in the GVB. Using the indexes that were set during the setup stage, the material knows where to look for the vertex, normals and tangents needed for rendering. 
+
+This shader multiplies the number of draw calls, but that is not necessarily bad. 
+ 
+![image](https://github.com/decentraland/unity-explorer/assets/1999557/37140e93-9c33-4660-9165-04666ae6bdba)
+
+Drawcall isn't just a single action, it's actually just the final call in a series of bindings to the GPU
+- Bind vertex and index buffers
+- Bind Shader
+- Bind Textures
+- Bind per material data
+- Bind per object data
+
+So here we have the first drawcall of a batch and then the subsequent drawcalls in that batch look like THIS!
+
+If we can reduce these binding between drawcalls we can fundamentally reduce the drawcall cost. The biggest hitter for binding is shaders, so reducing shader variants and batching meshes with matching shaders give us the greatest potential.
+Textures are next as they have to be formatted and type-validated. 
+Per material and object data are often stored in constant buffers, however, it's possible to map and unmap data from constant buffers that have already been bound to a shader because the size and structure are validated to the shader, the internal data can be switched out with ease and not require any validation.
+Vertex and Index buffer binding is just simple validation against their structure and data layout, so these are probably the cheapest to change between drawcalls.
+
+Our approach was to develop a new shader, reduce the variants (still in development), and also move textures into texture arrays.
+By using a texture array we can have one texture bind for all avatars rendered and then index into the texture array in the shader.
+By vastly reducing the costs of binding between drawcalls we can effectively have more of them without taking a performance hit and at the same time provide flexibility in swapping wearables, skin color, body types etc without having to do mesh merging after each change.
 
 
 

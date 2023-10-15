@@ -24,16 +24,29 @@ Avatars are rendered using a combination of Unity's Job System, a Compute Shader
 
 These systems work together to achieve the skinning and rendering of all instantiated avatars present in the Global World. Let's break it down to see more in detail how it works.
 
-# Skinning
+## Setup
 
-Explorer-alpha uses a custom solution of GPU skinning. The skinning operation is divided as follows:
+Using our custom system, an avatar is rendered using one single custom Compute Shader. All of the wearables vertex are passed into a custom buffer, and then the skinning process is dispatched in one single command; which will output the Avatar's resultant state.
+
+This does not mean that we are going to combine meshes or materials. Each wearable is an independent mesh renderer and material; the only thing that is shared is the buffer where the vertex info is contained. The intention to do this is to achieve maximum speed when changing wearables. Since we do not combine meshes, changing a wearable (or instantiating a new avatar) is as simple as adding new information into the shared buffer.
+
+This process can be found in the `ComputeShaderSkinning` custom skinning strategy. There you will find how we set up the buffers and indexes, as well as how we transform the wearables from `SkinnedMeshRenderer` to `MeshRenderer`.
+
+## Skinning
+
+Explorer-alpha uses a custom solution of GPU skinning. The math behind skinning goes as follows:
 
 ![image](https://github.com/decentraland/unity-explorer/assets/1999557/e9d151d3-4694-44f1-bdc2-374bb800be0f)
 
-Were part of the math operation is done in CPU, to be later completed in the GPU.
+### Unity Job's System
 
-## Unity Job's System
+The first step is to transform the resultant animated bones from AvatarBase into local space. This is a process that can be parallelized in the CPU taking advantage of Unity's Job System and the Burst compiler. We are dispatching the job as early as possible in the frame, using the 'StartAvatarMatricesCalculationSystem' and completing it as late as possible using the `FinishAvatarMatricesCalculationSystem`. Now that we have our result, we can send it to the GPU.
 
-Avatar animation are driven by an AvatarBase 
+### Compute Shader
+
+The second step is to send the information into the GPU. This is done by a `SetData` call, which puts the CPU information into the GPU. This is the only communication flow we have between the processing units since this process can be very costly if abused.
+
+We already have the original state of the mesh renderer that had been put in during the setup stage. Therefore, now we can do the remaining work in the ComputeShader. We calculate the position, normals and tangents of every vertex using a 4-weight bone calculation. You can check how this is done in `ComputeShaderSkinning`
+
 
 

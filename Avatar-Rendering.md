@@ -52,13 +52,13 @@ We already have the original state of the mesh renderer that had been put in dur
 
 We need to use a Global Vertex Buffer because we cannot setup a custom buffer size for the AvatarCelShading material since this would break the SRP batching. This GVB  contains the VertexInfo off all avatars that are instantiated. When an avatar gets destroyed, its moved out of the buffer, leaving an empty space for the next avatar to use. This process may lead to buffer fragmentation, that why we have the `FixedComputeBufferHandler` and `MakeVertsOutBufferDefragmentationSystem` to handle it.
 
-### Avatar Cel Shading and Draw Calls
+## Avatar Cel Shading and Draw Calls
 
 We have now all the Vertex Info necessary to renderer the avatars in the GVB. Using the indexes that were set during the setup stage, the material knows where to look for the vertex, normals and tangents needed for rendering. 
 
 This shader multiplies the number of draw calls, but that is not necessarily bad. 
  
-![image](https://github.com/decentraland/unity-explorer/assets/1999557/37140e93-9c33-4660-9165-04666ae6bdba)
+![image](https://github.com/decentraland/unity-explorer/assets/1999557/534661c9-9c2d-4505-97a3-ef8633143996)
 
 Drawcall isn't just a single action, it's actually just the final call in a series of bindings to the GPU
 - Bind vertex and index buffers

@@ -46,11 +46,11 @@ The first step is to transform the resultant animated bones from AvatarBase into
 
 The second step is to send the information into the GPU. This is done by a `SetData` call, which puts the CPU information into the GPU. This is the only communication flow we have between the processing units since this process can be very costly if abused.
 
-We already have the original state of the mesh renderer that had been put in during the setup stage. Therefore, now we can do the remaining work in the ComputeShader. We calculate the position, normals and tangents of every vertex using a 4-weight bone calculation. You can check how this is done in `ComputeShaderSkinning`. The results are then dropped into a Global Vertex Buffer, which has the following form:
+We already have the original state of the mesh renderer that had been put in during the setup stage. Therefore, now we can do the remaining work in the ComputeShader. We calculate the position, normals and tangents of every vertex using a 4-weight bone calculation. You can check how this is done in `ComputeShaderSkinning`. The results are then dropped into a Global Vertex Buffer (GVB), which has the following form:
 
 ![image](https://github.com/decentraland/unity-explorer/assets/1999557/eec8101d-0bb0-47a0-8c9f-3b455e939be6)
 
-We need to use a Global Vertex Buffer because we cannot setup a custom buffer size for the AvatarCelShading material since this would break the SRP batching. This GVB  contains the VertexInfo off all avatars that are instantiated. When an avatar gets destroyed, its moved out of the buffer, leaving an empty space for the next avatar to use. This process may lead to buffer fragmentation, that why we have the `FixedComputeBufferHandler` and `MakeVertsOutBufferDefragmentationSystem` to handle it.
+We utilize a GVB due to constraints preventing the customization of buffer sizes for the AvatarCelShading material, as this would disrupt the SRP batching process. The GVB serves as a repository for VertexInfo pertaining to all instantiated avatars. When an avatar is removed, it is relocated from the buffer, creating available space for the next avatar. This procedure can result in buffer fragmentation, necessitating the use of the FixedComputeBufferHandler and MakeVertsOutBufferDefragmentationSystem to manage and optimize the buffer.
 
 # Avatar Cel Shading and Draw Calls
 

@@ -10,6 +10,16 @@ An `entity` represents an instance of something discrete:
 - `Entity` exists only in the context of the `world` it was created in; in order to save an `entity` for "later" `EntityReference` should be used.
 - `Entity` does not contain a reference to the `world` it was created in
 
+### Single-instance entities
+Design-wise there could be entities that should exist in a single copy in the World.
+Unlike real singletons, each entity belongs to the World so it can't be static or accessed in a static manner.
+
+The main benefit of using a single-instance entity is avoiding querying each frame since you can poll the entity directly and ensuring it exists in a single instance (instead of tacitly assuming a query is executed only once)
+
+You may consider the following approaches to single-instance entities:
+- Use `SingleInstanceEntity` structure: it is cached (by a query) once and then stored/cached in the system. Then the Component is accessed via Extensions
+- Introduce your own structure that encapsulates the `World` and the `Entity`, introduce methods to get [by ref] desired components (e.g. `PlayerInteractionEntity`
+
 ### No Goes
 - It's a bad practice to store `Entities` outside of ECS
 

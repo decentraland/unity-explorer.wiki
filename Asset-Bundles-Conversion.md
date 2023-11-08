@@ -22,7 +22,7 @@ npx @dcl/opscli@latest queue-ab-conversion-about \
    --about-url https://sdk-team-cdn.decentraland.org/ipfs/streaming-world-main/about \
 ```
 
-As the token should not be publicly exposed it can't be shared here: please ask in Slack if such necessity arises.
+⚠️ **As the token should not be publicly exposed it can't be shared here: please ask in Slack if such necessity arises.**
 
 All other APIs are still valid for Explorer Alpha, the only extra thing needed is to specify `--ab-server` to point out either `windows` or `mac` conversion.
 

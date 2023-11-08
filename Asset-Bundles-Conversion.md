@@ -19,7 +19,7 @@ E.g. for windows:
 npx @dcl/opscli@latest queue-ab-conversion-about \ 
    --token <ACCESS_TOKEN> \
    --ab-server https://asset-bundle-converter-windows.decentraland.org/ \
-   --about-url https://sdk-team-cdn.decentraland.org/ipfs/streaming-world-main/about \
+   --about-url https://sdk-team-cdn.decentraland.org/ipfs/streaming-world-main/about
 ```
 
 ⚠️ **As the token should not be publicly exposed it can't be shared here: please ask in Slack if such necessity arises.**

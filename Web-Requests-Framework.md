@@ -60,6 +60,7 @@ Our scenarios of handling responses are common, therefore, several utilities are
    - `CreateFromJson<T>` - create an object from JSON with Unity/Newtonsoft off/on the main thread 
    - `GetDataCopy()` - produce a managed `byte[]`
    - Calling these methods will provide data and automatically release the underlying request
+- Texture creation from `GetTextureWebRequest` (can be further expanded to include Sprites creation)
 
 # Analytics
 

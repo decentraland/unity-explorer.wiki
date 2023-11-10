@@ -55,10 +55,12 @@ To be implemented
 
 Our scenarios of handling responses are common, therefore, several utilities are presented to unify the approaches and get rid of potential boiler-plate code.
 
-- Generic `Post` and `Get` requests
-   - `OverwriteFromJson<T>`
-   - `CreateFromJson<T>`
-   - `GetDataCopy()`
+- `GenericDownloadHandlerUtils` provides capabilities for generic `Post` and `Get` requests
+   - `OverwriteFromJson<T>` - parse JSON into the existing object with Unity/Newtonsoft off/on the main thread
+   - `CreateFromJson<T>` - create an object from JSON with Unity/Newtonsoft off/on the main thread 
+   - `GetDataCopy()` - produce a managed `byte[]`
    - Calling these methods will provide data and automatically release the underlying request
 
 # Analytics
+
+`IWebRequestsAnalyticsContainer` records currently ongoing requests. At the moment it's used just for counting and displaying the value in the Debug View via `ShowWebRequestsCountersSystem` but in the future can be expanded to hold additional information about requests.

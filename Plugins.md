@@ -71,3 +71,9 @@ The environment value is set either at CI level through program args in build-ti
 - **development**: designed for `dev` branch, local builds or editor.
 - **production**: designed for builds created from `main` branch.
 - **branch**: designed for builds created from a custom branch, ie: `feat/my-feat`
+
+### Debug symbols
+
+They are automatically uploaded in the CI build process. Cli auth token needs to be set (through secrets in CI or through `.sentryconfig.json` in local builds).
+
+Can be previewed here: https://decentraland.sentry.io/settings/projects/unity-explorer/debug-symbols/

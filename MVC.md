@@ -2,6 +2,45 @@ We use a pretty traditional approach for handling views:
 
 ## Controller
 
+All `Controllers` should inherit `ControllerBase<TView, TInputData>` (if they accept input parameters) or `ControllerBase<TView>` (if they don't require them).
+
+### View Instantiation
+
+`Controller` is bound to the view instance: it's not shared between multiple views.
+
+```
+        public delegate TView ViewFactoryMethod();
+
+        protected ControllerBase(ViewFactoryMethod viewFactory)
+        {
+            this.viewFactory = viewFactory;
+            State = ControllerState.ViewHidden;
+        }
+```
+
+By default, there are two shortcuts to produce `TView` from the prefab:
+- Lazily
+
+```
+        public static ViewFactoryMethod CreateLazily<TViewMono>(TViewMono prefab, Transform root) where TViewMono: MonoBehaviour, TView =>
+            () => Object.Instantiate(prefab, Vector3.zero, Quaternion.identity, root);
+```
+
+- Pre-warmed
+
+```
+        public static ViewFactoryMethod Preallocate<TViewMono>(TViewMono prefab, Transform root, out TViewMono instance) where TViewMono: MonoBehaviour, TView
+        {
+            TViewMono instance2 = Object.Instantiate(prefab, Vector3.zero, Quaternion.identity, root);
+            instance = instance2;
+            instance2.HideAsync(CancellationToken.None, true).Forget();
+            return () => instance2;
+        }
+```
+
+
+Responsibilities of the controller:
+
 ### Blur and Focus
 
 ### Connection with ECS
@@ -45,4 +84,6 @@ mvcManager.ShowAsync(ExplorePanelController.IssueCommand(new ExplorePanelParamet
 ```
 
 ## Testability
+
+## Sub-ordinate controllers
 

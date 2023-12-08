@@ -39,7 +39,7 @@ By default, there are two shortcuts to produce `TView` from the prefab:
 ```
 
 
-Responsibilities of the view:
+### Responsibilities of the view:
 
 Views should implement ViewBase and IView.
 Views should not contain any logic, views should hold only reference to the various UI elements in a form of serialized properties like:
@@ -49,15 +49,40 @@ Views should not contain any logic, views should hold only reference to the vari
 ```
 Views can override the ViewBase ShowAsync and HideAsync methods if there is the need of custom show/hide animations.
 
-Responsibilities of the controller:
+### Responsibilities of the controller:
 
 Controllers should hold all the logic related to their own view and create any underlying/nested controllers (more in following chapters).
 If a controller needs to access properties of its view it should be done with an override of `OnViewInstantiated`, this ensures that the view is correctly instantiated to avoid null refs.
+The main controllers should be created by Plugins in order to ensure a correct flow of data and accessibility to functionalities.
 
 
 ### Blur and Focus
 
 ### Connection with ECS
+
+Generally speaking the UI architecture is agnostic from the ECS world, but there exists some scenarios in which we need to access ECS data or even write something in the ECS world.
+
+Accessing ECS data in Main Controllers:
+
+Plugins that create main controllers can also inject Systems to the ECS World, we'll now see a practical example.
+
+One example of ECS data need is the minimap, there we need to move the camera based on the player position in the world.
+In order to do this we will need to create a system in the `MinimapController`, add it to the SystemBinding structure and create the needed query.
+System definition:
+```
+    [UpdateInGroup(typeof(PresentationSystemGroup))]
+    public partial class TrackPlayerPositionSystem : ControllerECSBridgeSystem
+    {
+        internal TrackPlayerPositionSystem(World world) : base(world) { }
+    }
+```
+In the constructor of the controller:
+```
+SystemBinding = AddModule(new BridgeSystemBinding<TrackPlayerPositionSystem>(this, QueryPlayerPositionQuery));
+```
+And the query:
+```
+```
 
 ## View
 
@@ -103,7 +128,7 @@ mvcManager.ShowAsync(ExplorePanelController.IssueCommand(new ExplorePanelParamet
 
 The structure previously explains handles the generic UIs, like the minimap, the explore panel, any popup, ... 
 In situations like nested controllers there isn't a strict architecture to follow, but it is recommended to follow some guide lines.
+
 * Views in nested objects of the main view hierarchy should be referenced by the main view
 * Controllers related to those sub views should be created by the main controllers
 * Views should be logic-less
-* 

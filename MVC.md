@@ -45,7 +45,14 @@ If a controller needs to access properties of its view it should be done with an
 The main controllers should be created by Plugins in order to ensure a correct flow of data and accessibility to functionalities.
 
 
-### Blur and Focus
+### Blur, Focus, ...
+
+Based on the implementation need a variety of default methods can be used in the controllers, the methods call order might vary based on the UI type:
+* OnFocus is called when the UI is shown after being blurred
+* OnBlur is called when a different UI is hiding the one handled by the controller
+* OnBeforeViewShow is called right before the async Show of a UI
+* OnViewShow is called after finishing the async Show (so after show animation is completed if any exist)
+* OnViewClose is called after finishing the async Hide (so after hide animation is completed if any exist)
 
 ### Connection with ECS
 

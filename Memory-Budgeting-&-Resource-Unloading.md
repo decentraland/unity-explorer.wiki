@@ -18,7 +18,6 @@ class ClientSystem["System that utilize memory budget"]
 class IConcurrentBudgetProvider {+TrySpendBudget() bool }    
 
 ClientSystem --> IConcurrentBudgetProvider : Uses TrySpendBudget() in its own loading logic
-direction LR
 IConcurrentBudgetProvider <|-- MemoryBudgetProvider  : implements
 MemoryBudgetProvider --> IProfilingProvider : get currently used memory
 MemoryBudgetProvider --> ISystemMomery : get total available memory

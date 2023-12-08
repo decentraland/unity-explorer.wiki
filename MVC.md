@@ -38,17 +38,6 @@ By default, there are two shortcuts to produce `TView` from the prefab:
         }
 ```
 
-
-### Responsibilities of the view:
-
-Views should implement ViewBase and IView.
-Views should not contain any logic, views should hold only reference to the various UI elements in a form of serialized properties like:
-```
-        [field: SerializeField]
-        internal Button exampleButton { get; private set; }
-```
-Views can override the ViewBase ShowAsync and HideAsync methods if there is the need of custom show/hide animations.
-
 ### Responsibilities of the controller:
 
 Controllers should hold all the logic related to their own view and create any underlying/nested controllers (more in following chapters).
@@ -82,9 +71,39 @@ SystemBinding = AddModule(new BridgeSystemBinding<TrackPlayerPositionSystem>(thi
 ```
 And the query:
 ```
+[All(typeof(PlayerComponent))]
+        [Query]
+        private void QueryPlayerPosition(in TransformComponent transformComponent)
+        {
+                //Needed logic
+        }
 ```
 
+In order to inject this system in the world from the MinimapPlugin we will also need to create the inject function (called for every plugin)
+```
+        public void InjectToWorld(ref ArchSystemsWorldBuilder<Arch.Core.World> builder, in GlobalPluginArguments arguments)
+        {
+            var system = TrackPlayerPositionSystem.InjectToWorld(ref builder);
+            minimapController.SystemBinding.InjectSystem(system);
+        }
+```
+
+Accessing ECS data in Subordinate Controllers:
+
+Having a more flexible approach for subordinate controllers, we cannot have the same structure for them to ECS Data.
+As an example `PlayerMarkerController` needs as well the position and rotation of the player in order to show it in the Navmap, to do so we will need again to define the system in the controller, to inject it to world and to manually pass to the lowest controller a ref to the world builder.
+
 ## View
+
+### Responsibilities of the view:
+
+Views should implement ViewBase and IView.
+Views should not contain any logic, views should hold only reference to the various UI elements in a form of serialized properties like:
+```
+        [field: SerializeField]
+        internal Button exampleButton { get; private set; }
+```
+Views can override the ViewBase ShowAsync and HideAsync methods if there is the need of custom show/hide animations.
 
 ## Model
 

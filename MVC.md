@@ -114,6 +114,10 @@ Views can override the ViewBase ShowAsync and HideAsync methods if there is the 
 
 ## Model
 
+We don't yet have an example of a model passed to controllers, but the usage is intended to be as follows:
+Controllers contains the IssueCommand method in order to show the relative UI, this method contains a command that will be the representation of our Model.
+In example when a player passport will be integrated the show call for it will contain a model holding the needed player data to be displayed.
+
 ## MVC Manager
 
 `MVCManager` is a storage of controllers and an entry for showing a particular view.
@@ -147,8 +151,6 @@ To show a view a respective `ShowCommand<TView, TInputData>` should be passed in
 ```
 mvcManager.ShowAsync(ExplorePanelController.IssueCommand(new ExplorePanelParameter(ExploreSections.Navmap))).Forget()
 ```
-
-## Testability
 
 ## Sub-ordinate controllers
 

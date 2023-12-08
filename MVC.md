@@ -39,7 +39,21 @@ By default, there are two shortcuts to produce `TView` from the prefab:
 ```
 
 
+Responsibilities of the view:
+
+Views should implement ViewBase and IView.
+Views should not contain any logic, views should hold only reference to the various UI elements in a form of serialized properties like:
+```
+        [field: SerializeField]
+        internal Button exampleButton { get; private set; }
+```
+Views can override the ViewBase ShowAsync and HideAsync methods if there is the need of custom show/hide animations.
+
 Responsibilities of the controller:
+
+Controllers should hold all the logic related to their own view and create any underlying/nested controllers (more in following chapters).
+If a controller needs to access properties of its view it should be done with an override of `OnViewInstantiated`, this ensures that the view is correctly instantiated to avoid null refs.
+
 
 ### Blur and Focus
 
@@ -87,3 +101,9 @@ mvcManager.ShowAsync(ExplorePanelController.IssueCommand(new ExplorePanelParamet
 
 ## Sub-ordinate controllers
 
+The structure previously explains handles the generic UIs, like the minimap, the explore panel, any popup, ... 
+In situations like nested controllers there isn't a strict architecture to follow, but it is recommended to follow some guide lines.
+* Views in nested objects of the main view hierarchy should be referenced by the main view
+* Controllers related to those sub views should be created by the main controllers
+* Views should be logic-less
+* 

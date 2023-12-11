@@ -49,7 +49,23 @@ Repetitions are handled inside the implementation of `IWebRequestController`. If
 
 # Signing
 
-To be implemented
+Some requests require a signature to validate the identity of the caller. Those are sensitive APIs that should not be abused by third-party consumers.
+
+The identity itself is provided by the `IWeb3Authenticator` implementation. Then with the capabilities of [AuthChain](https://adr.decentraland.org/adr/ADR-162) and [Nethereum Library](https://github.com/Nethereum/Nethereum) `x-identity-auth-chain-N` headers are set in accordance.
+
+For this to work the following structure should be provided as an argument to the request:
+
+```
+    public readonly struct WebRequestSignInfo
+    {
+        public readonly URLAddress SignUrl;
+
+        public WebRequestSignInfo(URLAddress signUrl)
+        {
+            SignUrl = signUrl;
+        }
+    }
+```
 
 # Common Response Parsing Scenarios
 

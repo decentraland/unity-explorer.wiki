@@ -108,3 +108,32 @@ In `Tests` you can create systems directly by calling a constructor. Consider ex
 - They are created by systems in `ctor` or in `Initialize`
 - Then they can be used in `Update` by other systems
 - Instead of making a query every time such a component is needed consider caching it and save into a `SingleInstanceEntity` field
+
+# Test local scenes
+In order walk around all the existing [SDK test scenes](https://github.com/decentraland/sdk7-goerli-plaza) that Decentraland provides for testing purposes we already have the way to do it in our project simply choosing, while we're playing the `DynamicSceneLoading` scene, the option `https://sdk-test-scenes.decentraland.zone` in the realm dropdown, then these scenes will load.
+
+![image](https://github.com/decentraland/unity-explorer/assets/64659061/ee925ee3-c2c0-446f-9552-35844411bdb3)
+
+But there are sometimes, when we're modifying the implementation of an already existing SDK component or implementing a new one, it's very useful to have a custom scene where to experiment with that SDK component in a isolated way. For this purpose we can create a basic scene with the components that we're interested on test, run it in a local server and connect it to our project. To do this, let's follow the next steps:
+
+**1. Download the SDK7 Scene Template:** Go to [this repo](https://github.com/decentraland/sdk7-scene-template) and download it.
+
+**2. Run it in a local server:** Open a console from the `sdk7-scene-template` folder and execute `npm i`. Once it finishes, execute `npm run start`. This will create the compiled bin file in `sdk7-scene-template/bin/` and open the scene in your browser.
+
+![image](https://github.com/decentraland/unity-explorer/assets/64659061/93b21a99-6fac-41ac-a83e-4abb5b10f5d0)
+
+**3. Modify the scene's code to your liking:** Modify the code files inside `sdk7-scene-template/src/` to have the scene that you need and observe how it automatically changes in your browser right after introduce the changes. Remember that you have the [SDK Documentation](https://docs.decentraland.org/creator/) available to learn how to implement each component from the SDK side.
+
+![image](https://github.com/decentraland/unity-explorer/assets/64659061/6e5fa3bd-8159-4bb6-9058-58e0fb75914f)
+
+**4. Remove unnecessary code:** Before attempting to test the scene from our Unity project, we will have to remove some unnecessary lines in the `index.ts` file. Specifically the related to `initAssetPacks`:
+
+![image](https://github.com/decentraland/unity-explorer/assets/64659061/41cdc7d6-8aad-4581-a2af-3aa065c8440b)
+
+**5. Link our project to our local scene:** From this point on we can already close the scene in the browser (don't stop the local server in the console). We will go to the `DynamicSceneLoading` scene and add the new realm `http://127.0.0.1:8000` in the `EntryPoint` game object.
+
+![image](https://github.com/decentraland/unity-explorer/assets/64659061/1c2ae5db-dd7a-4c93-9ee6-e2afa1814040)
+
+**6. Test our local scene from our project:** Click on Play in Unity, select the new realm in the dropdown and that's it!
+
+![image](https://github.com/decentraland/unity-explorer/assets/64659061/301ce7bb-948a-4558-a935-7fa5adf845a3)

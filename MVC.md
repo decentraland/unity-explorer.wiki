@@ -118,6 +118,7 @@ Controllers can freely access data from all present caches and introduce local d
 
 In general, there are no strict concepts of how and what data can be accessed and transformed, but the following guidelines should be respected:
 - `InputData` contains a small tip of information (such as `Id`) from which the required `Model` can be retrieved
+- If the whole model needed is already retrieved on the called side it's valid to pass it as `InputData`. But if such a model is needed for the view only it should be retrieved in the `Controller`
 - The `Model` needed for a corresponding view can be retrieved asynchronously, e.g. from an end-point. `OnBeforeViewShow()` and `OnViewShow()` can be changed to `async` methods or an independent async process can be started (by `UniTaskVoid...Forget()`)
 - We should avoid data permutation from one type to another: it's confusing and leads to extra boiler-plate and CPU cycles
 - Ensure that data shared between multiple domains is propagated to consumers in the form of `read-only` contracts or `immutable` structures

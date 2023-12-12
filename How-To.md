@@ -112,7 +112,7 @@ In `Tests` you can create systems directly by calling a constructor. Consider ex
 # Test local scenes
 In order walk around all the existing [SDK test scenes](https://github.com/decentraland/sdk7-goerli-plaza) that Decentraland provides for testing purposes we already have the way to do it in our project simply choosing, while we're playing the `DynamicSceneLoading` scene, the option `https://sdk-test-scenes.decentraland.zone` in the realm dropdown, then these scenes will load.
 
-![image](https://github.com/decentraland/unity-explorer/assets/64659061/ee925ee3-c2c0-446f-9552-35844411bdb3)
+![image](https://i.postimg.cc/zGqm9R7C/Realm-Dropdown.png)
 
 But there are sometimes, when we're modifying the implementation of an already existing SDK component or implementing a new one, it's very useful to have a custom scene where to experiment with that SDK component in a isolated way. For this purpose we can create a basic scene with the components that we're interested on test, run it in a local server and connect it to our project. To do this, let's follow the next steps:
 

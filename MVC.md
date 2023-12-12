@@ -98,25 +98,32 @@ In order to inject this system in the world from the MinimapPlugin we will also 
 Accessing ECS data in Subordinate Controllers:
 
 Having a more flexible approach for subordinate controllers, we cannot have the same structure for them to ECS Data.
-As an example `PlayerMarkerController` needs as well the position and rotation of the player in order to show it in the Navmap, to do so we will need again to define the system in the controller, to inject it to world and to manually pass to the lowest controller a ref to the world builder.
+As an example `PlayerMarkerController` needs as well the position and rotation of the player in order to show it in the Navmap, to do so we will need again to define the system in the controller, to inject it into the world and to manually pass it to the lowest controller a ref to the world builder.
 
 ## View
 
 ### Responsibilities of the view:
 
 Views should implement ViewBase and IView.
-Views should not contain any logic, views should hold only reference to the various UI elements in a form of serialized properties like:
+Views should not contain any logic, views should hold only reference to the various UI elements in the form of serialized properties like:
 ```
         [field: SerializeField]
         internal Button exampleButton { get; private set; }
 ```
-Views can override the ViewBase ShowAsync and HideAsync methods if there is the need of custom show/hide animations.
+Views can override the ViewBase ShowAsync and HideAsync methods if there is a need for custom show/hide animations.
 
 ## Model
 
-We don't yet have an example of a model passed to controllers, but the usage is intended to be as follows:
-Controllers contains the IssueCommand method in order to show the relative UI, this method contains a command that will be the representation of our Model.
-In example when a player passport will be integrated the show call for it will contain a model holding the needed player data to be displayed.
+Controllers can freely access data from all present caches and introduce local data storage needed for their own needs in an encapsulated way.
+
+In general, there are no strict concepts of how and what data can be accessed and transformed, but the following guidelines should be respected:
+- `InputData` contains a small tip of information (such as `Id`) from which the required `Model` can be retrieved
+- The `Model` needed for a corresponding view can be retrieved asynchronously, e.g. from an end-point. `OnBeforeViewShow()` and `OnViewShow()` can be changed to `async` methods or an independent async process can be started (by `UniTaskVoid...Forget()`)
+- We should avoid data permutation from one type to another: it's confusing and leads to extra boiler-plate and CPU cycles
+- Ensure that data shared between multiple domains is propagated to consumers in the form of `read-only` contracts or `immutable` structures
+- It's allowed to access data from `ECS` as it's described in [[ Connection with ECS | #connection-with-ecs ]]
+
+For example, when a player passport is integrated the show call will request a model holding the needed player data to be displayed.
 
 ## MVC Manager
 

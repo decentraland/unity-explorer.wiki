@@ -127,6 +127,9 @@ Utilize the Unity Memory Profiler to analyze and optimize memory allocations.
 
 # Tests
 
-Newly written code should always utilise a reasonably high test coverage, we use the [NUnit](https://nunit.org/)and [NSubstitute](https://nsubstitute.github.io/) testing framework.
+- Newly written code should always utilize a reasonably high test coverage.
+- For Unit Tests we use the [NUnit](https://nunit.org/)and [NSubstitute](https://nsubstitute.github.io/) testing framework.
+- For Integration Tests consider using DemoWorlds
+- Consider covering your code with Performance Tests
 
 # Error Handling & Reporting

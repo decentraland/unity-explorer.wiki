@@ -1,40 +1,38 @@
 # Memory Budgeting
-Memory budgeting in Unity is essential for maintaining system stability and preventing memory overflow and crashes by keeping memory usage within set limits. It ensures smooth application performance across various platforms with different hardware capacities. This approach also aids in efficient resource management, allowing for strategic asset loading and unloading decisions.
 
-In the project, central component of the memory budgeting system is `MemoryBudgetProvider`. It provides information about relation of currently used memory to the total system memory. It has following dependecies:
-1. `IProfilingProvider` provides information about current memory usage by reading it from respective Unity built-in `ProfilerRecorder`
-2. `ISystemMemory` provides information about total available system memory. Polymorphism should be used to access data on different devices.
-3. `MemoryBudgetProvider` implements `IConcurrentBudgetProvider` and uses data from `IProfilingProvider` to understand its relation to the total system memory from `ISystemMemory` and relates it to the respective threshold. It will return false for `TrySpendBudget()` call if the memory usage is in the Full threshold (defined by settings as a certain percentage of total system memory).
+Memory budgeting in Unity is crucial for maintaining system stability and preventing memory overflows and crashes. By keeping memory usage within predetermined limits, it ensures smooth application performance across various platforms, each with their different hardware capacities. This strategy also aids in efficient resource management, allowing for strategic decisions regarding asset loading and unloading.
 
-### Usage in Loading scenario
-Similarly to other budget providers, this `MemoryBudgetProvider` then is used by different systems that are potentially can lead to memory consumption. Such systems prevent loading flow when the budget cannot be spend. Examples could be found in `CreateGltfAssetFromAssetBundleSystem ` and `DeferredLoadingSystem`. 
+The central component of the memory budgeting system in the project is `MemoryBudgetProvider`. This provider offers insights into the current memory usage relative to the total system memory. It has the following dependencies:
+1. `IProfilingProvider`: Provides information about current memory usage by reading from Unity's built-in `ProfilerRecorder`.
+2. `ISystemMemory`: Offers details about the total available system memory. Polymorphism is used to access data on different devices.
+3. `MemoryBudgetProvider` implements `IConcurrentBudgetProvider` and uses data from `IProfilingProvider` to gauge its relationship to the total system memory from `ISystemMemory`, correlating it with the respective threshold. It returns false for `TrySpendBudget()` calls if the memory usage reaches the Full threshold (defined in settings as a certain percentage of total system memory).
+
+### Usage in Loading Scenarios
+
+Similar to other budget providers, `MemoryBudgetProvider` is utilized by different systems that could potentially lead to increased memory consumption. These systems halt the loading process when the budget cannot be spent. Examples include `CreateGltfAssetFromAssetBundleSystem` and `DeferredLoadingSystem`.
 
 ```mermaid
----
-title: Memory Budgeting for Loading
----
 classDiagram
 
-class ClientSystem["System that utilize memory budget"]
+class ClientSystem["System that Utilizes Memory Budget"]
 class IConcurrentBudgetProvider {+TrySpendBudget() bool }    
 
 ClientSystem --> IConcurrentBudgetProvider : Uses TrySpendBudget() in its own loading logic
-IConcurrentBudgetProvider <|-- MemoryBudgetProvider  : implements
-MemoryBudgetProvider --> IProfilingProvider : get currently used memory
-MemoryBudgetProvider --> ISystemMomery : get total available memory
+IConcurrentBudgetProvider <|-- MemoryBudgetProvider  : Implements
+MemoryBudgetProvider --> IProfilingProvider : Gets Currently Used Memory
+MemoryBudgetProvider --> ISystemMemory : Gets Total Available Memory
 ```
 
 # Resources Unloading
-In scenarios where memory consumption approaches or exceeds critical levels, it becomes imperative to alleviate this pressure by strategically unloading resources that are no longer necessary. The objective of resource unloading is to free up memory space, making it available for new or more relevant resources required for the current user experience. This is achieved by several components:
+In situations where memory consumption nears or exceeds critical levels, it becomes essential to reduce this pressure by strategically unloading resources that are no longer necessary. The goal of resource unloading is to free up memory space for new or more relevant resources needed for the current user experience. This is achieved through several components:
 
-1. **`ReleaseMemorySystem`** continuously monitors memory usage (provided by `MemoryBudgetProvider`). When the threshold, defined in the settings, is reached or exceeded, it triggers the resource unloading mechanism. This mechanism should focus on resources that have minimal impact on user experience or those that are easily reloadable when needed again. Currently, it focuses on cleaning most resource expensive caches and pools by calling `CacheCleaner` class. 
-2. **`CacheCleaner`**: This class encapsulates the logic for resource clearance. It employs a visitor pattern, wherein various caches and pools are registered. Upon being triggered by the `ReleaseMemorySystem`, the `CacheCleaner` executes the unloading of registered pools and caches in a predefined sequence and chunk sizes.
-3. **Disposal in Pools and Caches**: Each pool and cache is designed with unloading functionalities. Caches follow an LRU-based approach to identify and unload less needed items. `PriorityQueue` is used in most cases here. Pools, derived from Unity's standard pools, extend it by introducing chunk-based clearance method.  All unloading operations are conducted within the constraints of FrameTime budgeting, ensuring that these unloading activities are performed efficiently, maintaining the system's optimal performance. Unloading initiate disposal of respective assets.
+1. **`ReleaseMemorySystem`**: Continuously monitors memory usage (provided by `MemoryBudgetProvider`). When usage reaches or surpasses a predefined threshold, it activates the resource unloading process. This process prioritizes the unloading of resources with minimal impact on the user experience or those that can be reloaded as needed. Currently, it focuses on clearing resource-intensive caches and pools through the `CacheCleaner` class.
+2. **`CacheCleaner`**: This class encapsulates the logic for resource clearance using a visitor pattern, where different caches and pools are registered. Upon activation by `ReleaseMemorySystem`, `CacheCleaner` unloads registered pools and caches in a specific sequence and chunk sizes.
+3. **Disposal in Pools and Caches**: Each pool and cache is designed with unloading functionalities. Caches use an LRU-based approach for identifying and unloading less needed items, typically employing a `PriorityQueue`. Pools, derived from Unity's standard pools, extend it with a chunk-based clearance method. All unloading operations are conducted within the constraints of FrameTime budgeting to ensure efficient performance. Unloading initiates the disposal of respective assets.
 
-**Note:**  Currently, unloading is done in simple and straightforward manner and effective for now, however, there's potential for future enhancements. These improvements could involve more advanced unloading strategies or dynamic adjustments to better suit changing system demands, as well as providing different clearance strategies for different memory usage thresholds.
+**Note:**  Current unloading is straightforward and effective, but there is potential for future enhancements. These could include more advanced strategies or dynamic adjustments to better accommodate changing system demands, as well as different clearance strategies for varying memory usage thresholds.
 
-Below is the simplified class diagram of the Resources Unloading, underlaying main elements of this system. 
-As you can see on it, one of the critical parts of this process is a proper dereferencing of dependent assets. 
+Below is a simplified class diagram of the Resources Unloading process, highlighting the main elements of this system. A critical aspect of this process is the proper dereferencing of dependent assets.
 
 ```mermaid
 ---
@@ -105,11 +103,13 @@ Debug panel is supported by information about currently used memory and 2 thresh
 <img src="https://github.com/decentraland/unity-explorer/assets/35366872/21d4a00e-0ff6-4d06-b886-9ada644a33ed" width="300" align="center">
 
 ## Tests
-For getting more insights on how referencing/dereferencing works in isolated environment, please refre `CacheCleanerIntegrationTests`.
+For getting more insights on how referencing/dereferencing works in isolated environment, please refer to the `CacheCleanerIntegrationTests`.
 
-# Further improvements
-As it was mentioned, this system is not finished and can be improved in various ways:
-- currently, it doesn't include pools for Transforms, Colliders, Primitives and so. 
-- heavy DTO (for Scenes and Wearables) can be considered for clean up
-- information about AssetBundle size can be used for better release memory strategy (requires adjustment on AssetBundleConverter side)
-- more advanced unloading strategies or dynamic adjustments to better suit changing system demands, as well as providing different clearance strategies for different memory usage thresholds.
+# Further Improvements
+
+As mentioned earlier, the current system is a work in progress and has room for several enhancements:
+
+- **Expansion of Pool Types**: At present, the system does not include pools for Transforms, Colliders, Primitives, and similar components. Incorporating these elements could further optimize memory management.
+- **Heavy DTO Cleanup**: Consideration for cleaning up heavy Data Transfer Objects (DTOs), particularly for Scenes and Wearables, can be additional improvements in memory usage.
+- **AssetBundle Size Utilization**: Utilizing information about AssetBundle sizes can refine the memory release strategy. This improvement would require adjustments on the AssetBundleConverter side to be effective.
+- **Advanced Unloading Strategies**: More sophisticated unloading strategies or dynamic adjustments could be implemented to better accommodate changing system demands. Additionally, developing different clearance strategies for varying memory usage thresholds could enhance the system's efficiency and responsiveness.

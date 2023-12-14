@@ -29,12 +29,12 @@ In scenarios where memory consumption approaches or exceeds critical levels, it 
 
 1. **`ReleaseMemorySystem`** continuously monitors memory usage (provided by `MemoryBudgetProvider`). When the threshold, defined in the settings, is reached or exceeded, it triggers the resource unloading mechanism. This mechanism should focus on resources that have minimal impact on user experience or those that are easily reloadable when needed again. Currently, it focuses on cleaning most resource expensive caches and pools by calling `CacheCleaner` class. 
 2. **`CacheCleaner`**: This class encapsulates the logic for resource clearance. It employs a visitor pattern, wherein various caches and pools are registered. Upon being triggered by the `ReleaseMemorySystem`, the `CacheCleaner` executes the unloading of registered pools and caches in a predefined sequence and chunk sizes.
-3. **Disposal in Pools and Caches**: Each pool and cache is designed with unloading functionalities. Caches follow an LRU-based approach to identify and unload less needed items. `PriorityQueue` is used in most cases here. Pools, derived from Unity's standard pools, incorporate a unique chunk-based clearance method.  All unloading operations are conducted within the constraints of FrameTime budgeting, ensuring that these unloading activities are performed efficiently, maintaining the system's optimal performance. Unloading initiate disposal of respective assets.
+3. **Disposal in Pools and Caches**: Each pool and cache is designed with unloading functionalities. Caches follow an LRU-based approach to identify and unload less needed items. `PriorityQueue` is used in most cases here. Pools, derived from Unity's standard pools, extend it by introducing chunk-based clearance method.  All unloading operations are conducted within the constraints of FrameTime budgeting, ensuring that these unloading activities are performed efficiently, maintaining the system's optimal performance. Unloading initiate disposal of respective assets.
 
 **Note:**  Currently, unloading is done in simple and straightforward manner and effective for now, however, there's potential for future enhancements. These improvements could involve more advanced unloading strategies or dynamic adjustments to better suit changing system demands, as well as providing different clearance strategies for different memory usage thresholds.
 
 Below is the simplified class diagram of the Resources Unloading, underlaying main elements of this system. 
-As you can see on it, one of the critical parts of this process is a proper referencing and dereferencing of dependent assets. 
+As you can see on it, one of the critical parts of this process is a proper dereferencing of dependent assets. 
 
 ```mermaid
 ---

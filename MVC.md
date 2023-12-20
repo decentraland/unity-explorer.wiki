@@ -105,11 +105,12 @@ As an example `PlayerMarkerController` needs as well the position and rotation o
 ### Responsibilities of the view:
 
 Views should implement ViewBase and IView.
-Views should not contain any logic, views should hold only reference to the various UI elements in the form of serialized properties like:
+Views should not contain any business logic, views should hold only reference to the various UI elements in the form of serialised properties like:
 ```
         [field: SerializeField]
         internal Button exampleButton { get; private set; }
 ```
+and eventually some minor functions to handle visual stuff.
 Views can override the ViewBase ShowAsync and HideAsync methods if there is a need for custom show/hide animations.
 
 ## Model

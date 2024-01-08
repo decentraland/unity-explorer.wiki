@@ -45,6 +45,7 @@ public class MyClass
 }
 ```
 
+
 # How to authorize a request with the auth-chain
 
 Some systems in Decentraland requires a user authorization to access different kind of resources, like saving your profile.
@@ -69,6 +70,79 @@ private void SignRequest(UnityWebRequest unityWebRequest)
     {
         unityWebRequest.SetRequestHeader($"x-identity-auth-chain-{i}", link.ToJson());
         i++;
+    }
+}
+```
+
+
+# Signing messages into the blockchain
+
+Web3 operations requires to be signed by a wallet (ie: Metamask). For example an SDK scene wants to allow the user to make an ERC20 transaction of XX tokens, or get the current ERC20 balance, or get the gas price, etc.
+
+Based on [Metamask JSON RPC Api](https://docs.metamask.io/wallet/reference/json-rpc-api/) here is how you can execute `personal_sign` or `wallet_getPermissions` methods:
+
+```
+GetPermissionResponse[] permissions = await SendAsync<GetPermissionResponse[]>(new EthApiRequest
+{
+    method = "wallet_getPermissions",
+    @params = Array.Empty<object>(),
+}, ct);
+
+string signature = await SendAsync<string>(new EthApiRequest
+{
+    method = "personal_sign",
+    @params = new object[] { "0x00", identityCache.Identity!.Address.ToString() },
+}, ct);
+
+[Serializable]
+public struct GetPermissionResponse
+{
+    public string id;
+    public string parentCapability;
+    public string invoker;
+    public long date;
+    public Caveats[] caveats;
+
+    [Serializable]
+    public struct Caveats
+    {
+        public string type;
+        public string[] value;
+    }
+}
+
+public class MyClass
+{
+    private readonly IEthereumApi ethereumApi;
+    private readonly IWeb3IdentityCache identityCache;
+
+    public MyClass(IEthereumApi ethereumApi,
+        IWeb3IdentityCache identityCache)
+    {
+        this.ethereumApi = ethereumApi;
+        this.identityCache = identityCache;
+    }
+
+    public async UniTask MakePersonalSign(CancellationToken ct)
+    {
+        string signature = await ethereumApi.SendAsync<string>(new EthApiRequest
+        {
+            method = "personal_sign",
+            @params = new object[] { "0x00", identityCache.Identity!.Address.ToString() },
+        }, ct);
+
+        Debug.Log($"My signature is: {signature}");
+    }
+
+    public async UniTask GetPermissions(CancellationToken ct)
+    {
+        GetPermissionResponse[] permissions = await SendAsync<GetPermissionResponse[]>(new EthApiRequest
+        {
+            method = "wallet_getPermissions",
+            @params = Array.Empty<object>(),
+        }, ct);
+
+        Debug.Log($"List of permissions is: {JsonUtility.ToJson(permissions)}");
     }
 }
 ```

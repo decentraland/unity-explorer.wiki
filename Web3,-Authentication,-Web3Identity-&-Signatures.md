@@ -82,18 +82,6 @@ Web3 operations requires to be signed by a wallet (ie: Metamask). For example an
 Based on [Metamask JSON RPC Api](https://docs.metamask.io/wallet/reference/json-rpc-api/) here is how you can execute `personal_sign` or `wallet_getPermissions` methods:
 
 ```
-GetPermissionResponse[] permissions = await SendAsync<GetPermissionResponse[]>(new EthApiRequest
-{
-    method = "wallet_getPermissions",
-    @params = Array.Empty<object>(),
-}, ct);
-
-string signature = await SendAsync<string>(new EthApiRequest
-{
-    method = "personal_sign",
-    @params = new object[] { "0x00", identityCache.Identity!.Address.ToString() },
-}, ct);
-
 [Serializable]
 public struct GetPermissionResponse
 {
@@ -136,7 +124,7 @@ public class MyClass
 
     public async UniTask GetPermissions(CancellationToken ct)
     {
-        GetPermissionResponse[] permissions = await SendAsync<GetPermissionResponse[]>(new EthApiRequest
+        GetPermissionResponse[] permissions = await ethereumApi.SendAsync<GetPermissionResponse[]>(new EthApiRequest
         {
             method = "wallet_getPermissions",
             @params = Array.Empty<object>(),

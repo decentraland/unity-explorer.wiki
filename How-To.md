@@ -209,6 +209,18 @@ Cleaning up can result in (but not limited to) the following actions:
   finalizeWorldSystems.Add(cleanUpGltfContainerSystem);
   ``` 
 
+  `void FinalizeComponents(in Query query);` of `IFinalizeWorldSystem`:
+  - Currently, this method is ensured to be called on the main thread. However in the future for performance reason, we may revise it. So try to design the implementation in a thread-safe manner 
+  - `query` corresponds to all entities with `CRDTEntity` component. Namely all SDK entities. You can safely ignore it
+  - You can provide your own query for the component of your interest
+  
+  E.g 
+  ```
+  private static readonly QueryDescription ENTITY_DESTROY_QUERY = new QueryDescription()
+           .WithAll<DeleteEntityIntention, GltfContainerComponent>();
+  ```
+  from the previous example 
+
 ### Generalized scenarios
 
 Some clean-up behaviour is common enough so it's generalized and can be reused across different components.

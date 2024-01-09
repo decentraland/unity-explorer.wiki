@@ -142,7 +142,7 @@ Cleaning up can result in (but not limited to) the following actions:
   Component removal is initiated by the JavaScript scene logic.
   The common pattern to detect it is to apply an ECS query in the following scheme:
 
-     - The original SDK (Protobug) Component no longer exists. It will only happen when the scene deletes the component. When the whole scene is unloaded 
+     - The original SDK (Protobug) Component no longer exists. It will only happen when the scene deletes the component. When the whole scene is unloaded it's not the case 
      - A purely client-side component complementing an SDK one does
      - `DeleteEntityIntention` does not as it should be handled by another query
 

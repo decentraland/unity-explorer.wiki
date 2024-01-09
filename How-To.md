@@ -84,6 +84,142 @@ It's super hard to detect as ref StreamableLoadingState state will not throw any
 
 So the change will apply eventually to an indefinite component: lucky you if it is just an empty reserved cell but it can be also another valid entity that will be modified accidentally!
 
+## How to clean up components
+
+Cleaning up can result in (but not limited to) the following actions:
+- **Returning to the pool**
+  E.g.:
+
+  ```
+  if (poolsRegistry.TryGetPool(component.ColliderType, out IComponentPool componentPool))
+                componentPool.Release(component.Collider);
+  ```
+  in `ReleaseOutdatedColliderSystem.cs`
+
+- **Invalidating previously created `Promises`**. `Promises` represent asynchronous loading operations. On component cleaning-up, you must ensure they don't leak and are properly interrupted. 
+
+  E.g.:
+  ```
+  component.Promise.ForgetLoading(world);
+  ```
+  in `CleanUpGltfContainerSystem`
+
+- **Dereferencing assets in a corresponding cache**. Check [[ Resources Unloading | Memory-Budgeting-&-Resource-Unloading#resources-unloading ]] for more details.
+
+  ```
+        private void TryReleaseAsset(ref GltfContainerComponent component)
+        {
+            if (component.Promise.TryGetResult(World, out StreamableLoadingResult<GltfContainerAsset> result) && result.Succeeded)
+            {
+                cache.Dereference(component.Source, result.Asset);
+                entityCollidersSceneCache.Remove(result.Asset);
+            }
+        }
+  ```
+  in `ResetGltfContainerSystem.cs`
+
+- **Any custom logic**
+
+  `entityCollidersSceneCache.Remove(result.Asset);` to sync available colliders in the scene.
+
+  In `AvatarInstantiatorSystem.cs` complex logic connected to the Custom Skinning:
+
+  ```
+        private void InternalDestroyAvatar(ref AvatarShapeComponent avatarShapeComponent,
+            ref AvatarCustomSkinningComponent skinningComponent, ref AvatarTransformMatrixComponent avatarTransformMatrixComponent,
+            AvatarBase avatarBase)
+        {
+            CommonAvatarRelease(avatarShapeComponent, skinningComponent);
+            avatarTransformMatrixComponent.Dispose();
+            avatarPoolRegistry.Release(avatarBase);
+        }
+  ``` 
+
+### When to clean up components
+
+- **When the component is removed**
+
+  Component removal is initiated by the JavaScript scene logic.
+  The common pattern to detect it is to apply an ECS query in the following scheme:
+
+     - The original SDK (Protobug) Component no longer exists. It will only happen when the scene deletes the component. When the whole scene is unloaded 
+     - A purely client-side component complementing an SDK one does
+     - `DeleteEntityIntention` does not as it should be handled by another query
+
+     E.g:
+
+     ```
+        [Query]
+        [None(typeof(PBMeshRenderer), typeof(DeleteEntityIntention))]
+        private void HandleComponentRemoval(ref PrimitiveMeshRendererComponent rendererComponent)
+        {
+            ReleaseMaterial.TryReleaseDefault(ref rendererComponent);
+
+            if (poolsRegistry.TryGetPool(rendererComponent.PrimitiveMesh.GetType(), out IComponentPool componentPool))
+                componentPool.Release(rendererComponent.PrimitiveMesh);
+        }
+     ```
+- **When the entity is destroyed**
+
+  Entity destruction is initiated by the JavaScript scene logic.
+
+  It can be detected by the presence of `DeleteEntityIntention` component. `DeleteEntityIntention` **is not placed** on any entities when the whole scene goes out of scope. `DeleteEntityIntention` survives only 1 frame. The automatic destruction of marked entities is performed in `DestroyEntitiesSystem`
+
+  E.g:
+  ```
+        [Query]
+        [All(typeof(DeleteEntityIntention))]
+        private void TryRelease(ref MaterialComponent materialComponent)
+        {
+            ReleaseMaterial.Execute(World, ref materialComponent, destroyMaterial);
+        }
+  ```
+
+  In some scenarios, clean-up logic may be heavy and can produce hiccups. In this case it's advisable to rely on frame-time `IConcurrentBudgetProvider`. If the budget is not available (and thus the clean-up logic is not executed) it's necessary to set the flag `DeferDeletion` on the `DeleteEntityIntention` component so the entity will survive.
+
+  E.g:
+  ```
+        [Query]
+        private void DestroyAvatar(ref AvatarShapeComponent avatarShapeComponent, ref AvatarTransformMatrixComponent avatarTransformMatrixComponent,
+            AvatarBase avatarBase, AvatarCustomSkinningComponent skinningComponent, ref DeleteEntityIntention deleteEntityIntention)
+        {
+            // Use frame budget for destruction as well
+            if (!instantiationFrameTimeBudgetProvider.TrySpendBudget())
+            {
+                avatarBase.gameObject.SetActive(false);
+                deleteEntityIntention.DeferDeletion = true;
+                return;
+            }
+
+            InternalDestroyAvatar(ref avatarShapeComponent, ref skinningComponent, ref avatarTransformMatrixComponent, avatarBase);
+            deleteEntityIntention.DeferDeletion = false;
+        }
+  ```
+- **When the whole world is disposed of**
+
+  Disposal of the world may happen when the player gets far enough away from the scene.
+
+  The only way to detect is to implement `IFinalizeWorldSystem` and add into the `finalizeWorldSystems` list on the world creation in a plugin.
+  
+  E.g in `GltfContainerPlugin`:
+  ```
+  var cleanUpGltfContainerSystem =
+                CleanUpGltfContainerSystem.InjectToWorld(ref builder, assetsCache, sharedDependencies.EntityCollidersSceneCache);
+
+  finalizeWorldSystems.Add(cleanUpGltfContainerSystem);
+  ``` 
+
+### Generalized scenarios
+
+Some clean-up behaviour is common enough so it's generalized and can be reused across different components.
+
+- Returning reference-type components to the pool
+
+  All SDK components and some custom ones can be registered in `ComponentPoolsRegistry`.
+  Then all components that correspond to SDK entities are grabbed by `ReleaseReferenceComponentsSystem`: 
+    - This system automatically returns them to the pool when the entity gets destroyed and the scene dies (by implementing `IFinalizeWorldSystem`)
+    - This system does not return an SDK component to the pool when the component is removed by the scene (as it does not have knowledge about the client-side counterpart based on which it can infer if the component was ever processed). It should be done by custom code.
+
 ## How to test systems
 `UnitySystemTestBase<TSystem>` provides basic functionality for world creation and disposal. 
 

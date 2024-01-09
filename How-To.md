@@ -88,8 +88,8 @@ So the change will apply eventually to an indefinite component: lucky you if it 
 
 Cleaning up can result in (but not limited to) the following actions:
 - **Returning to the pool**
+  
   E.g.:
-
   ```
   if (poolsRegistry.TryGetPool(component.ColliderType, out IComponentPool componentPool))
                 componentPool.Release(component.Collider);
@@ -213,12 +213,94 @@ Cleaning up can result in (but not limited to) the following actions:
 
 Some clean-up behaviour is common enough so it's generalized and can be reused across different components.
 
-- Returning reference-type components to the pool
+- **Returning reference-type components to the pool**
 
   All SDK components and some custom ones can be registered in `ComponentPoolsRegistry`.
   Then all components that correspond to SDK entities are grabbed by `ReleaseReferenceComponentsSystem`: 
     - This system automatically returns them to the pool when the entity gets destroyed and the scene dies (by implementing `IFinalizeWorldSystem`)
     - This system does not return an SDK component to the pool when the component is removed by the scene (as it does not have knowledge about the client-side counterpart based on which it can infer if the component was ever processed). It should be done by custom code.
+
+  For all SDK (Protobuf) components `Get` and `Release` behaviour is pretty general and provided by the following extensions:
+  ```
+  public static SDKComponentBuilder<T> WithPool<T>(this SDKComponentBuilder<T> sdkComponentBuilder, Action<T> onGet = null, Action<T> onRelease = null) where T: class, new()
+        {
+            sdkComponentBuilder.pool = new ComponentPool<T>(onGet: onGet, onRelease: onRelease);
+            return sdkComponentBuilder;
+        }
+
+        /// <summary>
+        ///     Provide a custom pool behavior for SDK components, it is a must
+        /// </summary>
+        public static SDKComponentBuilder<T> WithPool<T>(this SDKComponentBuilder<T> sdkComponentBuilder, IComponentPool<T> componentPool) where T: class, new()
+        {
+            sdkComponentBuilder.pool = componentPool;
+            return sdkComponentBuilder;
+        }
+
+        /// <summary>
+        ///     A shortcut to create a standard suite for Protobuf components
+        /// </summary>
+        /// <returns></returns>
+        public static SDKComponentBridge AsProtobufComponent<T>(this SDKComponentBuilder<T> sdkComponentBuilder)
+            where T: class, IMessage<T>, IDirtyMarker, new() =>
+            sdkComponentBuilder.WithProtobufSerializer()
+                               .WithPool(SetAsDirty)
+                               .Build();
+  ```
+
+  But it's useful to keep in mind that you can provide custom `Get` and `Release` behaviour for components being pooled without introducing a whole new system or query. Though the behavior should be simple and "static", and can rely on the data of that component only. For that the following methods exist
+  ```
+  public static class ComponentPoolsRegistryExtensions
+    {
+        public static void AddComponentPool<T>(this IComponentPoolsRegistry componentPoolsRegistry, Action<T> onGet = null, Action<T> onRelease = null) where T: class, new()
+        {
+            componentPoolsRegistry.AddComponentPool(new ComponentPool<T>(onGet, onRelease));
+        }
+    }
+  ...
+  public interface IComponentPoolsRegistry
+    { 
+        void AddGameObjectPool<T>(Func<T> creationHandler = null, Action<T> onRelease = null, int maxSize = 1024) where T: Component;
+
+        void AddGameObjectPoolDCL<T>(Func<T> creationHandler = null, Action<T> onRelease = null, int maxSize = 1024) where T: Component;
+
+        void AddComponentPool<T>(IComponentPool<T> componentPool) where T: class;
+    }
+  ```
+- **Returning reference-type components to the pool indirectly**
+
+  You may store poolable references in another component which is not pooled on its own. 
+  
+  E.g:
+  ```
+  public struct PrimitiveColliderComponent : IPoolableComponentProvider<Collider>
+    {
+        public Collider Collider;
+        public Type ColliderType;
+        public PBMeshCollider.MeshOneofCase SDKType;
+
+        Collider IPoolableComponentProvider<Collider>.PoolableComponent => Collider;
+
+        Type IPoolableComponentProvider<Collider>.PoolableComponentType => ColliderType;
+
+        public void Dispose() { }
+    }
+  ```
+
+  In order to provide basic clean-up behaviour for such scenarios do the following:
+  - Make your component implement `IPoolableComponentProvider<out T>`:
+    - It can implement as many different `T` as needed
+    - If your component is a structure you should implement `Type PoolableComponentType => typeof(T);` explicitly. Otherwise it will be boxed to take the default implementation from the interface
+   - Inject `class ReleasePoolableComponentSystem<T, TProvider>` with final arguments' types and add it to the `list`
+   
+   E.g
+   ```
+   finalizeWorldSystems.Add(ReleasePoolableComponentSystem<IPrimitiveMesh, PrimitiveMeshRendererComponent>.InjectToWorld(ref builder, componentPoolsRegistry));
+   ```
+   - This system automatically returns components to the pool when the entity gets destroyed and the scene dies (by implementing `IFinalizeWorldSystem`)
+   - This system does not return an SDK component to the pool when the component is removed by the scene (as it does not have knowledge about the client-side counterpart based on which it can infer if the component was ever processed). It should be done by custom code.
+
+If you require more complex clean up logic you can implement the system on your own and don't rely on this shortcut.
 
 ## How to test systems
 `UnitySystemTestBase<TSystem>` provides basic functionality for world creation and disposal. 

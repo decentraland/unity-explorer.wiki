@@ -80,7 +80,9 @@ private void SignRequest(UnityWebRequest unityWebRequest)
 Web3 operations requires to be authorized/signed by a wallet (ie: Metamask). For example an SDK scene wants to allow the user to make an ERC20 transaction of XX tokens, or get the current ERC20 balance, or get the gas price, etc.
 
 Follows the [Metamask JSON RPC Api reference](https://docs.metamask.io/wallet/reference/json-rpc-api/) for messaging schemas.
+
 In order to complete the transactions, a request is sent to the [auth-server](https://github.com/decentraland/auth-server) and then a browser's tab is opened to allow the user to authorize the transaction. It is required that the user is already logged in, since it requires a valid `authChain`.
+
 By injecting an `EthereumController` provider into js context, scenes may request ethereum transactions following [EthereumController.sendAsync](https://js-sdk-toolchain.pages.dev/funcs/js_runtime_apis.__system_EthereumController_.sendAsync) specification, which will result in a schema equivalent to:
 ```
 {

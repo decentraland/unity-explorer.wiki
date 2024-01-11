@@ -83,16 +83,9 @@ Follows the [Metamask JSON RPC Api reference](https://docs.metamask.io/wallet/re
 
 In order to complete the transactions, a request is sent to the [auth-server](https://github.com/decentraland/auth-server) and then a browser's tab is opened to allow the user to authorize the transaction. It is required that the user is already logged in, since it requires a valid `authChain`.
 
-By injecting an `EthereumController` provider into js context, scenes may request ethereum transactions following [EthereumController.sendAsync](https://js-sdk-toolchain.pages.dev/funcs/js_runtime_apis.__system_EthereumController_.sendAsync) specification, which will result in a schema equivalent to:
-```
-{
-    "id": number,
-    "jsonrpc": "2.0",
-    "result": the raw data from https://docs.metamask.io/wallet/reference/json-rpc-api/
-}
-```
+By injecting an `EthereumController` provider into js context, scenes may request ethereum transactions following [EthereumController.sendAsync](https://js-sdk-toolchain.pages.dev/funcs/js_runtime_apis.__system_EthereumController_.sendAsync) specification.
 
-### Code examples from the explorer client C#
+### From the explorer client (C#)
 
 ```
 [Serializable]
@@ -148,7 +141,16 @@ public class MyClass
 }
 ```
 
-### Code examples for scenes in the sdk
+### From the SDK (ts/js)
+
+The `EthereumApiWrapper.SendAsync(...)` class which acts as a bridge through `Used by StreamingAssets/Js/Modules/EthereumController.js` responds to [SendAsyncResponse]](https://js-sdk-toolchain.pages.dev/interfaces/js_runtime_apis.__system_EthereumController_.SendAsyncResponse), being [jsonAnyResponse](https://js-sdk-toolchain.pages.dev/interfaces/js_runtime_apis.__system_EthereumController_.SendAsyncResponse#jsonAnyResponse) field represented in the schema:
+```
+{
+    "id": number,
+    "jsonrpc": "2.0",
+    "result": the raw data from https://docs.metamask.io/wallet/reference/json-rpc-api/
+}
+```
 
 Requesting user's mana balance:
 ```

@@ -92,7 +92,7 @@ By injecting an `EthereumController` provider into js context, scenes may reques
 }
 ```
 
-Here is how you can execute `personal_sign` or `wallet_getPermissions` methods in C#:
+### Code examples from the explorer client C#
 
 ```
 [Serializable]
@@ -148,7 +148,7 @@ public class MyClass
 }
 ```
 
-Here is how you can do it from a scene through the sdk:
+### Code examples for scenes in the sdk
 
 Requesting user's mana balance:
 ```

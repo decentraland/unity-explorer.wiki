@@ -77,9 +77,20 @@ private void SignRequest(UnityWebRequest unityWebRequest)
 
 # Signing messages into the blockchain
 
-Web3 operations requires to be signed by a wallet (ie: Metamask). For example an SDK scene wants to allow the user to make an ERC20 transaction of XX tokens, or get the current ERC20 balance, or get the gas price, etc.
+Web3 operations requires to be authorized/signed by a wallet (ie: Metamask). For example an SDK scene wants to allow the user to make an ERC20 transaction of XX tokens, or get the current ERC20 balance, or get the gas price, etc.
 
-Based on [Metamask JSON RPC Api](https://docs.metamask.io/wallet/reference/json-rpc-api/) here is how you can execute `personal_sign` or `wallet_getPermissions` methods:
+Follows the [Metamask JSON RPC Api reference](https://docs.metamask.io/wallet/reference/json-rpc-api/) for messaging schemas.
+In order to complete the transactions, a request is sent to the [auth-server](https://github.com/decentraland/auth-server) and then a browser's tab is opened to allow the user to authorize the transaction. It is required that the user is already logged in, since it requires a valid `authChain`.
+By injecting an `EthereumController` provider into js context, scenes may request ethereum transactions following [EthereumController.sendAsync](https://js-sdk-toolchain.pages.dev/funcs/js_runtime_apis.__system_EthereumController_.sendAsync) specification, which will result in a schema equivalent to:
+```
+{
+    "id": number,
+    "jsonrpc": "2.0",
+    "result": the raw data from https://docs.metamask.io/wallet/reference/json-rpc-api/
+}
+```
+
+Here is how you can execute `personal_sign` or `wallet_getPermissions` methods in C#:
 
 ```
 [Serializable]
@@ -131,6 +142,127 @@ public class MyClass
         }, ct);
 
         Debug.Log($"List of permissions is: {JsonUtility.ToJson(permissions)}");
+    }
+}
+```
+
+Here is how you can do it from a scene through the sdk:
+
+Requesting user's mana balance:
+```
+import {createEthereumProvider} from "@dcl/sdk/ethereum-provider";
+import {ContractFactory, RequestManager} from "eth-connect";
+import manaAbi from "./contracts/manaAbi";
+
+export async function readUserManaBalance() {
+    try {
+        const provider = createEthereumProvider()
+        const requestManager = new RequestManager(provider)
+        const factory = new ContractFactory(requestManager, manaAbi)
+        const manaSepoliaContractAddress = '0xfa04d2e2ba9aec166c93dfeeba7427b2303befa9'
+        const contract = (await factory.at(manaSepoliaContractAddress)) as any
+        const userAddress = '0x...'
+        const balance = await contract.balanceOf(userAddress)
+    } catch (error) {
+        console.error('Errored reading user mana balance', error)
+    }
+}
+```
+
+Another example for requesting `eth_signTypedData_v4` method:
+```
+import {createEthereumProvider, RPCSendableMessage} from "@dcl/sdk/ethereum-provider";
+
+async function request(message: RPCSendableMessage): Promise<any> {
+  const provider = createEthereumProvider()
+  return new Promise((resolve, reject) =>
+      provider.sendAsync(message, (error, result) => {
+        if (error) {
+          reject(error)
+        }
+        resolve(result)
+      })
+  )
+}
+
+export async function signTypedData() {
+    try {
+      const userAddress = '0x...';
+      const result = await request({
+            id: 20,
+            jsonrpc: '2.0',
+            method: 'eth_signTypedData_v4',
+            params: [
+                userAddress,
+                {
+                    types: {
+                        EIP712Domain: [
+                            {
+                                name: 'name',
+                                type: 'string'
+                            },
+                            {
+                                name: 'version',
+                                type: 'string'
+                            },
+                            {
+                                name: 'chainId',
+                                type: 'uint256'
+                            },
+                            {
+                                name: 'verifyingContract',
+                                type: 'address'
+                            }
+                        ],
+                        Person: [
+                            {
+                                name: 'name',
+                                type: 'string'
+                            },
+                            {
+                                name: 'wallet',
+                                type: 'address'
+                            }
+                        ],
+                        Mail: [
+                            {
+                                name: 'from',
+                                type: 'Person'
+                            },
+                            {
+                                name: 'to',
+                                type: 'Person'
+                            },
+                            {
+                                name: 'contents',
+                                type: 'string'
+                            }
+                        ]
+                    },
+                    primaryType: 'Mail',
+                    domain: {
+                        name: 'Ether Mail',
+                        version: '1',
+                        chainId: 11155111,
+                        verifyingContract: '0xCcCCccccCCCCcCCCCCCcCcCccCcCCCcCcccccccC'
+                    },
+                    message: {
+                        from: {
+                            name: 'Cow',
+                            wallet: '0xCD2a3d9F938E13CD947Ec05AbC7FE734Df8DD826'
+                        },
+                        to: {
+                            name: 'Bob',
+                            wallet: '0xbBbBBBBbbBBBbbbBbbBbbbbBBbBbbbbBbBbbBBbB'
+                        },
+                        contents: 'Hello, Bob!'
+                    }
+                }
+            ]
+        })
+        console.log('Personal sign result', result)
+    } catch (error) {
+        console.error('Errored signing message', error)
     }
 }
 ```

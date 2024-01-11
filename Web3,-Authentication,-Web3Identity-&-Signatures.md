@@ -85,6 +85,16 @@ In order to complete the transactions, a request is sent to the [auth-server](ht
 
 By injecting an `EthereumController` provider into js context, scenes may request ethereum transactions following [EthereumController.sendAsync](https://js-sdk-toolchain.pages.dev/funcs/js_runtime_apis.__system_EthereumController_.sendAsync) specification.
 
+### Whitelisting
+
+In order to execute `IEthereumApi.SendAsync(...)` it is required that the rpc method is allowed in the client, otherwise it will throw a `Web3Exception`.
+
+`DappWeb3Authenticator` is the class that implements `IEthereumApi`. Via constructor it is possible to inject a whitelist. For example:
+
+```
+new DappWeb3Authenticator(..., whitelistMethods: new HashSet<string> { "eth_signTypedData_v4", "personal_sign", "wallet_getPermissions" });
+```
+
 ### From the explorer client (C#)
 
 ```

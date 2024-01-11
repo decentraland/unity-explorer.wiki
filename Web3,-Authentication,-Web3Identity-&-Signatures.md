@@ -143,7 +143,7 @@ public class MyClass
 
 ### From the SDK (ts/js)
 
-The `EthereumApiWrapper.SendAsync(...)` class which acts as a bridge through `Used by StreamingAssets/Js/Modules/EthereumController.js` responds to [SendAsyncResponse]](https://js-sdk-toolchain.pages.dev/interfaces/js_runtime_apis.__system_EthereumController_.SendAsyncResponse), being [jsonAnyResponse](https://js-sdk-toolchain.pages.dev/interfaces/js_runtime_apis.__system_EthereumController_.SendAsyncResponse#jsonAnyResponse) field represented in the schema:
+The `EthereumApiWrapper.SendAsync(...)` class which acts as a bridge through `Used by StreamingAssets/Js/Modules/EthereumController.js` responds to [SendAsyncResponse](https://js-sdk-toolchain.pages.dev/interfaces/js_runtime_apis.__system_EthereumController_.SendAsyncResponse), being [jsonAnyResponse](https://js-sdk-toolchain.pages.dev/interfaces/js_runtime_apis.__system_EthereumController_.SendAsyncResponse#jsonAnyResponse) field represented in the schema:
 ```
 {
     "id": number,

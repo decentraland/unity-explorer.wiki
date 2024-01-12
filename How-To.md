@@ -368,7 +368,7 @@ But there are sometimes, when we're modifying the implementation of an already e
 
 ![image](https://github.com/decentraland/unity-explorer/assets/64659061/301ce7bb-948a-4558-a935-7fa5adf845a3)
 
-## How to run specific SDK test scenes locally
+## How to run specific Decentraland Test Scenes locally
 You could be interested in test some scenes from the [Decentraland repository](https://github.com/decentraland/sdk7-goerli-plaza) but you only want to execute some of them in a isolated way without having to load all the rest of the scenes.
 
 To do so, you can follow the steps below:

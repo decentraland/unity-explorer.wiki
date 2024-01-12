@@ -340,7 +340,7 @@ In `Tests` you can create systems directly by calling a constructor. Consider ex
 - Instead of making a query every time such a component is needed consider caching it and save into a `SingleInstanceEntity` field
 
 # Test local scenes
-In order walk around all the existing [SDK test scenes](https://github.com/decentraland/sdk7-goerli-plaza) that Decentraland provides for testing purposes we already have the way to do it in our project simply choosing, while we're playing the `DynamicSceneLoading` scene, the option `https://sdk-test-scenes.decentraland.zone` in the realm dropdown, then these scenes will load.
+In order walk around all the existing [SDK test scenes](https://github.com/decentraland/sdk7-goerli-plaza) that Decentraland provides for testing purposes we already have the way to do it in our project simply choosing, while we're playing the `DynamicSceneLoading` scene, the option `https://sdk-test-scenes.decentraland.zone` in the realm dropdown, then these scenes will load (see how to run specific tests scenes in the section below).
 
 ![image](https://i.postimg.cc/zGqm9R7C/Realm-Dropdown.png)
 
@@ -367,3 +367,29 @@ But there are sometimes, when we're modifying the implementation of an already e
 **6. Test our local scene from our project:** Click on Play in Unity, select the new realm in the dropdown and that's it!
 
 ![image](https://github.com/decentraland/unity-explorer/assets/64659061/301ce7bb-948a-4558-a935-7fa5adf845a3)
+
+## How to run specific SDK test scenes locally
+You could be interested in test some scenes from the [Decentraland repository](https://github.com/decentraland/sdk7-goerli-plaza) but you only want to execute some of them in a isolated way without having to load all the rest of the scenes.
+
+To do so, you can follow the steps below:
+1. Clone the `sdk7-goerli-plaza` repository from [here](https://github.com/decentraland/sdk7-goerli-plaza).
+2. Modify the `dcl-workspace.json` file in order to have ONLY the list of scene paths that you want to test. For example:
+```
+{
+  "folders": [
+    {
+      "path": "advanced-avatar-swap"
+    },
+    {
+      "path": "avatar-swap"
+    },
+    {
+      "path": "Cube"
+    }
+  ]
+}
+```
+3. In the console, run `npm i` and then `npm run start` to run the scenes locally.
+4. Click on Play in Unity and select the realm `http://127.0.0.1:8000` in the dropdown.
+
+And that's it! Only the specific scenes that you annotated in `dcl-workspace.json` will be compiled and executed, and will run together from Unity editor.

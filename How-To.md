@@ -84,6 +84,13 @@ It's super hard to detect as ref StreamableLoadingState state will not throw any
 
 So the change will apply eventually to an indefinite component: lucky you if it is just an empty reserved cell but it can be also another valid entity that will be modified accidentally!
 
+> :warning: **Every Protobuf component needs to be registered at the [ComponentsContainer](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/Scripts/Global/ComponentsContainer.cs#L33) in order to be correctly detected by systems**
+
+## How to use "IsDirty" property on Protobuf Components
+The `partial` definition of the specific Protobuf Component should be defined at [IDirtyMarker](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/Scripts/ProtobufPartialClasses/IDirtyMarker.cs).
+
+`ResetDirtyFlagSystem<T>.InjectToWorld(ref builder);` should be called before the pertinent System `InjectToWorld()` call
+
 ## How to clean up components
 
 Cleaning up can result in (but not limited to) the following actions:
@@ -321,6 +328,8 @@ In `Tests` you can create systems directly by calling a constructor. Consider ex
 
 
 # Design components
+
+- 
 - In terms of `ECS` there is no difference between `SDK` components (from `Proto`) and written by us
 - If you need to enrich an entity (created with an `SDK` component) with additional data create a separate component: by filtering you will be able to recognize which `components` are not processed yet
 - Keep the balance between separate `components` and `state`:

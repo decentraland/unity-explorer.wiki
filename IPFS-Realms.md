@@ -43,7 +43,7 @@ public async UniTask SetAsync(Profile profile, CancellationToken ct)
         },
         pointers = new List<string> { profile.UserId },
         timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
-        type = "profile",
+        type = IpfsRealmEntityType.Profile.ToEntityString(),
         metadata = profileDto,
     };
 

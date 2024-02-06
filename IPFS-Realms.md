@@ -35,7 +35,7 @@ public async UniTask SetAsync(Profile profile, CancellationToken ct)
 
     var entity = new IpfsRealmEntity<GetProfileJsonRootDto>
     {
-        version = "v3",
+        version = IpfsRealmEntity<GetProfileJsonRootDto>.DEFAULT_VERSION,
         content = new List<IpfsRealmEntity<GetProfileJsonRootDto>.Files>
         {
             new () { file = "body.png", hash = faceHash },

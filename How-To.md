@@ -402,3 +402,14 @@ To do so, you can follow the steps below:
 4. Click on Play in Unity and select the realm `http://127.0.0.1:8000` in the dropdown.
 
 And that's it! Only the specific scenes that you annotated in `dcl-workspace.json` will be compiled and executed, and will run together from Unity editor.
+
+# Test media streaming
+In the current project **media streaming** is implemented via external package, namely AVPro. This package is imported during the build process on CI. In order to test media streaming in editor you need to 
+1. Import AVPro package. Trial/preview version of it can be downloaded from the official [github repository](https://github.com/RenderHeads/UnityPlugin-AVProVideo/releases). At the moment of writing this documentation AVPro version used in this project was 2.8.0. 
+2. Add `csc.rsp` file to the `Assets` folder with only one line `-define:AV_PRO_PRESENT` in this file.
+3. Close and re-open Unity Editor, so the define symbols are updated.
+4. Verify that symbol is recognized by checking `DCL.MediaPlayer.asmdef` in inspector. You should not see red sign in front of Define Constraints `AV_PRO_PRESENT` there.
+
+After importing trial package you can
+1. run `MediaStreaming` sdk-scene from `StaticSceneLoader.unity` scene to verify that media streaming is working. This scene includes both audio- and video streams.
+2. run `Main.unity` scene on `https://sdk-team-cdn.decentraland.org/ipfs/streaming-world-main` realm and run to coordinates (-12,-3) to observe video played on the big screen (in the open cinema scene)

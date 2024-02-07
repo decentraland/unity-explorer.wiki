@@ -404,7 +404,7 @@ To do so, you can follow the steps below:
 And that's it! Only the specific scenes that you annotated in `dcl-workspace.json` will be compiled and executed, and will run together from Unity editor.
 
 # Test media streaming
-In the current project **media streaming** is implemented via external package, namely AVPro. This package is imported during the build process on CI. In order to test media streaming in editor you need to 
+In the current project, **media streaming** is implemented via external package, namely AVPro. This package is imported during the build process on CI. In order to test media streaming in editor
 1. Import AVPro package. Trial/preview version of it can be downloaded from the official [github repository](https://github.com/RenderHeads/UnityPlugin-AVProVideo/releases). At the moment of writing this documentation AVPro version used in this project was 2.8.0. 
 2. Add `csc.rsp` file to the `Assets` folder with only one line `-define:AV_PRO_PRESENT` in this file.
 3. Close and re-open Unity Editor, so the define symbols are updated.

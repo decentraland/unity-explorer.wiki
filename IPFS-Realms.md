@@ -9,6 +9,8 @@ Catalysts in Decentraland follows [IPFS](https://en.wikipedia.org/wiki/InterPlan
 Here is an example on how to publish a profile.
 
 ```
+using IpfsProfileEntity = DCL.Ipfs.EntityDefinitionGeneric<DCL.Profiles.GetProfileJsonRootDto>;
+
 private readonly IRealmData realm;
 private readonly Dictionary<string, byte[]> files = new ();
 
@@ -33,10 +35,10 @@ public async UniTask SetAsync(Profile profile, CancellationToken ct)
     profileDto.avatars[0].avatar.snapshots.body = bodyHash;
     profileDto.avatars[0].avatar.snapshots.face256 = faceHash;
 
-    var entity = new IpfsRealmEntity<GetProfileJsonRootDto>
+    var entity = new IpfsProfileEntity
     {
-        version = IpfsRealmEntity<GetProfileJsonRootDto>.DEFAULT_VERSION,
-        content = new List<IpfsRealmEntity<GetProfileJsonRootDto>.Files>
+        version = IpfsProfileEntity.DEFAULT_VERSION,
+        content = new List<ContentDefinition>
         {
             new () { file = "body.png", hash = faceHash },
             new () { file = "face256.png", hash = bodyHash },

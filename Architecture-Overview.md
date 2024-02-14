@@ -135,6 +135,24 @@ if no settings are required `NoExposedPluginSettings` can be used to prevent con
 
   <img width="490" alt="Screenshot 2023-08-14 164048" src="https://github.com/decentraland/unity-explorer/assets/118179774/4333c6f8-89e9-4376-9ae7-6faf8ab6e818">
 
+  `DCLGlobalPluginBase<TSettings>` provides a common initialization scheme for plugins with dependency on the global `World` and/or `Player Entity` (or any other entities that can exist in the world):
+     - In `InitializeAsyncInternal` assets can be loaded asynchronously, and all the dependencies that do not rely on the world can be set up immediately
+     - `InitializeAsyncInternal` returns a special continuation delegate that will be executed when the global world is injected. It's assumed that it's possible to make all the required closures to shorten the code as much as possible and avoid introducing boilerplate fields explicitly.
+     - it allows avoiding extra methods in `Controllers` to inject `World` and `Entity` which break `constructor` conceptually
+
+     ```
+     protected override async UniTask<ContinueInitialization?> InitializeAsyncInternal(MinimapSettings settings, CancellationToken ct)
+        {
+            MinimapView? prefab = (await assetsProvisioner.ProvideMainAssetAsync(settings.MinimapPrefab, ct: ct)).Value.GetComponent<MinimapView>();
+
+            return (ref ArchSystemsWorldBuilder<Arch.Core.World> world, in GlobalPluginArguments _) =>
+            {
+                mvcManager.RegisterController(new MinimapController(MinimapController.CreateLazily(prefab, null),
+                    mapRendererContainer.MapRenderer, mvcManager, placesAPIService, TrackPlayerPositionSystem.InjectToWorld(ref world)));
+            };
+        }
+      ```
+
 - **World**: corresponds to everything else that exists per *scene* basis
   
   

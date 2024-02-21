@@ -70,3 +70,11 @@ Provides a possibility to control `Fog` per quality level
 ![image](https://github.com/decentraland/unity-explorer/assets/118179774/8f203f3f-5406-4ca4-bce6-a5b3a976e36c)
 
 Fog requires support from the shader side. If it's not supported then Fog will not affect such assets at all
+
+## Custom behavior is applied at Editor Time.
+
+If `Update In Editor` is ticked then all the aforementioned behavior is applied to the currently open scene automatically.
+
+![image](https://github.com/decentraland/unity-explorer/assets/118179774/9492b387-e68c-436e-911a-aef640fce5c7)
+
+If the game is launched from the `Main` scene it's always applied at runtime.

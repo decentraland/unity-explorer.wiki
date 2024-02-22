@@ -7,6 +7,8 @@ To do this
 
 2. Adding a new SSH key to your account: [https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account#adding-a-new-s[…]to-your-account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account#adding-a-new-s[%E2%80%A6]to-your-account) 
 
+2. Update known_hosts [https://github.blog/2023-03-23-we-updated-our-rsa-ssh-host-key/](https://github.blog/2023-03-23-we-updated-our-rsa-ssh-host-key/)
+
 
 ## LODs
 By default LOD's are currentlty disabled in Explorer Alpha because they are too big to be packaged with the build. They can however be downloaded and integrated manually for testing.

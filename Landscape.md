@@ -68,7 +68,7 @@ The Landscape system uses Unity's Terrain API, which is automatically set up bas
 
 ## TerrainGenerationData
 
-This is the main asset used by the TerrainGenerator class. 
+This is the main asset used by the `TerrainGenerator` class. 
 This class contains all the configurable settings for the terrain and also the heightmap noise, materials, tree, and detail assets.
 
 ## LandscapeAsset

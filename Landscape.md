@@ -75,4 +75,12 @@ This class contains all the configurable settings for the terrain and also the h
 
 This class defines an asset for the terrain, it can be a tree with LODs (or whatever physical asset) or just a detail (which is commonly grass and flowers) that has no colliders.
 
+# Empty parcel heightmaps
 
+Since we don't want to have mountains on single 1x1 empty parcels, we came up with a system that defines the max height of an empty parcel based on how many empty parcels it has around it.
+
+![image](https://github.com/decentraland/unity-explorer/assets/7646450/abdf2591-3aba-4c36-a7eb-1d0ad8e6670d)
+
+In this example you can see that owned parcels are marked with an `x`, the empty parcel that is far away from the owned parcels will have a higher height than the others.
+
+The base height of each point of the empty parcel is interpolated linearly toward the height of the neighboring parcels so they are properly blending. This is also multiplied by the noise of the heightmap.

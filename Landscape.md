@@ -54,7 +54,7 @@ Generated noise supports negative values, so they can be used to generate rivers
 
 ## Generating a Texture
 
-Since the terrain API does not receive a texture in multiple parts of it, the Noise generator only creates values, it does not create a Texture.
+Since the Unity's terrain API does not accept a texture as an input in multiple parts of it, the Noise generator only creates values, it does not create a Texture.
 
 But if you want an example on how we create a texture for the Noise Data inspector you can check the `NoiseTextureGenerator` class which uses the same `INoiseGenerator` to generate the data and then uses a `RenderTexture` and a `ComputeBuffer` to create the texture. 
 

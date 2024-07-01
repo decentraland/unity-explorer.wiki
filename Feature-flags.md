@@ -20,6 +20,7 @@ We require to set the `FeatureFlagOptions options` param:
 ### How to change options through program args
 
 `--feature-flags-url`: represents the `options.URL` param to use different servers.
+
 `--feature-flags-hostname`: represents the `options.Hostname` param as it is required to provide the configuration either for org, zone or local development.
 
 An example if you want to set local development mode:

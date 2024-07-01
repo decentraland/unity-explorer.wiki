@@ -19,11 +19,20 @@ We require to set the `FeatureFlagOptions options` param:
 
 ### How to change options through program args
 
-`--feature-flags-url`: you can set the `options.URL` param to fetch different FF configurations. Example:
+`--feature-flags-url`: represents the `options.URL` param to use different servers.
+`--feature-flags-hostname`: represents the `options.Hostname` param as it is required to provide the configuration either for org, zone or local development.
+
+An example if you want to set local development mode:
 
 ```
 #!/bin/bash
-./Decentraland.app --feature-flags-url https://feature-flags.decentraland.zone
+./Decentraland.app --feature-flags-url https://feature-flags.decentraland.zone --feature-flags-hostname localhost
+```
+
+Another example if you want to set it on zone (dev):
+```
+#!/bin/bash
+./Decentraland.app --feature-flags-url https://feature-flags.decentraland.zone --feature-flags-hostname https://decentraland.zone
 ```
 
 ## How to check if a feature is enabled

@@ -19,14 +19,18 @@ The INotificationsBusController
 allows us to subscribe to specific notification types and execute a callback.
 
 We can also subscribe to a click of specific notification types with the `SubscribeToNotificationTypeClick` function. 
+
 I.E. when we click on a notification of a new item received currently the client opens the backpack.
 
+
 The AddNotification function is also exposed in order to allow the creation of local notifications that will take advantage of the structure. 
+
 I.E. once we set a parcel as destination and reach it an internal notification is displayed on top of the screen.
 
 # Retrieving remote notifications
 
 In order to retrieve notifications from the BE the current approach is just via HTTP polling at the following URL: https://notifications.decentraland.org/notifications (.zone if we want to test in the dev environment).
+
 Some query params are also supported to filter the notifications (more info [here](https://github.com/decentraland/notifications-workers/tree/main?tab=readme-ov-file#get-notifications))
 You can see the usage of this in the NotificationsRequestController.cs class.
 

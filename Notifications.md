@@ -23,7 +23,8 @@ I.E. once we set a parcel as destination and reach it an internal notification i
 
 # Retrieving remote notifications
 
-In order to retrieve notifications from the BE the current approach is just via HTTP polling at the following URL: https://notifications.decentraland.org/notifications (.zone if we want to test in the dev environment), some query params are also supported to filter the notifications (more info here https://github.com/decentraland/notifications-workers/tree/main?tab=readme-ov-file#get-notifications )
+In order to retrieve notifications from the BE the current approach is just via HTTP polling at the following URL: https://notifications.decentraland.org/notifications (.zone if we want to test in the dev environment).
+Some query params are also supported to filter the notifications (more info [here](https://github.com/decentraland/notifications-workers/tree/main?tab=readme-ov-file#get-notifications))
 You can see the usage of this in the NotificationsRequestController.cs class.
 
 # Adding support for a new remote notification

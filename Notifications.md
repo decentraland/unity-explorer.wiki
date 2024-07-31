@@ -18,10 +18,10 @@ The INotificationsBusController
 ```
 allows us to subscribe to specific notification types and execute a callback.
 
-We can also subscribe to a click of specific notification types with the `SubscribeToNotificationTypeClick` function.
+We can also subscribe to a click of specific notification types with the `SubscribeToNotificationTypeClick` function. 
 I.E. when we click on a notification of a new item received currently the client opens the backpack.
 
-The AddNotification function is also exposed in order to allow the creation of local notifications that will take advantage of the structure.
+The AddNotification function is also exposed in order to allow the creation of local notifications that will take advantage of the structure. 
 I.E. once we set a parcel as destination and reach it an internal notification is displayed on top of the screen.
 
 # Retrieving remote notifications

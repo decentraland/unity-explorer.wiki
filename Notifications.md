@@ -7,7 +7,7 @@ The notifications were generally visible in the DCL website once a user logged i
 
 Because in the client a series of actions can be called based on the type of notification we receive or interact with, a controller has been created to allow easy injection in any needed class.
 The INotificationsBusController
-`
+```
     public interface INotificationsBusController
     {
         void AddNotification(INotification notification);
@@ -15,7 +15,7 @@ The INotificationsBusController
         void SubscribeToNotificationTypeClick(NotificationType desiredType, NotificationsBusController.NotificationClickedDelegate listener);
         void SubscribeToNotificationTypeReceived(NotificationType desiredType, NotificationsBusController.NotificationReceivedDelegate listener);
     }
-`
+```
 allows us to subscribe to specific notification types and execute a callback.
 
 The AddNotification function is also exposed in order to allow the creation of local notifications that will take advantage of the structure.

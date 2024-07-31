@@ -40,4 +40,5 @@ In case a new notification type is defined in the BE, to add the client counterp
 * Add a new NotificationType with the same name as the BE one (available [here](https://github.com/decentraland/schemas/blob/main/src/platform/notifications/notifications.ts))
 * Add a new class that extends NotificationBase in the NotificationTypes folder and define the metadata with the proper json naming
 * Add the class instantiation in the NotificationJsonDtoConverter
+
 And then you can subscribe to this new notification type wherever needed

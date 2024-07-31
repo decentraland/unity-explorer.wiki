@@ -42,3 +42,27 @@ In case a new notification type is defined in the BE, to add the client counterp
 * Add the class instantiation in the NotificationJsonDtoConverter
 
 And then you can subscribe to this new notification type wherever needed
+
+# Testing remote notifications locally
+
+In order to test notifications we need to point to the .zone notification retrieval endpoint and then send some requests to the notification processor at https://notifications-processor.decentraland.io/notifications
+
+I.E. if we want to test a reward assignment notification we can send a POST to https://notifications-processor.decentraland.io/notifications with the following body:
+```
+[
+    {
+        "type": "reward_assignment",
+        "address": "{receiverAddress}",
+        "eventKey": "{uniqueId}",
+        "metadata": {
+            "title": "New item received",
+            "tokenName": "DCLGX24 Pants",
+            "tokenImage": "https://peer.decentraland.org/lambdas/collections/contents/urn:decentraland:matic:collections-v2:0x0ae365f8acc27f2c95fc7d60cf49a74f3af21573:1/thumbnail",
+            "description": "This DCLGX24 Pants is already in your backpack",
+            "tokenRarity": "uncommon"
+        },
+        "timestamp": {timestamp}
+    }
+]
+```
+In addition we need to provide an auth bearer header that won't be provided here for security reasons, it can be asked to the BE team

@@ -55,7 +55,7 @@ public void DoStuff()
 }
 ```
 
-## Variants
+## How to get content of a feature flag (variants)
 
 Refer to: https://gh.getunleash.io/reference/strategy-variants#what-are-strategy-variants
 

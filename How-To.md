@@ -84,6 +84,42 @@ It's super hard to detect as ref StreamableLoadingState state will not throw any
 
 So the change will apply eventually to an indefinite component: lucky you if it is just an empty reserved cell but it can be also another valid entity that will be modified accidentally!
 
+> :warning: **Passing `Entity` by reference**
+
+E.g. you have a query
+
+```        
+        protected void TestQuery(in Entity entity)
+        {
+            World.Add(entity, new Component1());
+            World.Add(entity, new Component2());
+        }
+```
+
+`Component1` will be properly added according to `World.Add(entity, new Component1())`. However it leads to a structural change and `in Entity entity` will start to refer to another region of memory so the second operation won't be executed properly `World.Add(entity, new Component2())`.
+
+Yet it is possible to execute ir properly if `Entity` is passed as a value:
+```        
+        protected void TestQuery(Entity entity)
+        {
+            World.Add(entity, new Component1());
+            World.Add(entity, new Component2());
+        }
+```
+
+In this case `Entity` is copied to the stack and won't be modified after the first structural change.
+
+**Mutable vs immutable reference**
+
+- You should clarify your intentions: if you expect your method to modify the value passed you should use `ref` modifier. Otherwise use `in` modifier. Thus, you state explicitly whether your logic changes the original value or not. In both cases value type instance won't be copied and will be passed by reference.
+- It's possible to declare `ref readonly var` to specify immutability of the reference. E.g. `ref readonly var c = ref world.Get<PromiseTrackingInfoComponent>(entity);`
+
+**Reference vs Value Copy**
+
+- Reference size is equal to the OS' bit-depth. Nowadays we don't consider 32-bit systems at all, so the size is `64` bits
+- It does not make sense to pass by reference any structures of size equal or below that, e.g. `Entity` contains a single `int` id so its size is `32` bits. Structures slightly above `64` bits are handled by stack with ease as well
+- Stack performance can struggle significantly if large memory blocks are copied, it's noticeable in `Profiler` as `string.memcpy`. A good example is `MaterialData` that contains a lot of fields and nested structures. In case you have no intentions to modify the original value prefer using `in` modifier instead
+
 > :warning: **Every Protobuf component needs to be registered at the [ComponentsContainer](https://github.com/decentraland/unity-explorer/blob/main/Explorer/Assets/Scripts/Global/ComponentsContainer.cs#L33) in order to be correctly detected by systems**
 
 ## How to use "IsDirty" property on Protobuf Components

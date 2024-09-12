@@ -34,3 +34,4 @@ In turn Remote Entities function completely differently:
 - Apart from `Scene` LiveKit room there is an `Island` room 
    - We don't use `Island` for scene synchronization as it leads to broadcasting of irrelevant data and it can consume all bandwidth
    - However, we use it in `unity-renderer` as there is not concept of `Scene` rooms. It can lead to additional confusion if two versions are compared face-to-face
+   - But we use `Island` to display other participants (as otherwise the world would be empty and users would pop-up out of nowhere when host enters the scene)

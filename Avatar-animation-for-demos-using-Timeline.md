@@ -1,4 +1,5 @@
 (Still in branch feat/add-playables-to-control-avatar)
+
 You can animate random avatars using the Timeline to prepare in-editor demos. Currently it is possible to make avatars do the following actions:
 
 * **Teleport**: It sets the position and the rotation of the avatar by copying a Transform. The main purpose of this is to let you play the timeline several times so every avatar starts always at a given position.

@@ -17,6 +17,7 @@ First, you need to create a Timeline asset.
 4. Press the Create button and save the asset wherever you want. Now the window should show a timeline. A PlayableDirector component as been added to the GameObject.
 5. In Inspector, **set Update Method to Manual**. The `PlayableDirectorUpdating` system will be in charge of getting the instance and updating it every frame.
 6. Set Play On Awake to false.
+
 ![imagen](https://github.com/user-attachments/assets/69811528-e2ea-44e2-8492-d36b24f07c5f)
 
 ## Adding tracks and clips

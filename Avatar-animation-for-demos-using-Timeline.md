@@ -1,3 +1,4 @@
+(Still in branch feat/add-playables-to-control-avatar)
 You can animate random avatars using the Timeline to prepare in-editor demos. Currently it is possible to make avatars do the following actions:
 
 * **Teleport**: It sets the position and the rotation of the avatar by copying a Transform. The main purpose of this is to let you play the timeline several times so every avatar starts always at a given position.
@@ -23,3 +24,11 @@ Once there is a track, you can add animation clips on it by right-clicking on th
 
 # Important note
 When you create the random avatars using the Debug panel, be sure you leave the `Network avatar` checkbox empty, otherwise some animations will not work.
+
+# About the implementation
+You can find most of the code in DCL/AvatarAnimation/Editor. It is only available in Editor obviously.
+If you want to create a new type of clip, declare a new class that inherits from `PlayableAsset` and another one that inherits from `BaseAvatarPlayableBehaviour`.
+
+Since all this staff is not integrated in the ECS world, you need a special way to access its content, which is `GlobalWorld.ECSWorldInstance`.
+
+The system PlayableDirectorUpdatingSystem is in charge of locating the only object in the scene that has a PlayableDirector component and updating it at the appropriate moment, depending on the order of execution of the system with respect to others. This had to be done because otherwise the changes performed by the clips may be overriden by the logic in some systems, as Unity updated the Timeline separately and we could not assure when.

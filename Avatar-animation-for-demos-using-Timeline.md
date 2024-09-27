@@ -21,5 +21,5 @@ At the top left corner of the Timeline windows you can see a cross. When you unf
 
 Once there is a track, you can add animation clips on it by right-clicking on the clips area and selecting "Add Avatar movement clip" or any other clip from the context menu. Clips cannot blend. By selecting a clip you can set its parameters in the Inspector. Read the tooltips to learn how they affect the animation.
 
-## Important note
+# Important note
 When you create the random avatars using the Debug panel, be sure you leave the `Network avatar` checkbox empty, otherwise some animations will not work.

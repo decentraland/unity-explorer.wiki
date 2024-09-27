@@ -17,6 +17,7 @@ First, you need to create a Timeline asset.
 4. Press the Create button and save the asset wherever you want. Now the window should show a timeline. A PlayableDirector component as been added to the GameObject.
 5. In Inspector, **set Update Method to Manual**. The `PlayableDirectorUpdating` system will be in charge of getting the instance and updating it every frame.
 6. Set Play On Awake to false.
+![imagen](https://github.com/user-attachments/assets/69811528-e2ea-44e2-8492-d36b24f07c5f)
 
 ## Adding tracks and clips
 At the top left corner of the Timeline windows you can see a cross. When you unfold it you can select DCL.AvatarAnimation->Avatar Track. That will create a new row with an empty field. There you can attach the `AvatarBase` of an existing avatar from the scene. Of course you will have to do this at runtime, every time you play the application. You can either drag and drop the instance from the scene hierarchy or click on the field and get it from the list. You can add as many avatar tracks as you want.

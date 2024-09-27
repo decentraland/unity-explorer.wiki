@@ -6,6 +6,8 @@ You can animate random avatars using the Timeline to prepare in-editor demos. Cu
 * **Move**: The avatar moves forward and turns to the left or to the right. If you want it to turn 180º while walking, you should animate the rotation without translation, and then make it walk again, as the "turn" animation is not available. The avatar stops when the clip ends.
 * **Play emote**: It is possible to make the avatar play any emote, it does not matter whether it is downloaded or not. It can be looped and will stop as soon as the clip ends.
 
+https://github.com/user-attachments/assets/ef2c3937-1574-4e71-b6b7-e73708fa7342
+
 # Working with the Timeline
 
 ## Timeline creation

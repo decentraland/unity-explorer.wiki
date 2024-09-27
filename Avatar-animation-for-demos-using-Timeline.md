@@ -31,4 +31,4 @@ If you want to create a new type of clip, declare a new class that inherits from
 
 Since all this staff is not integrated in the ECS world, you need a special way to access its content, which is `GlobalWorld.ECSWorldInstance`.
 
-The system PlayableDirectorUpdatingSystem is in charge of locating the only object in the scene that has a PlayableDirector component and updating it at the appropriate moment, depending on the order of execution of the system with respect to others. This had to be done because otherwise the changes performed by the clips may be overriden by the logic in some systems, as Unity updated the Timeline separately and we could not assure when.
+The system `PlayableDirectorUpdatingSystem` is in charge of locating the only object in the scene that has a `PlayableDirector` component and updating it at the appropriate moment, depending on the order of execution of the system with respect to others. This had to be done because otherwise the changes performed by the clips may be overriden by the logic in some systems, as Unity updated the Timeline separately and we could not assure when.

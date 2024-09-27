@@ -19,7 +19,7 @@ First, you need to create a Timeline asset.
 ## Adding tracks and clips
 At the top left corner of the Timeline windows you can see a cross. When you unfold it you can select DCL.AvatarAnimation->Avatar Track. That will create a new row with an empty field. There you can attach the `AvatarBase` of an existing avatar from the scene. Of course you will have to do this at runtime, every time you play the application. You can either drag and drop the instance from the scene hierarchy or click on the field and get it from the list. You can add as many avatar tracks as you want.
 
-Once there is a track, you can add animation clips on it by right-clicking on the clips area and selecting "Add Avatar movement clip" or any other clip from the context menu. Clips cannot blend. By selecting a clip you can set its parameters in the Inspector. Read the tooltips to learn how they affect the animation.
+Once there is a track, you can add animation clips on it by right-clicking on the clips area and selecting "Add Avatar movement clip" or any other clip from the context menu. Clips cannot blend. By selecting a clip you can set its parameters in the Inspector. Read the tooltips to learn how they affect the animation (they may not appear while playing).
 
 # Important note
 When you create the random avatars using the Debug panel, be sure you leave the `Network avatar` checkbox empty, otherwise some animations will not work.

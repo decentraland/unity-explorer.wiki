@@ -1,4 +1,4 @@
-## Install NodeJS
+## Installing NodeJS
 
 1. Download the installer from here: [https://nodejs.org/en](https://nodejs.org/en)
 2. Press next in all steps. If it asks you whether to "install tools for native modules", install it too.

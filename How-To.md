@@ -407,65 +407,6 @@ Beware that environment scenes are currently not being converted to Asset Bundle
 3. Set Custom Realm to "https://sdk-team-cdn.decentraland.org/ipfs/sdk7-test-scenes-main-next".
 4. Hit PLAY and that test environment should load with all of its deployed scenes
 
-
-# How to connect to a local scene (Unity Editor / Custom Build / Latest Released Build)
-
-## Running the scene
-
-**1. Download the desired SDK7 scene:** e.g. [SDK7 Scene Template](https://github.com/decentraland/sdk7-scene-template) / [Any scene from SDK7 Test Scenes](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/54,-55-Testing-3d-models/) / [Any scene from the Goerli Plaza Test Scenes](https://github.com/decentraland/sdk7-goerli-plaza/tree/main/Shark-animation).
-
-**2. Run the scene locally:** Open a console at the root of the scene folder and run `npm i` (alternatively if you run `npm i @dcl/sdk@latest` you can make sure you are using the latest SDK released version). Once it finishes, execute `npm run start -- --explorer-alpha`. This will create the compiled bin file in `sdk7-scene-template/bin/`. 
-
-**3. The Latest Released Build of the Explorer opens:** The command ran in step 2 ends up openiong the **Latest Released Build** (that gets downloaded by the launcher) and connects it to the locally running scene. If you want to test the scene with the latest released build of the Explorer then next steps are not needed.
-
-**4. Close the Launcher / Explorer that auto-opened:** Since you will be connecting to it with Unity Editor or a custom build.
-
-**Note: Modify the scene's code to your liking:** Modify the code files inside `sdk7-scene-template/src/` according to your needs and it will be automatically updated on the connected Explorer. Remember that you have the [SDK Documentation](https://docs.decentraland.org/creator/) available to learn how to implement each component from the SDK side.
-
-### (Optional) run a local test environment with several scenes (AKA SDK Workspace)
-For example you could be interested in testing some scenes from the [SDK Goerli Plaza Test Scenes](https://github.com/decentraland/sdk7-goerli-plaza) and you want to some/all of them together.
-
-1. Clone the [sdk7-goerli-plaza](https://github.com/decentraland/sdk7-goerli-plaza) repo.
-2. Modify the `dcl-workspace.json` file in order to have ONLY the list of scene paths that you want to test. For example:
-```
-{
-  "folders": [
-    {
-      "path": "advanced-avatar-swap"
-    },
-    {
-      "path": "avatar-swap"
-    },
-    {
-      "path": "Cube"
-    }
-  ]
-}
-```
-3. In the console, run `npm i` and then `npm run start -- --explorer-alpha` to run the workspace locally.
-
-## Connecting Unity Editor to the scene
-
-1. Set the Main Scene Loader -> Startup Config -> Initial Realm to "Localhost".
-2. Set the initial position to one of the locally running scene.
-3. Toggle the "Use Remote Asset Bundles" according to your need. If it's off then the original raw GLTFs from the locally running scene will be loaded instead of downloading their asset bundle version (if it exists)
-4. Hit PLAY and the editor should connect to the locally running scene
-
-## Connecting A custom build to the scene
-
-Custom builds can be just locally built executables or for example the PR builds exposed by the CI.
-
-Run the build from a console/terminal specifying the needed parameters, for example:
-
-### WinOS
-
-`"C:\Users\[YOUR-USER]\Downloads\Decentraland_windows64\Decentraland.exe" --realm http://127.0.0.1:8000 --position 54,-55 --local-scene true --debug`
-
-### MacOS
-
-`open Decentraland.app --args --realm http://127.0.0.1:8000 --position 54,-55 --local-scene true --debug`
-
-
 # How to open the Explorer with parameters
 
 ## Deep Link

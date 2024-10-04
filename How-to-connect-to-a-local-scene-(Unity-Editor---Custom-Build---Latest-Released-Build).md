@@ -65,4 +65,4 @@ You can work with the scene using an editor like VSCode as explained here: [http
 
 If you change the source code of the scene (subfolder `src`, `index.ts` for example) you should see how those changes are replicated in Unity after some seconds.
 
-If you want to change other data, like the parcels of the scene, you would modify the `scene.json` file and then stop the scene in the console (Control+C), and run it again.
+If you want to change other data, like the parcels of the scene, you would modify the `scene.json` file and then stop the scene in the console (press Control+C in the console), and run it again.

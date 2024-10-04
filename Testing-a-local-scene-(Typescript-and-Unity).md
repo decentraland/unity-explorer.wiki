@@ -30,7 +30,7 @@ If it opens a tab in the browser, just close it.
 
 2. In Unity, in the `main` scene, there is an object called `EntryPoint`. Select it and change the value of the `Initial Realm` field to `Localhost.`
 
-If you play the scene, it should automatically load the local scene after you log in.
+If you play the Unity scene, it should automatically load the local scene after you log in.
 
 Keep the console open.
 

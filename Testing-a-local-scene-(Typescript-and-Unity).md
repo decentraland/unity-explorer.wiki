@@ -2,33 +2,33 @@ If you need to test how some scene features work in the Explorer, you need to se
 
 ## Install NodeJS
 
-Download the installer from here: [https://nodejs.org/en](https://nodejs.org/en)
+1. Download the installer from here: [https://nodejs.org/en](https://nodejs.org/en)
 
-Press next in all steps. If it asks you whether to "install tools for native modules", install it too.
+2. Press next in all steps. If it asks you whether to "install tools for native modules", install it too.
 
-Open a console (cmd or powershell) and type `node -v` to check that it is correctly installed.
+3. Open a console (cmd or powershell) and type `node -v` to check that it is correctly installed.
 
 ## Get the SDK7 scene template
 
 This is the source code of the scene you will modify and execute.
 
-Download it from [https://github.com/decentraland/sdk7-scene-template](https://github.com/decentraland/sdk7-scene-template)
+1. Download it from [https://github.com/decentraland/sdk7-scene-template](https://github.com/decentraland/sdk7-scene-template)
 
 Put it wherever you want.
 
 ## Setup the scene with NodeJS
 
-Open a console (cmd or powershell) and go to the folder of the scene.
+1. Open a console (cmd or powershell) and go to the folder of the scene.
 
-Execute the command: `npm install`
+2. Execute the command: `npm install`
 
 ## Run the scene and connect from Unity
 
-If everything went ok, in the console, at the folder of the scene, execute: `npm run start —- —-explorer-alpha`
+1. If everything went ok, in the console, at the folder of the scene, execute: `npm run start —- —-explorer-alpha`
 
 If it opens a tab in the browser, just close it.
 
-In Unity, in the main scene, there is an object called `EntryPoint`. Change the value of the `Initial Realm` field to `Localhost.`
+2. In Unity, in the main scene, there is an object called `EntryPoint`. Change the value of the `Initial Realm` field to `Localhost.`
 
 If you play the scene, it should automatically load the local scene after you log in.
 

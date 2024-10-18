@@ -53,11 +53,11 @@ Run the build from a console/terminal specifying the needed parameters, for exam
 
 ### WinOS
 
-`"C:\Users\[YOUR-USER]\Downloads\Decentraland_windows64\Decentraland.exe" --realm http://127.0.0.1:8000 --position 54,-55 --local-scene true --debug`
+`"C:\Users\[YOUR-USER]\Downloads\Decentraland_windows64\Decentraland.exe" --realm http://127.0.0.1:8000 --position 0,0 --local-scene true --debug`
 
 ### MacOS
 
-`open Decentraland.app --args --realm http://127.0.0.1:8000 --position 54,-55 --local-scene true --debug`
+`open Decentraland.app --args --realm http://127.0.0.1:8000 --position 0,0 --local-scene true --debug`
 
 ## Modifying the scene
 

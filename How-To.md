@@ -398,6 +398,8 @@ That repo contains example scenes of different SDK components combinations and c
 
 ## [SDK7 Test scenes](https://github.com/decentraland/sdk7-test-scenes)
 
+(These instructions are for connecting to the cloud environment holding the workspace with the sdk7 test scenes, for instructions on using those test scenes locally see [the How To connect to a local scene page](https://github.com/decentraland/unity-explorer/wiki/How-to-connect-to-a-local-scene-(Unity-Editor---Custom-Build---Latest-Released-Build)))
+
 That repo contains test scenes for specific components or features of the SDK.
 
 Beware that environment scenes are currently not being converted to Asset Bundles, so only primitives will be visible on the scenes...

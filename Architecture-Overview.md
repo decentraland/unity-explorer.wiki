@@ -176,3 +176,79 @@ if no settings are required `NoExposedPluginSettings` can be used to prevent con
    - e.g. `ComponentsContainer` and `DiagnosticsContainer` are created in the `Static` container and responsible for building up the logic of utilizing `Protobuf` and other components such as pooling, serialization/deserialization, and special disposal behavior:
       - Each substituent is responsible for creating and holding its own context so it naturally follows the Single Responsibility principle
    - it's possible to introduce as many containers as needed and reference them from `Static` or `DynamicWorldContainer`. All of them should live in the same assemblies: don't introduce an assembly per container, refer to [Assemblies Structure ](#wiki/Directories-and-Assemblies-Structure) for more details.
+
+## Exceptions-free `async` flow
+
+In some sensitive flows, especially with deep hierarchy, you may want to avoid handling exceptions and rely on the `Result` reported from the functions being called.
+
+```
+    public readonly struct Result
+    {
+        public readonly bool Success;
+        public readonly string? ErrorMessage;
+
+        private Result(bool success, string? errorMessage)
+        {
+            this.Success = success;
+            this.ErrorMessage = errorMessage;
+        }
+
+        public static Result SuccessResult() =>
+            new (true, null);
+
+        public static Result ErrorResult(string errorMessage) =>
+            new (false, errorMessage);
+
+        public static Result CancelledResult() =>
+            new (false, nameof(OperationCanceledException));
+    }
+```
+
+Several guidelines should be respected if a method follows the given principle with a return value like `UniTask<Result>`:
+
+- The method should guarantee it does not throw any exceptions as a managed way of handling the flow
+- The method itself can call other APIs that can throw exceptions (as generally it's impossible to compile them out in C# and avoid, especially considering how Unity APIs and `UniTask` themselves are designed) 
+
+E.g. it can be achieved like this:
+```
+        public UniTask<Result> ExecuteAsync(TeleportParams teleportParams, CancellationToken ct) =>
+            InternalExecuteAsync(teleportParams, ct).SuppressToResultAsync(ReportCategory.SCENE_LOADING, createError);
+
+        /// <summary>
+        ///     This function is free to throw exceptions
+        /// </summary>
+        protected abstract UniTask InternalExecuteAsync(TeleportParams teleportParams, CancellationToken ct);
+
+...
+
+        public static async UniTask<Result> SuppressToResultAsync(this UniTask coreOp, ReportData? reportData = null, Func<Exception, Result>? exceptionToResult = null)
+        {
+            try
+            {
+                await coreOp;
+                return Result.SuccessResult();
+            }
+            catch (OperationCanceledException) { return Result.CancelledResult(); }
+            catch (Exception e)
+            {
+                ReportException(e);
+                return exceptionToResult?.Invoke(e) ?? Result.ErrorResult(e.Message);
+            }
+
+            void ReportException(Exception e)
+            {
+                if (reportData != null)
+                    ReportHub.LogException(e, reportData.Value);
+            }
+        }
+
+```
+- Watch out for cancellation token handling: the method should handle it gracefully without calling `ThrowIfCancellationRequested();`.
+
+```
+                if (ct.IsCancellationRequested)
+                    return Result.CancelledResult();
+```
+
+- When an exception-free method is called, it's expected that it won't throw any exceptions. The method should only handle its own exceptions to comply with the `Result` signature
+- Try to propagate the exceptions-free flow to the upper-layer methods while it's reasonable, don't mix/alternate the hierarchy with both throwing and non-throwing notations

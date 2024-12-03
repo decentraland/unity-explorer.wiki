@@ -35,6 +35,13 @@ Another example if you want to set it on zone (dev):
 #!/bin/bash
 ./Decentraland.app --feature-flags-url https://feature-flags.decentraland.zone --feature-flags-hostname https://decentraland.zone
 ```
+## How to name feature flags
+
+The flag names in https://features.decentraland.systems/ should use the `explorer-alfa` prefix, e.g., `explorer-alfa-your-feature`. This convention helps differentiate feature flags from the old client.
+
+When received by the client, the `explorer` prefix will be removed, and feature flags will follow the format `alfa-your-feature`.
+
+In the codebase, we should also name these flags using the `alfa` prefix, e.g., `alfa-your-feature`.
 
 ## How to check if a feature is enabled
 

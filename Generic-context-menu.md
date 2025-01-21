@@ -82,3 +82,29 @@ mvcManager.ShowAsync(GenericContextMenuController.IssueCommand(
         },
         closeTask: closeContextMenuTask?.Task)));
 ```
+
+## Creation of a new component
+### Create a control settings class
+We need to create a class that implements `IContextMenuControlSettings` where all the available configs are stored, suchs as:
+1. UI tweaks
+1. Action to execute on interaction
+1. configuration data (e.g. the initial boolean value in toggle component)
+
+This is also a good place to create a method that lets you set the initial data, since this instance can be stored upon creation of the context menu itself.
+
+### Create a component view
+We need to create a class that behaves as the View of our component. This class must inherit `GenericContextMenuComponentBase` and will hold the references of all the `GameObjects` we need to use in our component.
+The superclass will force us to implement two methods:
+1. `UnregisterListeners`: will be called upon disable, therefore it's were we can remove all listeners registered to our components
+1. `RegisterCloseListener`: it is called on setup and provides an `Action` that closes the context menu itself, therefore we will register it on every interactable component that upon interaction, we want them to trigger the menu close.
+
+This class is the perfect place to create a configuration method that has our control settings as parameter so that we can apply our configurations.
+
+### Handle the control pool manager
+We also need to manage our new component inside the pool manager. We therefore need to create a new `IObjectPool` for our new View type.
+We finally need to manage the `Get` and `Release` action of the new component. This is done inside the `GetContextMenuComponent` function where we have access to its settings.
+As for the release we just need to manage the new type inside `ReleaseAllCurrentControls`.
+
+### Prefab creation and management
+We finally need only to create our new prefab for our control that will have the new View component attached.
+Once it is completed we need to extend the `GenericContextMenuPlugin.cs` plugin to reference and load the new prefab. Remember to also assign it in the `Global Plugins Settings` asset file.

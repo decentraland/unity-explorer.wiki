@@ -63,6 +63,9 @@ GenericContextMenu contextMenu = new GenericContextMenu()
         view.deleteButtonSprite, 
         () => DeletePictureRequested?.Invoke(currentReelData)));
 ```
+
+Note that `AddControl()` has an overload that lets you define a `GenericContextMenuElement`. Using that object reference you can set the control visibility using its `Enabled` property at any given time.
+
 ### Setting an Initial Value
 ```chsarp
 publicToggleSettings.SetInitialValue(cameraReelResponse.isPublic);

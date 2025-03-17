@@ -506,3 +506,12 @@ In the current project, **media streaming** is implemented via external package,
 After importing trial package you can
 1. run `MediaStreaming` sdk-scene from `StaticSceneLoader.unity` scene to verify that media streaming is working. This scene includes both audio- and video streams.
 2. run `Main.unity` scene on `https://sdk-team-cdn.decentraland.org/ipfs/streaming-world-main` realm and run to coordinates (-12,-3) to observe video played on the big screen (in the open cinema scene)
+
+
+# How to update protocol
+To update the protocol to the last version of the protocol, you can execute the following commands:
+```
+cd scripts
+npm install @dcl/protocol@next
+npm run build-protocol
+```

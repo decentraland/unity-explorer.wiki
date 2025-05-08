@@ -3,6 +3,7 @@
 When several UI panels compete among them for an area of the screen (Friends, Chat, Notifications...), there must be an easy way to tell all panels to hide when one is going to be shown without any of them knowing about the existence of the others. In the past it was done using buses and other ad-hoc solutions that made the panel controllers and assemblies interdependent, incurring in cyclic referencing very often and convoluted designs. Besides, several Controller implementations were done in very different ways and are shown / hidden using different mechanisms, there was no consistency, which lead to a kind of "Frankenstein" UI, as they did not behave the same way even visually.
 
 This was not the definitive solution for all those problems but a **necessary intermediate step** that will help us find the best solution in the future.
+It comes from [this PR](https://github.com/decentraland/unity-explorer/pull/3503).
 
 # Main design characteristics
 

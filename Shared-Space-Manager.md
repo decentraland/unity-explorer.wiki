@@ -37,7 +37,7 @@ How it works:
 
 How to add new panels:
 
-* Make the panel implement IPanelInSharedSpace.
+* Make the panel implement IPanelInSharedSpace or IControllerInSharedSpace (if it implements ControllerBase).
   * The panel must raise the ViewShowingComplete event right before the condition for the WaitForCloseIntentAsync is evaluated, in case it is a controller, or before leaving the OnShownInSharedSpaceAsync method.
   * The OnHiddenInSharedSpaceAsync method must make the WaitForCloseIntentAsync finish, in case it is a controller, or hide the view / visual elements waiting for any animation or cleaning process to finish. It will be called by the system when hiding the panel.
   * The OnShownInSharedSpaceAsync method should be used by Persistent controllers or panels that are not controllers, and should wait for any animation or preparation to finish.

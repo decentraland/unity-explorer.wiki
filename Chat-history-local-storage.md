@@ -26,3 +26,7 @@ Note: Usernames of the chat messages are stored, so old chat messages will not r
 * There is one folder per account, so the user should be able to log in with different accounts in the same machine.
 * Chat messages are stored after formatted, this means, any link / mention / emoji processing has been already performed and will not be repeated when messages are loaded.
 * Enable the CHAT_HISTORY options in the ReportsHandlingSettingsDevelopment to see all the logs.
+
+## Troubleshooting
+
+If the chat history fails to load, you can delete the "c" folder mentioned above. Everything should be re-generated the next time the user enters DCL although the history will be lost.

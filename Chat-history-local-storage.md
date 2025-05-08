@@ -12,6 +12,8 @@ Note: Usernames of the chat messages are stored, so old chat messages will not r
 
 ## Implementation details
 
+![imagen](https://github.com/user-attachments/assets/b2f9cdf0-2b5a-4f0a-8d63-191d0203347a)
+
 * There is one encrypted JSON file that stores the open conversations, in order. It is created the first time a conversation is open. In case it is corrupted or missing, a new one will be created that includes all the stored chats, even if they were closed in the past.
 * There is one encrypted CSV file per conversation, created the first time that conversation receives a message.
 * When the chat appears, all conversations that were open will be visible in the toolbar although their messages will not be read from files until the user opens each conversation.

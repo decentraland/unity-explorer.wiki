@@ -19,7 +19,7 @@ Note: Usernames of the chat messages are stored, so old chat messages will not r
 * When the chat appears, all conversations that were open will be visible in the toolbar although their messages will not be read from files until the user opens each conversation.
 * When a message is sent or received, the file of that conversation is open for writing for a period of time, so it is not opening / closing for every message.
 * If a conversation is closed, its history remains stored in a file. When it is re-opened, that file is read.
-* The only way to erase the history is by using the /clear command.
+* The only way to erase the history is by using the Delete history button in the chat panel.
 * The chat data is stored in C:\Users<your user>\AppData\LocalLow\Decentraland\Explorer\c (WINDOWS)
      or ~/Library/Application Support/Decentraland/Explorer/c (MAC).
 * The name of each file is encrypted too and transformed to Base64.

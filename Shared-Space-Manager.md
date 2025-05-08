@@ -46,4 +46,4 @@ How to add new panels:
 * Add the panel to the PanelsInSharedSpace enumeration.
 * Add a section to the ShowAsync method to handle how the panel should be shown, depending on whether it is a controller or not, and whether it needs some specific logic (like hiding other specific panel).
 * Add a section to the HideAsync method if it needs specific logic (like opening other panel when it is hidden, for example).
-* Register the panel.
+* Register the panel in the ISharedSpaceManager after you register it in the MVCManager, when instantiating the controller.

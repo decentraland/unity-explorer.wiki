@@ -2,7 +2,7 @@
 
 When several UI panels compete among them for an area of the screen (Friends, Chat, Notifications...), there must be an easy way to tell all panels to hide when one is going to be shown without any of them knowing about the existence of the others. In the past it was done using buses and other ad-hoc solutions that made the panel controllers and assemblies interdependent, incurring in cyclic referencing very often and convoluted designs. Besides, several Controller implementations were done in very different ways and are shown / hidden using different mechanisms, there was no consistency, which lead to a kind of "Frankenstein" UI, as they did not behave the same way even visually.
 
-This was not the definitive solution for all those problems but a **necessary intermediate step **that will help us find the best solution in the future.
+This was not the definitive solution for all those problems but a **necessary intermediate step** that will help us find the best solution in the future.
 
 # Main design characteristics
 
@@ -41,7 +41,7 @@ How to add new panels:
   * The OnHiddenInSharedSpaceAsync method must make the WaitForCloseIntentAsync finish, in case it is a controller, or hide the view / visual elements waiting for any animation or cleaning process to finish. It will be called by the system when hiding the panel.
   * The OnShownInSharedSpaceAsync method should be used by Persistent controllers or panels that are not controllers, and should wait for any animation or preparation to finish.
   * The IsVisibleInSharedSpace will normally check if the view is not hidden, in the case it is a controller, or any other condition that means that the panel can be hidden.
-* The panel should be a **PopUp **(see the Layer property), unless there is a good reason for it to be a different thing.
+* The panel should be a **PopUp** (see the Layer property), unless there is a good reason for it to be a different thing.
 * Add the panel to the PanelsInSharedSpace enumeration.
 * Add a section to the ShowAsync method to handle how the panel should be shown, depending on whether it is a controller or not, and whether it needs some specific logic (like hiding other specific panel).
 * Add a section to the HideAsync method if it needs specific logic (like opening other panel when it is hidden, for example).

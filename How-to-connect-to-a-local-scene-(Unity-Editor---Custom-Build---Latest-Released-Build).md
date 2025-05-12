@@ -8,7 +8,7 @@
 
 **1. Download the desired SDK7 scene:** e.g. [SDK7 Scene Template](https://github.com/decentraland/sdk7-scene-template) / [Any scene from SDK7 Test Scenes](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/54,-55-Testing-3d-models/) / [Any scene from the Goerli Plaza Test Scenes](https://github.com/decentraland/sdk7-goerli-plaza/tree/main/Shark-animation). This is the source code of the scene you will modify and run.
 
-**2. Run the scene locally:** Open a console at the root of the scene folder and run `npm i` (alternatively if you run `npm i @dcl/sdk@latest` you can make sure you are using the latest SDK released version). Once it finishes, execute `npm run start -- --explorer-alpha`. This will create the compiled bin file in `sdk7-scene-template/bin/`. 
+**2. Run the scene locally:** Open a console at the root of the scene folder and run `npm i` (alternatively if you run `npm i @dcl/sdk@latest` you can make sure you are using the latest SDK released version). Once it finishes, execute `npm run start -- --explorer-alpha` (on Windows it may need to be `npm run start ‘--’ --explorer-alpha`). This will create the compiled bin file in `sdk7-scene-template/bin/`. 
 
 **3. The Latest Released Build of the Explorer opens:** The command ran in step 2 ends up openiong the **Latest Released Build** (that gets downloaded by the launcher) and connects it to the locally running scene. If you want to test the scene with the latest released build of the Explorer then next steps are not needed.
 
@@ -36,7 +36,7 @@ For example you could be interested in testing some scenes from the [SDK Goerli 
   ]
 }
 ```
-3. In the console, run `npm i` and then `npm run start -- --explorer-alpha` to run the workspace locally.
+3. In the console, run `npm i` and then `npm run start -- --explorer-alpha` (on Windows it may need to be `npm run start ‘--’ --explorer-alpha`) to run the workspace locally.
 
 ## Connecting Unity Editor to the scene
 

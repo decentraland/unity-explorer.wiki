@@ -177,6 +177,88 @@ if no settings are required `NoExposedPluginSettings` can be used to prevent con
       - Each substituent is responsible for creating and holding its own context so it naturally follows the Single Responsibility principle
    - it's possible to introduce as many containers as needed and reference them from `Static` or `DynamicWorldContainer`. All of them should live in the same assemblies: don't introduce an assembly per container, refer to [Assemblies Structure ](#wiki/Directories-and-Assemblies-Structure) for more details.
 
+## Union types with REnum
+
+### What Are Union Types?
+
+A union type (also known as a sum type or tagged union) allows a variable to hold data of one of several distinct types, each with its own associated values and structure. At runtime, the type of the value is tracked along with the value itself.
+
+This is especially useful when modeling data that can take on several shapes — such as results that are either success or error, or input events from APIs.
+
+### Union Types in Other Languages
+
+Many modern languages have first-class support for union types:
+
+Rust: Uses enum to define tagged unions. Each variant can have its own data.
+```
+enum Address {
+    House { street: String, number: u32 },
+    Apartment { street: String, unit: u8 },
+}
+```
+
+TypeScript: Supports union types directly via the | operator.
+```
+type Address = HouseAddress | ApartmentAddress;
+```
+
+Swift: Uses enum with associated values.
+```
+enum Address {
+    case house(street: String, number: Int)
+    case apartment(street: String, unit: Int)
+}
+```
+
+These languages use union types to simplify logic, reduce errors, and enable exhaustive pattern matching.
+
+### Union types in C#
+
+C# lacks native support for tagged unions. Instead, developers often use:
+* Class hierarchies and polymorphism — verbose and GC-heavy
+* Libraries like OneOf — easier, but still relies on runtime boxing
+* Manual switch statements on enums — error-prone and not type-safe
+
+### REnum
+
+REnum is a Roslyn Source Generator that brings Rust-style enums to C#, enabling:
+1. Zero-cost union types using value types (structs)
+2. Pattern matching using .Match()
+3. Exhaustive and safe access to union cases using .IsXXX(out T)
+
+It generates all required code at compile time, ensuring no runtime overhead, no boxing, and no GC pressure, which is ideal for performance-sensitive apps like games.
+
+#### Example usage
+
+Type declaration:
+
+```
+[REnum]
+[REnumField(typeof(HouseAddress))]
+[REnumField(typeof(ApartmentAddress))]
+public partial struct Address {}
+```
+
+Pattern matching:
+
+```
+string result = address.Match(
+    "Address: ",
+    static (prefix, house) => $"{prefix}{house.Street}",
+    static (prefix, apt) => $"{prefix}{apt.Street}"
+);
+```
+
+Safe access:
+
+```
+if (address.IsHouseAddress(out var house)) {
+    // use house variable here
+}
+```
+
+To see more examples visit https://github.com/NickKhalow/REnum
+
 ## Exceptions-free `async` flow
 
 In some sensitive flows, especially with deep hierarchy, you may want to avoid handling exceptions and rely on the `Result` reported from the functions being called.

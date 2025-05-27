@@ -507,6 +507,116 @@ After importing trial package you can
 1. run `MediaStreaming` sdk-scene from `StaticSceneLoader.unity` scene to verify that media streaming is working. This scene includes both audio- and video streams.
 2. run `Main.unity` scene on `https://sdk-team-cdn.decentraland.org/ipfs/streaming-world-main` realm and run to coordinates (-12,-3) to observe video played on the big screen (in the open cinema scene)
 
+# How to handle async flows
+
+## Detached flows
+
+Detached flow is a `UniTaskVoid` or `UniTask` that is not `awaited`/called with `Forget`.
+
+`Forget()` per se doesn't do anything - it's a sugar for the compiler to suppress the warning "Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call.". Thus the developer indicates that they know what they are doing.
+
+When `UniTask` is used, creating a detached flow instantiates a separate delegate attached to a certain moment (`Update` by default) in the player loop and lives in the heap, fully disconnected from the origin where it was created.  
+
+### Rules
+
+- Suppress and report exceptions
+  - If the exception is not caught, it will be caught by `Cysharp.Threading.Tasks.ExceptionHolder` and reported from the `destructor`
+    - It's a last resort and should not be relied on
+    - You will never know when it will be fired
+    - It can be invoked on Application.Exit and even lead to a crash
+    - it will loose the context
+  - `OperationCanceledException` must be ignored - it indicates a proper cancelation of the flow and should not contaminate the log and Sentry
+  - Every other exception should be caught and reported with an appropriate category
+  - Improper #1 - `OperationCanceledException` is not ignored, `Exception` is suppressed but not reported
+  ```
+            async UniTaskVoid ReconnectRpcClientAsync(CancellationToken ct)
+            {
+                try
+                {
+                    await socialServicesRPC.DisconnectAsync(ct);
+                    await socialServicesRPC.EnsureRpcConnectionAsync(int.MaxValue, ct);
+                }
+                catch (Exception e) when (e is not OperationCanceledException) { }
+
+                socialServiceEventBus.SendTransportReconnectedNotification();
+            }
+  ```
+  - Proper #1 - both async operations are wrapped in the `try...catch` block, `OperationCanceledException` is suppressed, other `Exception`s are reported
+  ```
+            async UniTaskVoid ReconnectRpcClientAsync(CancellationToken ct)
+            {
+                try
+                {
+                    await socialServicesRPC.DisconnectAsync(ct);
+                    await socialServicesRPC.EnsureRpcConnectionAsync(int.MaxValue, ct);
+                }
+                catch (OperationCanceledException) { }
+                catch (Exception e)
+                {
+                    ReportHub.LogException(e, ReportCategory.ENGINE);
+                }
+
+                socialServiceEventBus.SendTransportReconnectedNotification();
+            }
+  ```
+  - Improper #2 - Exceptions are not handled at all, the view potentially is left in an unknown state if an error occurs
+  ```
+            async UniTaskVoid AcceptThenCloseAsync(CancellationToken ct)
+            {
+                await friendsService.AcceptFriendshipAsync(target.Address, ct);
+
+                await ShowOperationConfirmationAsync(
+                    ViewState.CONFIRMED_ACCEPTED,
+                    viewInstance!.acceptedConfirmed, target,
+                    FRIEND_REQUEST_ACCEPTED_FORMAT,
+                    ct);
+            }
+  ```
+  - Proper #2 `SuppressToResultAsync` is used to explicitly indicate your intention on what should be done with the success result. The exception won't be thrown uncontrollably, on the contrary it will be suppressed and reported
+  ```
+            async UniTaskVoid AcceptThenCloseAsync(CancellationToken ct)
+            {
+                EnumResult<TaskError> result = await friendsService.AcceptFriendshipAsync(target.Address, ct).SuppressToResultAsync(ReportCategory.FRIENDS);
+
+                if (result.Success)
+                {
+                    await ShowOperationConfirmationAsync(
+                        ViewState.CONFIRMED_ACCEPTED,
+                        viewInstance!.acceptedConfirmed, target,
+                        FRIEND_REQUEST_ACCEPTED_FORMAT,
+                        ct);
+
+                    Close();
+                }
+            }
+  ```
+   - Improper #3 - Exceptions are not handled at all
+  ```
+            async UniTaskVoid CancelFriendRequestThenChangeInteractionStatusAsync(CancellationToken ct)
+            {
+                await friendService.CancelFriendshipAsync(inputData.UserId, ct);
+
+                ShowFriendshipInteraction();
+            }
+  ```
+  - Proper #3 - The result from `SuppressToResultAsync` can be safely ignored if no further actions are needed, thus you indicate the continuation is called no matter what the result is.
+  ```
+            async UniTaskVoid CancelFriendRequestThenChangeInteractionStatusAsync(CancellationToken ct)
+            {
+                await friendService.CancelFriendshipAsync(inputData.UserId, ct).SuppressToResultAsync(ReportCategory.FRIENDS);
+
+                ShowFriendshipInteraction();
+            }
+  ```
+  Or there can be no continuation at all
+  ```
+            async UniTaskVoid CancelFriendRequestThenChangeInteractionStatusAsync(CancellationToken ct)
+            {
+                await friendService.CancelFriendshipAsync(inputData.UserId, ct).SuppressToResultAsync(ReportCategory.FRIENDS);
+                // No continuation needed
+            }
+  ```
+
 
 # How to update protocol
 To update the protocol to the last version of the protocol, you can execute the following commands:

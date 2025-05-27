@@ -617,6 +617,8 @@ When `UniTask` is used, creating a detached flow instantiates a separate delegat
             }
   ```
 
+> ℹ️ Further information about `Result` structure and the exception-free flow can be found [here](#wiki/Architecture-Overview#exceptions-free-async-flow)
+
 
 # How to update protocol
 To update the protocol to the last version of the protocol, you can execute the following commands:

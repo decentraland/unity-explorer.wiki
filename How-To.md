@@ -519,6 +519,8 @@ When `UniTask` is used, creating a detached flow instantiates a separate delegat
 
 ### Rules
 
+- Minimize the number of Detached Async Flows
+  - There should be a minimal number of topmost functions that launch and forget an async flow. Otherwise, an async flow should be a part of the existing (parent) async flow 
 - Suppress and report exceptions
   - If the exception is not caught, it will be caught by `Cysharp.Threading.Tasks.ExceptionHolder` and reported from the `destructor`
     - It's a last resort and should not be relied on

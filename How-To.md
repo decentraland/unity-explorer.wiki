@@ -623,7 +623,7 @@ When `UniTask` is used, creating a detached flow instantiates a separate delegat
 
 
 # How to update protocol
-To update the protocol to the last version of the protocol, you can execute the following commands:
+To update the protocol to the last version of the protocol, open a terminal like CMD and navigate to your working copy of the repository, there you will see a folder named 'scripts'; execute the following commands:
 
 **[RECOMMENDED]** For using the protocol [experimental branch](https://github.com/decentraland/protocol/tree/experimental) package (the experimental features depend on this otherwise Unity project won't compile due to missing protobuf message for the experimental components):
 ```

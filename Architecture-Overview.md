@@ -195,7 +195,7 @@ Despite the `Singleton` pattern generally being considered an anti-pattern, it c
    - Constructed for the user session: in this case, the singleton must be `Reset` on logout/re-login, and strictly can't be accessible before the session is initialized;
 - The singleton must be reset between Unit Tests to prevent state leakage.
 
-To facilitate the usage of singletons and following the requirement the [CodeLess](https://github.com/mikhail-dcl/CodeLess) project was created. 
+To facilitate the usage of singletons and following the requirements the [CodeLess](https://github.com/mikhail-dcl/CodeLess) project was created. 
 
 ## Union types with REnum
 

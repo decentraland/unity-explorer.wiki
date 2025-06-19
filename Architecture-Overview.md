@@ -177,6 +177,26 @@ if no settings are required `NoExposedPluginSettings` can be used to prevent con
       - Each substituent is responsible for creating and holding its own context so it naturally follows the Single Responsibility principle
    - it's possible to introduce as many containers as needed and reference them from `Static` or `DynamicWorldContainer`. All of them should live in the same assemblies: don't introduce an assembly per container, refer to [Assemblies Structure ](#wiki/Directories-and-Assemblies-Structure) for more details.
 
+## Singletons
+
+Despite the `Singleton` pattern generally being considered an anti-pattern, it can still be applied with certain restrictions and under certain circumstances to simplify dependency management:
+
+- The class should be non-abstract: the singleton itself should not represent an abstraction such as an interface or a base class. The singleton can participate in the inheritance chain, but only the final type can be a singleton. Thus, we guarantee a singleton is not a replacement for a proper dependency management;
+- The class shouldn't depend on other abstractions;
+- The class can depend on other singletons
+- The class can rely on the existing static APIs (e.g. Unity API);
+- The class should represent a piece of functionality that exists solely in a single instance, and is globally accessible by nature:
+   - For example, if the class contains logic related to the specific scene/world, it can't be a singleton
+   - On the contrary, if the class represents logic related to `Input` or the Global World it can be a singleton
+- The class must be used statically, its instance should not be passed around: thus, the developer guarantees that they understand it's **publicly** accessible;
+- Using a singleton should be **justified**: it should lead to the **significant simplification of dependency management**;
+- The class should respect one of the following life cycles:
+   - Is always available: constructed via implicit instantiation or manually during containers' initialization;
+   - Constructed for the user session: in this case, the singleton must be `Reset` on logout/re-login, and strictly can't be accessible before the session is initialized;
+- The singleton must be reset between Unit Tests to prevent state leakage.
+
+To facilitate the usage of singletons and following the requirement the [CodeLess](https://github.com/mikhail-dcl/CodeLess) project was created. 
+
 ## Union types with REnum
 
 ### What Are Union Types?

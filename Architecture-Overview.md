@@ -197,6 +197,30 @@ Despite the `Singleton` pattern generally being considered an anti-pattern, it c
 
 To facilitate the usage of singletons and following the requirements the [CodeLess](https://github.com/mikhail-dcl/CodeLess) project was created. 
 
+## Abstractions
+
+### When abstractions are not needed
+
+First, always follow the YAGNI principle when developing a certain feature: don't introduce unneeded abstractions/interfaces if the application is not justified by design requirements and can't be easily foreseen for the nearest future.
+
+Several tips can help with a proper decision:
+- If a class has exactly one reasonable implementation and you don’t foresee needing a variant, skip the interface;
+- If the interface you are going to introduce is fully symmetric;
+- No Testing/Mocking expected for the given scope
+- When the concrete class is trivial to instantiate or wrap without mocking, there's no mocking gain from an abstraction
+- View layer is usually not testable and doesn't require any abstractions 
+- Simple Data Structures: Plain Objects that only carry data and have no behavior don’t need interfaces—they don’t encapsulate logic worth abstracting.
+- Performance-Critical Paths: Virtual dispatch or interface calls incur a tiny cost. In hot loops or latency-sensitive code, concrete calls are marginally faster—avoid abstraction here.
+- Utility classes and extensions for which dependencies can be passed as arguments, in case the number of arguments is reasonable. And the class itself can be simply static.
+
+### Auto-generation of interfaces
+If some aspects of the aforementioned are not true and you still need an abstraction, consider using the [CodeLess](https://github.com/mikhail-dcl/CodeLess) project to generate interfaces for you, reducing the amount of boilerplate code:
+
+- The interface is fully symmetric to the class implementation: the majority of open and internal members should be exposed via an interface. The minority can be ignored by `IgnoreAutoInterfaceMember` attribute; 
+- The interface is independent: there is no necessity to inherit from other interfaces, and segregate into smaller ones
+- The class, an interface will be generated from, implements only that interface, `IDisposable` can be an exception
+- The generated interface must be obvious to a developer (as it's not part of the source code base)
+
 ## Union types with REnum
 
 ### What Are Union Types?

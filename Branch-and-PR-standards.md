@@ -7,10 +7,10 @@ The unity explorer codebase is held in 2 main branches:
 When working on a bug or a new functionality, it's important that the code is committed in a separated branch based on the dev branch.
 
 We are using the following naming convention:
-* feat/...: for branches about new functionalities
-* fix/...: for branches about bugfixing
-* chore/...: for chores like as code cleanup, minor tweaks
-* opti/...: for optimization related things
+* `feat/...` - for branches about new functionalities
+* `fix/...` - for branches about bugfixing
+* `chore/...` - for chores like as code cleanup, minor tweaks
+* `opti/...` - for optimization related things
 
 It is allowed to create feature-related sublevel there - `feat/analytics/...`, `fix/sdk-scene/...`
 

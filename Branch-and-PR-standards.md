@@ -44,9 +44,9 @@ Once all the steps have been reached the PR can be merged with the 'squash and m
 
 When adding commits to your branch there is no need of following any guidelines. 
 
-## Merging approved PR
+## Merging approved PR into `dev`
 
-When merging approved PR into `dev` branch, **squash merge** option should be used. Also, it is important to provide a descriptive message, following the standard:
+In this case **squash merge** option should be used. Also, it is important to provide a descriptive message, following the standard:
 * a self explanatory title
 * a list of all changes in the description
 * test steps

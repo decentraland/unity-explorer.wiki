@@ -42,7 +42,7 @@ Once all the steps have been reached the PR can be merged with the 'squash and m
 
 ## Commits
 
-When adding commits to your branch there is no need of following any guidelines. 
+When adding commits to your branch there is no need of following any guidelines. Since approved PR will be squashed before merging into `dev` (see below), it is allowed to use any amount of commits. It is suggested to commit often (considering it as saving points of your progress)
 
 ## Merging approved PR into `dev`
 

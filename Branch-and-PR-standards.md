@@ -12,6 +12,8 @@ We are using the following naming convention:
 * chore/...: for chores like as code cleanup, minor tweaks
 * opti/...: for optimization related things
 
+It is allowed to create feature-related sublevel there - `feat/analytics/...`, `fix/sdk-scene/...`
+
 ## Pull requests
 
 In order to merge the changes made in a branch, a pull request has to be created in Git Hub.

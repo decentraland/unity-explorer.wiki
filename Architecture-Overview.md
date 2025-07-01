@@ -94,7 +94,7 @@ The main reason for that is the lifecycle of the subscriptions: they can be invo
 
 We should be very cautious in trying to implement more of them as the logic to keep everything intact is perplexed and hardly approachable.
 
-In order to benefit from an asynchronous resolution there is a concept of `Promises`:
+In order to benefit from an asynchronous resolution there is a concept of `Promises` ([Asset Promises page](https://github.com/decentraland/unity-explorer/wiki/Asset-Promises)):
 - It is represented by `AssetPromise<TAsset, TLoadingIntention>`
 - Each `Promise` is an entity
 - `Promise` is polled by a system each frame to check if it is resolved

@@ -19,15 +19,6 @@ Given the descriptive but long generic types, it's a very common and recommended
 // Example from DCL.AvatarRendering.AvatarShape.Systems.AvatarLoaderSystem.cs
 using WearablePromise = ECS.StreamableLoading.Common.AssetPromise<DCL.AvatarRendering.Wearables.Components.WearablesResolution, DCL.AvatarRendering.Wearables.Components.Intentions.GetWearablesByPointersIntention>;
 using EmotePromise = ECS.StreamableLoading.Common.AssetPromise<DCL.AvatarRendering.Emotes.EmotesResolution, DCL.AvatarRendering.Emotes.GetEmotesByPointersIntention>;
-
-// Now you can use the shorter alias:
-public partial class AvatarLoaderSystem : BaseUnityLoopSystem
-{
-    private void Update(ref AvatarShapeComponent avatarShape, ref WearablePromise wearablesPromise)
-    {
-        // ...
-    }
-}
 ```
 
 ## The Lifecycle of an AssetPromise

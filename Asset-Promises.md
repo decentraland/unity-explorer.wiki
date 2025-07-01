@@ -131,3 +131,91 @@ myPromise.ForgetLoading(World);
 // Clean up the loading entity, we don't care about the result anymore.
 myPromise.Consume(World);
 ```
+
+## Lifecycle Example: Following a Promise Through Systems
+
+The interaction between `MapPinLoaderSystem` and `LoadTextureSystem` is a great example of the `AssetPromise` lifecycle. This scenario shows how one system can request an asset, another system can load it, and the first system can then use the result.
+
+The process involves three distinct stages handled by two different systems:
+
+1.  **Creation (`MapPinLoaderSystem`)**: A system responsible for scene logic creates a promise for an asset it needs.
+2.  **Processing (`LoadTextureSystem`)**: A generic loading system fulfills the promise.
+3.  **Resolution (`MapPinLoaderSystem`)**: The original system retrieves the result and completes its work.
+
+### Step 1: Promise Creation (`MapPinLoaderSystem`)
+
+The `MapPinLoaderSystem` is responsible for displaying custom pins on the map. When a pin needs a custom texture, this system initiates the loading process. This happens in its `UpdateMapPin` method, which calls a helper function `TryCreateGetTexturePromise`.
+
+```csharp
+// Simplified logic from MapPinLoaderSystem.UpdateMapPin
+private void UpdateMapPin(in Entity entity, ref PBMapPin pbMapPin, ref MapPinComponent mapPinComponent)
+{
+    // ...
+    if (useCustomMapPinIcons)
+    {
+        TextureComponent? mapPinTexture = pbMapPin.Texture.CreateTextureComponent(sceneData);
+        // Creates a texture loading promise if the URL has changed
+        TryCreateGetTexturePromise(in mapPinTexture, ref mapPinComponent.TexturePromise);
+    }
+    // ...
+}
+
+private bool TryCreateGetTexturePromise(in TextureComponent? textureComponent, ref Promise? promise)
+{
+    // ... checks if a new promise is needed ...
+
+    // Creates the promise, which in turn creates a new entity with the loading intention
+    promise = Promise.Create(
+        World,
+        new GetTextureIntention(textureComponentValue.Src, ...),
+        partitionComponent
+    );
+
+    return true;
+}
+```
+
+When a pin's texture is set, `Promise.Create(...)` is called. This is the **creation** stage: a new entity is made in the ECS `World` specifically for this loading task. This new entity gets a `GetTextureIntention` component containing the image URL. The `MapPinLoaderSystem` saves the returned `Promise` handle in its `MapPinComponent` to track the operation.
+
+### Step 2: Promise Processing (`LoadTextureSystem`)
+
+Next, the `LoadTextureSystem` comes into play. Its only job is to load textures, and it does so by looking for entities with a `GetTextureIntention`.
+
+```csharp
+// LoadTextureSystem's core logic is in FlowInternalAsync.
+protected override async UniTask<StreamableLoadingResult<Texture2DData>> FlowInternalAsync(GetTextureIntention intention, ...)
+{
+    // 1. Uses a web request to fetch the texture from the URL in the intention
+    IOwnedTexture2D? result = await webRequestController.GetTextureAsync(...);
+
+    // 2. Wraps the loaded texture in a result object
+    return new StreamableLoadingResult<Texture2DData>(new Texture2DData(result));
+}
+```
+
+This is the **processing** stage. `LoadTextureSystem` finds the promise entity that `MapPinLoaderSystem` created. It reads the `GetTextureIntention`, performs the web request to download the image, and creates the texture. When it's done, it adds a `StreamableLoadingResult<Texture2DData>` component to that same promise entity.
+
+### Step 3: Promise Resolution (`MapPinLoaderSystem`)
+
+Finally, the process returns to the `MapPinLoaderSystem`. A separate query in this system is continuously checking on the promises it is tracking.
+
+```csharp
+// Second query in MapPinLoaderSystem
+[Query]
+private void ResolveTexturePromise(in Entity entity, ref MapPinComponent mapPinComponent)
+{
+    if (mapPinComponent.TexturePromise is null || mapPinComponent.TexturePromise.Value.IsConsumed) return;
+
+    // Tries to consume the promise to get the result
+    if (mapPinComponent.TexturePromise.Value.TryConsume(World, out StreamableLoadingResult<Texture2DData> texture))
+    {
+        // On success, sends the loaded texture to the UI via an event bus
+        mapPinsEventBus.UpdateMapPinThumbnail(entity, texture.Asset);
+
+        // Clears the promise handle from the component, marking the work as done
+        mapPinComponent.TexturePromise = null;
+    }
+}
+```
+
+This is the **resolution** stage. `ResolveTexturePromise` calls `TryConsume` on its stored promise handle. Once `LoadTextureSystem` has added the result, `TryConsume` will succeed. This one call does two things: it retrieves the loaded texture and it destroys the temporary promise entity, cleaning up the loading state. The `MapPinLoaderSystem` then uses the texture to update the UI and clears its local promise handle, completing the lifecycle.

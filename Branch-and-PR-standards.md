@@ -18,7 +18,7 @@ It is allowed to create feature-related sublevel there - `feat/analytics/...`, `
 
 In order to merge the changes made in a branch, a pull request has to be created in Git Hub.
 
-The PR name can mimic the branch name with the following convention:
+The PR name can mimic the branch name with the following LOWERCASE convention:
 * feat: 
 * fix: 
 * chore: 

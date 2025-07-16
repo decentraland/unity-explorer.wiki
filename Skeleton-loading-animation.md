@@ -17,3 +17,6 @@ The final step is to drag all the canvas groups references and the gradient (bon
 
 ## Example
 All communities UIs implement this loading animations. Therefore you can refer to their prefabs.
+
+## Prefab
+There's a prefab that implements this loading animation for images. It works like `Image` (with an `ImageController`) and it's called `ImageWithSkeletonAnimation`.

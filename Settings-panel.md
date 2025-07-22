@@ -128,6 +128,7 @@ SettingsFeatureController controller = Feature switch
     _ => throw new ArgumentOutOfRangeException(),
 };
 ```
+⚠️ be aware to add your feature at the end of SliderFeatures, otherwise changing order will break it in the Scriptable Object that use it.
 
 ### Step 4: Configure in Settings Menu
 

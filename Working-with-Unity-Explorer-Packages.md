@@ -22,7 +22,7 @@ We do this using a `find & replace` step within `Explorer/Packages/manifest.json
 Since the entire repo is cloned during the workflow, all package folders are available locally. The example above replaces the Git-based path to `StylizedGrassShader` with a local file path.
 
 **Important:**  
-If you add, remove, or rename packages in `manifest.json`, you **must** also update `test.yml` accordingly, or CI will fail when resolving package dependencies.
+⚠️ If you add, remove, or rename packages in `manifest.json`, you **must** also update `test.yml` accordingly, or CI will fail when resolving package dependencies.
 
 ---
 

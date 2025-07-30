@@ -1,5 +1,7 @@
 # Decentraland Unity Explorer Packages
 
+⚠️ This process does need some improvement ⚠️ 
+
 [https://github.com/decentraland/unity-explorer-packages](https://github.com/decentraland/unity-explorer-packages) is a repository used to store private Unity packages.
 
 Access requires membership in the Decentraland GitHub organization or being manually added to it.
@@ -12,17 +14,17 @@ Due to its private nature, there are a few important nuances when working with p
 
 See: [unity-explorer/.github/workflows/test.yml](https://github.com/decentraland/unity-explorer/blob/dev/.github/workflows/test.yml)
 
-Tests require packages to be copied locally at runtime, due to GitHub Action permission constraints.
+Tests require packages to be copied locally at build time, due to GitHub Action permission constraints.
 
-We do this using a `find & replace` step within `Explorer/Packages/manifest.json`:
+We do this using a `find & replace` step that affects `Explorer/Packages/manifest.json`:
 
-`-replace 'git@github.com:decentraland/unity-explorer-packages.git\?path=/StylizedGrassShader', 'file:../../unity-explorer-packages/StylizedGrassShader' `
-
+``-replace 'git@github.com:decentraland/unity-explorer-packages.git?path=/StylizedGrassShader', 'file:../../unity-explorer-packages/StylizedGrassShader'``
 
 Since the entire repo is cloned during the workflow, all package folders are available locally. The example above replaces the Git-based path to `StylizedGrassShader` with a local file path.
 
 **Important:**  
-⚠️ If you add, remove, or rename packages in `manifest.json`, you **must** also update `test.yml` accordingly, or CI will fail when resolving package dependencies.
+If you add, remove, or rename packages in `manifest.json`, you **must** also update `test.yml` accordingly, or CI will fail when resolving package dependencies.
+
 
 ---
 
@@ -48,10 +50,11 @@ Packages in `manifest.json` are pinned by Git commit hash. Even if you merge cha
 
 2. **Merge the Package**  
    Once validated, merge your feature branch into `main` in `unity-explorer-packages`.  
-   ⚠️ *Nothing breaks — `dev` still uses the previous commit hash.*
+   ⚠️ *`dev` still uses the previous commit hash.*
+   ⚠️ *`tests.yml` may start failing until you merge & update your commit hash.
 
 3. **Update Manifest**  
-   Update `manifest.json` to point to the latest commit hash on `main` (in unity-explorer-packages)
+   Update `manifest.json` and `packages-lock.json` to point to the latest commit hash on `main` (in unity-explorer-packages)
 
 4. **Merge to Dev**  
    Once `manifest.json` points to the correct commit, merge your Unity project branch to `dev`.

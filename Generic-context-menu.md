@@ -28,6 +28,7 @@ Additional optional parameters include:
 Currently, the following basic components are available:
 
 1. Button with text and icon (`ButtonContextMenuControlSettings`)
+1. Button with text (`SimpleButtonContextMenuControlSettings`)
 1. Toggle with text (`ToggleContextMenuControlSettings`)
 1. Graphical separator (`SeparatorContextMenuControlSettings`) – A simple grey line used as a divider.
 1. User profile info (`UserProfileContextMenuControlSettings`) - Presents name, claimed name badge and user address similar to the user Passport

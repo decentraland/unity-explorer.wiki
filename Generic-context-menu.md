@@ -107,9 +107,8 @@ The superclass will force us to implement two methods:
 This class is the perfect place to create a configuration method that has our control settings as parameter so that we can apply our configurations.
 
 ### Handle the control pool manager
-We also need to manage our new component inside the pool manager. We therefore need to create a new `IObjectPool` for our new View type.
-We finally need to manage the `Get` and `Release` action of the new component. This is done inside the `GetContextMenuComponent` function where we have access to its settings.
-As for the release we just need to manage the new type inside `ReleaseAllCurrentControls`.
+We also need to manage our new component inside the pool manager. We therefore need to call `CreateObjectPool` for our new View type.
+We finally need to manage the `Get` action of the new component. This is done inside the `GetContextMenuComponent` function where we have access to its settings.
 
 ### Prefab creation and management
 We finally need only to create our new prefab for our control that will have the new View component attached.

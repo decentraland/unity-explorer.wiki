@@ -221,6 +221,48 @@ If some aspects of the aforementioned are not true and you still need an abstrac
 - The class, an interface will be generated from, implements only that interface, `IDisposable` can be an exception
 - The generated interface must be obvious to a developer (as it's not part of the source code base)
 
+## Contextual Asset Loading
+### Overview
+The ContextualAsset system is a set of utility types designed to load and unload assets only when needed, freeing memory when the asset is not actively used. This approach greatly reduces RAM consumption, particularly for UI-heavy scenarios where certain resources are only relevant in specific contexts.
+
+It consists of:
+
+* ContextualAsset<T> – Generic wrapper for deferred, context-based asset loading/unloading.
+* LocalizedContextualAsset<T> – Specialization for localized content (e.g., different languages or regions).
+* ContextualImage – UI component specifically for on-demand image loading. It wraps over ContextualAsset<T>
+
+### Benefits
+1. Reduced RAM Usage
+Assets are only loaded when the relevant context is active (e.g., a specific screen, mode, or scene). Once the context changes, the assets can be released, preventing unnecessary memory retention. Example: Instead of keeping all loading screen images in memory for the entire session, load only the one needed for the current screen, and unload it after use.
+
+2. Performance-Friendly
+By controlling load/unload points, you can avoid:
+* Large memory spikes from many assets being loaded at once.
+* Performance drops caused by excessive simultaneous asset streaming.
+
+3. Context Management
+The contextual system ties asset lifetime to a scope where it should be used:
+* When entering a scope: load an asset asynchronously.
+* When leaving a scope: release the asset.
+This makes it easy to add memory-efficient asset usage with minimal logic.
+
+4. Integration With UI
+ContextualImage integrates directly with Unity’s UI system, automatically replacing Image.sprite only when needed, and freeing it when not.
+
+### Example Use Cases
+UI Screens with Rarely Used Assets:
+* Preview Image in auth screen.
+* Loading Screen Tips (text + image pairs).
+* ScreenShot Camera Grid overlay.
+
+### Implementation Notes
+* Works with Addressables.
+* Load is asynchronous by default.
+* Unload is deterministic when the context ends. But be careful: Addressables won't release asset until next Unity's cleanup cycle. If you need to release it manually use `Resources.UnloadUnusedAssets`
+
+### Performance Impact
+Based on internal testing, this system saves significant RAM by unloading unneeded assets between screens. Measurements are attached in this PR https://github.com/decentraland/unity-explorer/pull/5058
+
 ## Union types with REnum
 
 ### What Are Union Types?

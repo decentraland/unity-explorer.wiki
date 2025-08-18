@@ -2,7 +2,7 @@
 
 This is the high-level steps that must be followed:
 
-1. Create the protobuf definition in [Decentraland's SDK protocol] (https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components)
+1. Create the protobuf definition in [Decentraland's SDK protocol](https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components)
 2. Generate the new protobuf TypeScript code in the [js-sdk-toolchain](https://github.com/decentraland/js-sdk-toolchain) (serialization test + (optional) sdk helpers)
 3. Generate the new protobuf C# code in unity-explorer + implement the systems that handle the functionalities, cleanup, etc. for the component
 

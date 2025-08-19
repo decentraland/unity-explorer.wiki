@@ -72,7 +72,7 @@ For the branch PR to be approved and functional you will also need to:
     - Afterwards you will have to run `make update-snapshots` to incorporate the new test into the test memory snapshots.
 - [Optional] If it was defined that there would be SDK helpers, those also have to be implemented in the PR [PENDING WIKI PAGE FOR THAT]
 
-After that is done, the GitHub Bot comment in the PR will expose a test package so that you install that in your test scene and be able to use the new component from the SDK in the scene (see [this wiki page](https://github.com/decentraland/unity-explorer/wiki/How-to-connect-to-a-local-scene-(Unity-Editor---Custom-Build---Latest-Released-Build) on setting up a local scene and running it)
+After that is done, the GitHub Bot comment in the PR will expose a test package so that you install that in your test scene and be able to use the new component from the SDK in the scene (see [this wiki page](https://github.com/decentraland/unity-explorer/wiki/How-to-connect-to-a-local-scene-(Unity-Editor---Custom-Build---Latest-Released-Build)) on setting up a local scene and running it)
 
 ## Generate the new protobuf C# code in unity-explorer
 

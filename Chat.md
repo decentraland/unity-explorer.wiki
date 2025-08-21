@@ -1,6 +1,6 @@
 # Chat Architecture Overview
 
-## 1) Purpose & Scope
+## 1.) Purpose & Scope
 
 The chat system is designed as a modular, event-driven UI feature. Its design prioritizes a clear separation of concerns, testability, and scalability. This document outlines the architecture, core components, and development guidelines for contributing to the chat system.
 
@@ -10,7 +10,7 @@ The core architectural goals are:
 - **Clarity:** Provide a codebase that is easy for developers to understand and contribute to.
 - **Testability:** Enable unit testing for business logic, reducing reliance on manual testing.
 
-## 2) High-Level Architecture
+## 2.) High-Level Architecture
 
 **MVP**:
 - **View** (MonoBehaviour): draw-only; forwards UI events
@@ -24,7 +24,7 @@ The core architectural goals are:
 
 **Composition root**: ChatMainController wires Views, Presenters, Commands, Services, and State Machine.
 
-## 4.) State Machine - The UI Brain
+## 3.) State Machine - The UI Brain
 
 The overall UI behavior is controlled by a **State Machine** (`ChatStateMachine`). This machine manages the primary states of the chat window (e.g., `Focused`, `Minimized`, `MembersList`). It replaces complex boolean flags with explicit, predictable states, making the UI flow robust and easy to follow.
 
@@ -90,7 +90,7 @@ Chat Button Behavior
  - If chat is Focused or Default → clicking chat button → transitions to Minimized
  - If chat is Minimized → clicking chat button → transitions to Focused
 
-## 5.) Component Inventory
+## 4.) Component Inventory
 
 **Presenters/Views**
  - ChatMainController / ChatMainView — composition root + lifecycle (SharedSpaceManager).
@@ -126,7 +126,7 @@ Chat Button Behavior
 - Presence: UserStatusUpdatedEvent, ChannelUsersStatusUpdated
 - System: ChatResetEvent, CurrentChannelStateUpdatedEvent
 
-## 6.) Data & Event Flow (Send Message)
+## 5.) Data & Event Flow (Send Message)
 1. **View** ChatInputView raises onSubmit("Hello").
 2. **Presenter** ChatInputPresenter receives and calls SendMessageCommand.
 3. **Command** pulls CurrentChannelService → active channel; calls IChatMessagesBus.
@@ -136,14 +136,14 @@ Chat Button Behavior
 7. **Presenter** ChatMessageFeedPresenter maps via CreateMessageViewModelCommand → updates View.
 8. UI shows the message
 
-## 7) Composition & Lifecycle
+## 6.) Composition & Lifecycle
 
 * ChatMainController creates all Presenters/Commands/Services/StateMachine in OnViewInstantiated.
 * Manual DI via constructors (no GetComponent in Presenters).
 * Subscribes/unsubscribes to EventBus and disposes resources properly.
 * SharedSpaceManager controls visibility; Hidden state used when other panels are foregrounded.
 
-## 8) Practices
+## 7.) Practices
 **Do**
 * Keep Views dumb (fields + public events).
 * Keep Presenters thin (orchestrate; delegate to Commands/Services).
@@ -157,7 +157,7 @@ Chat Button Behavior
 * GetComponent in Presenters (constructor DI only).
 * Hidden coupling through static singletons (prefer injected Services).
 
-## 8) Guardrails & Consistency
+## 8.) Guardrails & Consistency
 
 * Naming: *Presenter, *View, *Command, *Service, *ChatState.
 * File locations: match the sections above (e.g., Scripts/Chat/ChatServices).
@@ -165,7 +165,7 @@ Chat Button Behavior
 * Disposal: Presenters/Services implement IDisposable if they subscribe to events.
 * Testing: unit-test commands/services; Presenter tests with mocked Views/Bus/Services.
 
-## 9) Known Extension Points
+## 9.) Known Extension Points
 * Add more Commands for new use-cases (keep inputs/outputs minimal).
 * Add States for new modes (e.g., voice overlay) without disturbing Presenters.
 * Extend UserState via ICurrentChannelUserStateService implementations.

@@ -45,9 +45,9 @@ And then you can subscribe to this new notification type wherever needed
 
 # Testing remote notifications locally
 
-In order to test notifications we need to point to the .zone notification retrieval endpoint and then send some requests to the notification processor at https://notifications-processor.decentraland.io/notifications
+In order to test notifications we need to point to the .zone notification retrieval endpoint and then send some requests to the notification processor at https://notifications-processor.decentraland.zone/notifications
 
-I.E. if we want to test a reward assignment notification we can send a POST to https://notifications-processor.decentraland.io/notifications with the following body:
+I.E. if we want to test a reward assignment notification we can send a POST to https://notifications-processor.decentraland.zone/notifications with the following body:
 ```
 [
     {

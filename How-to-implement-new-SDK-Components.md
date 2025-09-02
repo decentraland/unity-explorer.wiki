@@ -9,7 +9,8 @@ This is the high-level steps that must be followed:
 **IMPORTANT** This is the order in which PRs must be merged:
 
 1. Merge Protocol repo PR (if the change was on `main`, then `experimental` must sync the new changes before step 2)
-2. Update both js-sdk-toolchain repo PR and unity-explorer repo PR to use the updated `@dcl/protocol@experimental` package
+2. Update both `js-sdk-toolchain` repo PR and `unity-explorer` repo PR to use the updated `@dcl/protocol@experimental` package
+3. Merge `js-sdk-toolchain` and `unity-explorer` in any order
 
 ## Create the protobuf definition in [Decentraland's SDK protocol](https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components)
 

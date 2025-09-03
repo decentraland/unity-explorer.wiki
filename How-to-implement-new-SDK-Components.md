@@ -128,6 +128,8 @@ As a general guideline this must be implemented:
 
 ## 4. Create SDK example test-scene
 
+This step is important because it allows creators (like the Content Team itself) to easily test the new component and know how it should be used, when the official documentation may still be pending.
+
 1. Clone the [sdk7-test-scenes repo](https://github.com/decentraland/sdk7-test-scenes/tree/main)
 2. Create your test scene base
     * Duplicate one of the existent test scenes that exist in `/scenes`

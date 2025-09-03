@@ -105,7 +105,7 @@ npm run build-protocol
 - If the protocol update happened at [`main`](https://github.com/decentraland/protocol/tree/main) then the `experimental` branch must sync those new changes first, and then update the unity-explorer PR with the latest `@experimental` package.
 - If the protocol update happened at [`experimental`](https://github.com/decentraland/protocol/tree/experimental) then the unity-explorer PR can just use the updated `@experimental` package.
 
-## Implement the new Component functionalities
+### Implement the new Component functionalities
 
 After the C# code for the protobuf component was generated, one or more systems have to be implemented to handle its functionality, following the Arch ECS architecture.
 

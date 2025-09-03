@@ -5,6 +5,7 @@ This is the high-level steps that must be followed:
 1. Create the protobuf definition in [Decentraland's SDK protocol](https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components)
 2. Generate the new protobuf TypeScript code in the [js-sdk-toolchain](https://github.com/decentraland/js-sdk-toolchain) (serialization test + (optional) sdk helpers)
 3. Generate the new protobuf C# code in unity-explorer + implement the systems that handle the functionalities, cleanup, etc. for the component
+4. (Ideally) Create an example test-scene to show how the component is used from the SDK side
 
 **IMPORTANT** This is the order in which PRs must be merged:
 
@@ -12,7 +13,7 @@ This is the high-level steps that must be followed:
 2. Update both `js-sdk-toolchain` repo PR and `unity-explorer` repo PR to use the updated `@dcl/protocol@experimental` package
 3. Merge `js-sdk-toolchain` and `unity-explorer` in any order
 
-## Create the protobuf definition in [Decentraland's SDK protocol](https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components)
+## 1. Create the protobuf definition in [Decentraland's SDK protocol](https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components)
 
 1. Create the protobuf definition inside https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components
 2. Create a PR with the news changes
@@ -47,7 +48,7 @@ message PBAudioSource {
 }
 ```
 
-## Generate the new protobuf TypeScript code in the [js-sdk-toolchain](https://github.com/decentraland/js-sdk-toolchain)
+## 2. Generate the new protobuf TypeScript code in the [js-sdk-toolchain](https://github.com/decentraland/js-sdk-toolchain)
 
 Clone the sdk repo: https://github.com/decentraland/js-sdk-toolchain
 
@@ -75,7 +76,7 @@ For the branch PR to be approved and functional you will also need to:
 
 After that is done, the GitHub Bot comment in the PR will expose a test package so that you install that in your test scene and be able to use the new component from the SDK in the scene (see [this wiki page](https://github.com/decentraland/unity-explorer/wiki/How-to-connect-to-a-local-scene-(Unity-Editor---Custom-Build---Latest-Released-Build)) on setting up a local scene and running it)
 
-## Generate the new protobuf C# code in unity-explorer
+## 3. Generate the new protobuf C# code in unity-explorer
 
 To generate the C# code from the protobuf files that come from the protocol, go to the [`scripts`](https://github.com/decentraland/unity-explorer/tree/dev/scripts) path in the root of the unity-explorer repository. And execute the following commands:
 
@@ -124,3 +125,20 @@ As a general guideline this must be implemented:
 - Cleanup of the component
     - SDK component removal
     - Scene unloading (`IFinalizeWorldSystem` implementation)
+
+## 4. Create SDK example test-scene
+
+1. Clone the [sdk7-test-scenes repo](https://github.com/decentraland/sdk7-test-scenes/tree/main)
+2. Create your test scene base
+    * Duplicate one of the existent test scenes that exist in `/scenes`
+    * Change the new folder name to your new test scene coordinates AND name (same format as the rest)
+    * Update the `README.md` file
+    * Update the `package.json` file -> `"name"` property
+    * Update the `scene.json` file -> `"name"` property + `"title"` property + `"base"` and `"parcels"` coordinate properties
+3. Go to the root of the repo and run `npm i` and then `npm run check-parcels` to confirm there is no coordinates conflict between your new test scene and a previously existent one (that also updates the `dcl-workspace.json` file)
+4. Return to the root of your test scene and install an SDK version that contains the new component, for example if you are still working on an SDK branch with the component, the package is the one exposed in the js-sdl-toolchain PR, like `npm install "https://sdk-team-cdn.decentraland.org/@dcl/js-sdk-toolchain/branch/feat/trigger-area-components/dcl-sdk-7.10.1-17412673762.commit-72cc7b1.tgz"`
+    * After that, your IDE should recognize the new component when imported from `'@dcl/sdk/ecs'` and you should be able to use it in your code without compilation errors
+5. run your scene to confirm there are no compilation errors (`npm run start -- --explorer-alpha`)
+6. Code your test scene making use of the new component (`index.ts` and whatever extra scripts you need) 
+7. Make sure to remove unneeded files like `/models`, etc. if your scene doesn't use them (`/images/scene-thumbnail.png` must be kept)
+8. create a branch in the test scenes repo and push your new scene to create the corresponding PR in that repo, you are responsible for merging it

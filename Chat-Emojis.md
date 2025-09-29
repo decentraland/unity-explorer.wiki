@@ -4,7 +4,8 @@ This page has the goal of documenting the process of creating all the needed ass
 
 ## Sprite atlas creation
 
-First of all, we are using the Google font `noto-emoji`. Its repo is located here https://github.com/googlefonts/noto-emoji.
+First of all, we are using the Google font `noto-emoji`. Its repo is located [here](https://github.com/googlefonts/noto-emoji).
+
 Here's a list of steps needed to create the TMP sprite atlas:
 
 1. Download the noto font in order to get the pngs

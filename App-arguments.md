@@ -145,7 +145,11 @@ decentraland://?flag-name=value&other-flag=true
 
 ### `self-force-emotes`
 **Type:** String
-**Description:** Forces specific emotes to be available for preview. Accepts a comma-separated list of emote URNs (i.e. urn:decentraland:matic:collections-v2:0xa80aea22d0fe9d34ca72ce304ef427bbefee1f11:2 )
+**Description:** Forces specific emotes to be available for preview. Accepts a comma-separated list of emote URNs (i.e. `urn:decentraland:matic:collections-v2:0xa80aea22d0fe9d34ca72ce304ef427bbefee1f11:2` ).
+
+The elements previewed are not visible for others, only for the tester.
+
+Only works for PUBLISHED elements (thus having a URN that identifies them).
 
 **Usage:**
 ```
@@ -156,7 +160,11 @@ decentraland://?flag-name=value&other-flag=true
 
 ### `self-preview-emotes`
 **Type:** String
-**Description:** Enables preview mode for specific emotes. Accepts a comma-separated list of emote URNs (i.e. urn:decentraland:matic:collections-v2:0xa80aea22d0fe9d34ca72ce304ef427bbefee1f11:2 ) that will be available for preview.
+**Description:** Enables preview mode for specific emotes. Accepts a comma-separated list of emote URNs (i.e. `urn:decentraland:matic:collections-v2:0xa80aea22d0fe9d34ca72ce304ef427bbefee1f11:2` ) that will be available for preview.
+
+The elements previewed are not visible for others, only for the tester.
+
+Only works for PUBLISHED elements (thus having a URN that identifies them).
 
 **Usage:**
 ```
@@ -167,7 +175,11 @@ decentraland://?flag-name=value&other-flag=true
 
 ### `self-preview-wearables`
 **Type:** String
-**Description:** Enables preview mode for specific wearables. Accepts a comma-separated list of wearable URNs (i.e. urn:decentraland:matic:collections-v2:0xc11b9d892e12cfaca551551345266d60e9abff6e:3 )
+**Description:** Enables preview mode for specific wearables. Accepts a comma-separated list of wearable URNs (i.e. `urn:decentraland:matic:collections-v2:0xc11b9d892e12cfaca551551345266d60e9abff6e:3` )
+
+The elements previewed are not visible for others, only for the tester.
+
+Only works for PUBLISHED elements (thus having a URN that identifies them).
 
 **Usage:**
 ```
@@ -178,7 +190,15 @@ decentraland://?flag-name=value&other-flag=true
 
 ### `self-preview-builder-collections`
 **Type:** String
-**Description:** Enables preview mode for builder collections. Accepts a comma-separated list of collection IDs.
+**Description:** Enables preview mode for builder collections. Accepts a comma-separated list of collection IDs (e.g. `3062136a-065d-4d94-b28c-f57d6ef04860`).
+
+The elements previewed are not visible for others, only for the tester.
+
+Only works for UNRELEASED elements, the tester has to either be the owner of the collection or be whitelisted to test it (e.g. Curators).
+
+Make sure to use the COLLECTION ID (from the collection URL) and not the ITEM ID (from each item URL).
+
+More detailed instructions on how to test can be found in the description of releveant PRs that have worked on the usage of this flag, for example https://github.com/decentraland/unity-explorer/pull/5309
 
 **Usage:**
 ```

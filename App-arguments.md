@@ -113,7 +113,7 @@ decentraland://?flag-name=value&other-flag=true
 
 **Usage:**
 ```
---local-scene=true
+--local-scene true
 ```
 
 ---

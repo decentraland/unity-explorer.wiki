@@ -14,6 +14,7 @@ Or embedded in deep links:
 ```
 decentraland://?flag-name=value&other-flag=true
 ```
+For embedded links you will need to place value after `=` sign, instead of space
 
 ---
 

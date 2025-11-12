@@ -57,7 +57,7 @@ decentraland://?flag-name=value&other-flag=true
 
 **Usage:**
 ```
---simulateVersion=1.0.0
+--simulateVersion 1.0.0
 ```
 
 ---

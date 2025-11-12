@@ -90,7 +90,7 @@ decentraland://?flag-name=value&other-flag=true
 
 **Usage:**
 ```
---dclenv=org
+--dclenv org
 ```
 
 ---
@@ -153,7 +153,7 @@ Only works for PUBLISHED elements (thus having a URN that identifies them).
 
 **Usage:**
 ```
---self-force-emotes=emote1,emote2,emote3
+--self-force-emotes emote1,emote2,emote3
 ```
 
 ---
@@ -168,7 +168,7 @@ Only works for PUBLISHED elements (thus having a URN that identifies them).
 
 **Usage:**
 ```
---self-preview-emotes=emote1,emote2
+--self-preview-emotes emote1,emote2
 ```
 
 ---
@@ -183,7 +183,7 @@ Only works for PUBLISHED elements (thus having a URN that identifies them).
 
 **Usage:**
 ```
---self-preview-wearables=wearable1,wearable2
+--self-preview-wearables wearable1,wearable2
 ```
 
 ---
@@ -235,7 +235,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---simulateMemory=4096
+--simulateMemory 4096
 ```
 
 ---
@@ -248,7 +248,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---identity-expiration-duration=3600
+--identity-expiration-duration 3600
 ```
 
 ---
@@ -307,7 +307,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---feature-flags-url=https://custom-feature-flags.example.com
+--feature-flags-url https://custom-feature-flags.example.com
 ```
 
 ---
@@ -318,7 +318,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---feature-flags-hostname=my-custom-hostname
+--feature-flags-hostname my-custom-hostname
 ```
 
 ---
@@ -362,7 +362,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 ### Local Scene Development
 ```
---local-scene --skip-auth-screen=true --position=100,100 --debug
+--local-scene --skip-auth-screen true --position 100,100 --debug
 ```
 
 ### Custom Realm with Debug Features
@@ -372,11 +372,11 @@ More detailed instructions on how to test can be found in the description of rel
 
 ### Testing with Simulated Memory
 ```
---simulateMemory=2048 --disable-disk-cache --debug
+--simulateMemory 2048 --disable-disk-cache --debug
 ```
 
 ### Preview Mode for Wearables
 ```
---self-preview-wearables=wearable1,wearable2,wearable3 --debug
+--self-preview-wearables wearable1,wearable2,wearable3 --debug
 ```
 

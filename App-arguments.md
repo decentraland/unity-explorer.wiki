@@ -124,7 +124,7 @@ decentraland://?flag-name=value&other-flag=true
 
 **Usage:**
 ```
---position=100,100
+--position 100,100
 ```
 
 ---

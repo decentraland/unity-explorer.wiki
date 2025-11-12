@@ -202,7 +202,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---self-preview-builder-collections=collection1,collection2
+--self-preview-builder-collections collection1,collection2
 ```
 
 ---
@@ -270,7 +270,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---creator-hub-bin-path=/path/to/creator-hub
+--creator-hub-bin-path /path/to/creator-hub
 ```
 
 ---
@@ -281,7 +281,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---use-log-matrix=/path/to/log-matrix.txt
+--use-log-matrix /path/to/log-matrix.txt
 ```
 
 ---
@@ -342,7 +342,7 @@ More detailed instructions on how to test can be found in the description of rel
 
 **Usage:**
 ```
---launcher_anonymous_id=user123
+--launcher_anonymous_id user123
 ```
 
 ---

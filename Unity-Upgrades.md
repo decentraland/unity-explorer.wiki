@@ -18,7 +18,7 @@ The workflow lives here:
 
 https://github.com/decentraland/unity-explorer/actions/workflows/build-game-ci-image.yml
 
----
+
 
 ## How the Workflow Works
 
@@ -31,7 +31,7 @@ The workflow:
 
 These images can then be referenced by CI jobs exactly like standard Game-CI images.
 
----
+
 
 ## Image Naming Convention
 
@@ -44,7 +44,7 @@ Example:
 
 ghcr.io/decentraland/unityci-editor:ubuntu-6000.2.14f1-linux-il2cpp-3.2.0
 
----
+
 
 ## Running the Workflow Manually
 
@@ -92,7 +92,7 @@ This is required due to:
 - Unity editor install requirements
 - Build memory usage
 
----
+
 
 ## Using the Image in CI
 

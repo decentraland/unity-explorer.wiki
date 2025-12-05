@@ -16,12 +16,13 @@ This is the high-level steps that must be followed:
 ## 1. Create the protobuf definition in [Decentraland's SDK protocol](https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components)
 
 1. Create the protobuf definition inside https://github.com/decentraland/protocol/tree/main/proto/decentraland/sdk/components
-2. Create a PR with the news changes
+2. Create a PR with the new changes
 
 > **_NOTE:_**  After creating the PR, a GitHub Bot will comment with the package link to test the PR. You can use that link for testing in the following steps
 
 Things to take into account
 - We are using proto 3, so all the definition of the proto must compile with their [syntax](https://developers.google.com/protocol-buffers/docs/proto3/)
+- Be VERY mindful of the fields and types you create in the Protobuf Message, due to retro-compatibility standards we can never rename or modify any field of an already released Protobuf message (AKA if you are still working on your PRs then you can keep changing stuff, although you will be forced to change the other 2 repo PRs as well fo course), as that will break scenes that are already deployed and create conflicts in the SDK and Explorer... if at some point we really need to "update" an already released component field, we should create a new field and somehow flag the old one as deprecated...
 - We have some common types that cannot be recreated
 - The proto should have the basic definition
 - You must add the following code to enumerate the component with a **unique** ID

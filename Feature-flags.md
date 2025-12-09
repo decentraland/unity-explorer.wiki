@@ -116,3 +116,32 @@ public void DoJsonStuff()
     // Do your feature stuff
 }
 ```
+
+## Temporal loading screen tips
+The FF `alfa-temporal-loading-screen-tip` has a `main` variant that allows to enable/disable some loading screens based on the current date/time.
+A configuration example could be the following:
+```JSON
+{
+    "displayed": [
+        {
+            "name": "Summer Sale",
+            "startDate": "2024-06-01",
+            "endDate": "2024-08-31"
+        },
+        {
+            "name": "Help Center"
+        },
+        {
+            "name": "Holiday Special",
+            "startDate": "2024-12-01",
+            "endDate": "2024-12-25T12:34"
+        }
+    ]
+}
+```
+Notice that:
+
+1. not specifying the dates means "always active"
+2. dates only are valid (time will be 00:00:00)
+3. dates with time are also valid
+4. dates must be in ISO format and expressed in UTC

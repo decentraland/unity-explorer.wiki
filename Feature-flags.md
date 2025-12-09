@@ -145,3 +145,4 @@ Notice that:
 2. dates only are valid (time will be 00:00:00)
 3. dates with time are also valid
 4. dates must be in ISO format and expressed in UTC
+5. both date bounds must be specified or the config won't be temporal

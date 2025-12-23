@@ -58,7 +58,7 @@ flowchart TD
 
 https://github.com/user-attachments/assets/a7df88bf-b0e4-4049-9aee-b457ab19bd0b
 
-### Relevant cod
+### Relevant code elements
 
 #### 1. New Component: `ResolvedVisibilityComponent`
 

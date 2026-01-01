@@ -119,13 +119,26 @@ After the C# code for the protobuf component was generated, one or more systems 
 - Create a PLUGIN file at https://github.com/decentraland/unity-explorer/tree/dev/Explorer/Assets/DCL/PluginSystem/World to INJECT your Systems in that code
     - Your Plugin has to be instantiated at https://github.com/decentraland/unity-explorer/blob/dev/Explorer/Assets/DCL/Infrastructure/Global/StaticContainer.cs#L254~L280 along with the other Scene Plugins (not GLOBAL)
 
-As a general guideline this must be implemented:
+#### As a general guideline this must be implemented:
 - Relevant functionalities for the new component
     - Custom non-sdk `struct` components (can be empty) are normally used to change the state of the entity
     - If `IsDirty` needs to be relied upon, for the case of the scene modifying the component values in runtime and reacting to that: then the `IsDirty` reset handling can either be manual in your systems OR by injecting `ResetDirtyFlagSystem<PBYourComponent>.InjectToWorld(ref builder)` in your Plugin.
 - Cleanup of the component
     - SDK component removal
     - Scene unloading (`IFinalizeWorldSystem` implementation)
+- Pausing of component functionality if the scene is not current or player leaves/re-enters the scene:
+    - Usage of `ISceneStateProvider.IsCurrent` to escape the `Update()` of the system
+    - (more complex and powerful) Usage of `ISceneIsCurrentListener` to listen to the moments the user enters/exits the scene
+
+#### "Perfect implementation" checks before shipping (specially for big implementations):
+- Systems separation if system is too big
+- If using Promises: need `TryGet()` or can just get `Result`?
+- Use `ListPool` or `ComponentPool` when possible
+- Less "intention" components as possible, try to infer from existence/lack of component on Entity
+- Use `UpdateGroup` and Systems Update Order (`UpdateBefore` & `UpdateAfter` attributes)
+- Make sure scene feature doesn't run when it's not the current scene
+- Test coverage if possible
+- Allocations optimization
 
 ## 4. Create SDK example test-scene
 

@@ -153,7 +153,9 @@ This step is important because it allows creators (like the Content Team itself)
     * Update the `scene.json` file -> `"name"` property + `"title"` property + `"base"` and `"parcels"` coordinate properties
 3. Go to the root of the repo and run `npm i` and then `npm run check-parcels` to confirm there is no coordinates conflict between your new test scene and a previously existent one (that also updates the `dcl-workspace.json` file)
 4. Return to the root of your test scene and install an SDK version that contains the new component, for example if you are still working on an SDK branch with the component, the package is the one exposed in the js-sdl-toolchain PR, like `npm install "https://sdk-team-cdn.decentraland.org/@dcl/js-sdk-toolchain/branch/feat/trigger-area-components/dcl-sdk-7.10.1-17412673762.commit-72cc7b1.tgz"`
-    * After that, your IDE should recognize the new component when imported from `'@dcl/sdk/ecs'` and you should be able to use it in your code without compilation errors
+    * After that, your IDE should recognize the new component when imported from `'@dcl/sdk/ecs'` and you should be able to use it in your 
+code without compilation errors
+    * NOTE: If the change you did to the protocol/sdk involves changing the API for global functions you may need to use the `--save` parameter when installing the test package like: `npm install --save "https://sdk-team-cdn.decentraland.org/@dcl/js-sdk-toolchain/branch/feat/move-player-to-duration-field/dcl-sdk-7.17.1-20757258908.commit-16f1a78.tgz"`
 5. run your scene to confirm there are no compilation errors (`npm run start -- --explorer-alpha`)
 6. Code your test scene making use of the new component (`index.ts` and whatever extra scripts you need) 
 7. Make sure to remove unneeded files like `/models`, etc. if your scene doesn't use them (`/images/scene-thumbnail.png` must be kept)

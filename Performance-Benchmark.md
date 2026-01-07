@@ -338,6 +338,8 @@ Labels are extracted from TestFixture URL arguments:
 - Baseline marked with "baseline" label
 - Percentage annotations colored by threshold category
 
+[Example PDF](https://github.com/user-attachments/files/24467723/Benchmark.report.example.pdf)
+
 ### GitHub Summary (Markdown)
 
 The GitHub summary uses emoji indicators:

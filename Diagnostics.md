@@ -40,3 +40,11 @@ The current implementation (`SceneExceptionsHandler`) provides a tolerance for e
 
 # Debug Utilities
 TODO
+
+# Enable reports to Sentry on development branches
+
+If you need errors/crash reporting on development branches, Sentry is disabled by default. In order to enable it, you need to run manually the [unity-build workflow](https://github.com/decentraland/unity-explorer/actions/workflows/build-unitycloud.yml) with sentry **enabled** selecting your target branch.
+You will be able to see reports on: https://decentraland.sentry.io/issues/?environment=development&project=4510719707250688&query=&referrer=issue-list&statsPeriod=24h
+
+<img width="345" height="652" alt="Screenshot 2026-01-21 at 10 39 23" src="https://github.com/user-attachments/assets/16d70fde-4d70-4a55-8079-9e2d062db347" />
+

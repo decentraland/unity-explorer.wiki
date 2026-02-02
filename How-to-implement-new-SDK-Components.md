@@ -77,6 +77,15 @@ For the branch PR to be approved and functional you will also need to:
 
 After that is done, the GitHub Bot comment in the PR will expose a test package so that you install that in your test scene and be able to use the new component from the SDK in the scene (see [this wiki page](https://github.com/decentraland/unity-explorer/wiki/How-to-connect-to-a-local-scene-(Unity-Editor---Custom-Build---Latest-Released-Build)) on setting up a local scene and running it)
 
+### LWW (Last Write Wins) and Grow-only sets component results
+In general, a component result is a component that the client applies to the entity so that the scene can read its state. For this component there are two versions:
+1. lww
+   - the component can be overwritten and the scene will read only its last state
+2. grow-only set
+   - this component holds the history of every write in an array (a SDK helper could be useful to implement in order to let the creators avoid the boiler plate. See `videoEvents` or `assetLoad` as reference)
+
+**IMPORTANT**: In order to implement a grow-only result component, you will need to list its name inside the file `scripts/protocol-buffer-generation/generateIndex.ts` in the `GROWN_ONLY_COMPONENTS` array.
+
 ## 3. Generate the new protobuf C# code in unity-explorer
 
 To generate the C# code from the protobuf files that come from the protocol, go to the [`scripts`](https://github.com/decentraland/unity-explorer/tree/dev/scripts) path in the root of the unity-explorer repository. And execute the following commands:

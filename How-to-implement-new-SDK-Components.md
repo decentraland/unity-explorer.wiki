@@ -31,7 +31,7 @@ import "common/id.proto";
 option (ecs_component_id) = 1100;
 ```
 
-> **_NOTE:_**  With the repo cloned locally you can run `make list-components-ids` and `make check-component-id ID=xxx` to make sure your component is using a **unique id**.
+> **_NOTE:_**  With the repo cloned locally you can run `make list-components-ids` and `make check-component-id ID=xxx` to make sure your component is using a **unique id**. On Windows you can run this isntead `bash -c "grep -rh 'option (common\.ecs_component_id)' proto/ --include='*.proto' | sed -E 's/.*= ([0-9]+);/\1/' | sort -n | nl"`
 
 Example of .proto:
 ```

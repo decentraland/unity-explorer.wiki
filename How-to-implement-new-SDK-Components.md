@@ -22,16 +22,18 @@ This is the high-level steps that must be followed:
 
 Things to take into account
 - We are using proto 3, so all the definition of the proto must compile with their [syntax](https://developers.google.com/protocol-buffers/docs/proto3/)
-- Be VERY mindful of the fields and types you create in the Protobuf Message, due to retro-compatibility standards we can never rename or modify any field of an already released Protobuf message (AKA if you are still working on your PRs then you can keep changing stuff, although you will be forced to change the other 2 repo PRs as well fo course), as that will break scenes that are already deployed and create conflicts in the SDK and Explorer... if at some point we really need to "update" an already released component field, we should create a new field and somehow flag the old one as deprecated...
+- Be VERY mindful of the fields and types you create in the Protobuf Message, due to retro-compatibility standards we can never rename or modify any field of an already released Protobuf message (AKA if you are still working on your PRs then you can keep changing stuff, although you will be forced to change the other 2 repo PRs as well fo course), as that will break scenes that are already deployed and create conflicts in the SDK and Explorer... if at some point we really need to "update" an already released component field, we should create a new field and flag the old one as deprecated ([example](https://github.com/decentraland/protocol/blob/ca94ea2baebb3ebbba6975e668dd5bec8fc96b64/proto/decentraland/sdk/components/animator.proto#L24)).
 - We have some common types that cannot be recreated
 - The proto should have the basic definition
-- You must add the following code to enumerate the component with a **unique** ID
+- You must add the following code to enumerate the component with a **UNIQUE** ID
 ```
 import "common/id.proto";
 option (ecs_component_id) = 1100;
 ```
 
 > **_NOTE:_**  With the repo cloned locally you can run `make list-components-ids` and `make check-component-id ID=xxx` to make sure your component is using a **unique id**. On Windows you can run this isntead `bash -c "grep -rh 'option (common\.ecs_component_id)' proto/ --include='*.proto' | sed -E 's/.*= ([0-9]+);/\1/' | sort -n | nl"`
+
+**_IMPORTANT:_**  New components going directly to `main` should have a `1xxx` ID. New components going to `experimental` should have a `2xxx` ID. DAO's Regenesis Labs (AKA Protocol Squad) experimental feature components will have a `3xxx` ID. This was defined to avoid ID conflicts when an experimental feature component is taken to `main`.
 
 Example of .proto:
 ```
@@ -77,14 +79,18 @@ For the branch PR to be approved and functional you will also need to:
 
 After that is done, the GitHub Bot comment in the PR will expose a test package so that you install that in your test scene and be able to use the new component from the SDK in the scene (see [this wiki page](https://github.com/decentraland/unity-explorer/wiki/How-to-connect-to-a-local-scene-(Unity-Editor---Custom-Build---Latest-Released-Build)) on setting up a local scene and running it)
 
-### LWW (Last Write Wins) and Grow-only sets component results
-In general, a component result is a component that the client applies to the entity so that the scene can read its state. For this component there are two versions:
-1. lww
+### Last-Write-Wins Component (LWW) and GrowOnly-Value-Set Component (GOVS)
+In general, any component will be defined by default to be a LWW, so that every update to it throught CRDT will overwrite the whole state of it for whoever reads it later.
+
+In some cases, specially for some "result components" populated by the Explorer, instead of a LWW, a less-used kind of CRDT component called GrowOnly-Value-Set is needed. That kind of component always holds a collection of all the previous states of the component. 
+
+Deeper and more detailed info on those 2 version of the CRDT components design can be found at the [ADR-117](https://adr.decentraland.org/adr/ADR-117), here are their main difference:
+1. Last-Write-Wins Component (LWW)
    - the component can be overwritten and the scene will read only its last state
-2. grow-only set
+2. GrowOnly-Value-Set Component (GOVS)
    - this component holds the history of every write in an array (a SDK helper could be useful to implement in order to let the creators avoid the boiler plate. See `videoEvents` or `assetLoad` as reference)
 
-**IMPORTANT**: In order to implement a grow-only result component, you will need to list its name inside the file `scripts/protocol-buffer-generation/generateIndex.ts` in the `GROWN_ONLY_COMPONENTS` array.
+**IMPORTANT**: In order to implement a grow-only-value result component, you will need to list its name inside the file `scripts/protocol-buffer-generation/generateIndex.ts` in the `GROWN_ONLY_COMPONENTS` array.
 
 ## 3. Generate the new protobuf C# code in unity-explorer
 
@@ -127,6 +133,9 @@ After the C# code for the protobuf component was generated, one or more systems 
 - Create a folder dedicated to the new component at https://github.com/decentraland/unity-explorer/tree/dev/Explorer/Assets/DCL/SDKComponents and implement the handling systems, components, etc. in there.
 - Create a PLUGIN file at https://github.com/decentraland/unity-explorer/tree/dev/Explorer/Assets/DCL/PluginSystem/World to INJECT your Systems in that code
     - Your Plugin has to be instantiated at https://github.com/decentraland/unity-explorer/blob/dev/Explorer/Assets/DCL/Infrastructure/Global/StaticContainer.cs#L254~L280 along with the other Scene Plugins (not GLOBAL)
+
+#### Last-Write-Wins Component (LWW) vs GrowOnly-Value-Set Component (GOVS)
+If the Explorer needs to update the component through CRDT for the scene to be able to read its updated values, for LWW components the PUT command is used, but for GOVS components the APPEND command has to be used. Several "result component" systems can be checked as reference, like the [WriteEngineInfoSystem](https://github.com/decentraland/unity-explorer/blob/2a0267f1fcc212ac2dab247d39a5af7fb2a7df32/Explorer/Assets/DCL/Infrastructure/ECS/Unity/EngineInfo/WriteEngineInfoSystem.cs#L36-L44) for LWW and the [VideoEvensSystem](https://github.com/decentraland/unity-explorer/blob/2a0267f1fcc212ac2dab247d39a5af7fb2a7df32/Explorer/Assets/DCL/SDKComponents/MediaStream/Systems/VideoEventsSystem.cs#L55-L66) for GOVS.
 
 #### As a general guideline this must be implemented:
 - Relevant functionalities for the new component

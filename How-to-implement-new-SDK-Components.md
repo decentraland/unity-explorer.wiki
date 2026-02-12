@@ -33,7 +33,7 @@ option (ecs_component_id) = 1100;
 
 > **_NOTE:_**  With the repo cloned locally you can run `make list-components-ids` and `make check-component-id ID=xxx` to make sure your component is using a **unique id**. On Windows you can run this isntead `bash -c "grep -rh 'option (common\.ecs_component_id)' proto/ --include='*.proto' | sed -E 's/.*= ([0-9]+);/\1/' | sort -n | nl"`
 
-**_IMPORTANT:_**  New components going directly to `main` should have a `1xxx` ID. New components going to `experimental` should have a `2xxx` ID. DAO's Regenesis Labs (AKA Protocol Squad) experimental feature components will have a `3xxx` ID. This was defined to avoid ID conflicts when an experimental feature component is taken to `main`.
+**_IMPORTANT:_**  New components going directly to `main` should have a `12xx` ID (or cover the previous unused IDs). New components going to `experimental` should have a `14xx` ID. DAO's Regenesis Labs (AKA Protocol Squad) experimental feature components will have a `16xx` ID. This was defined to avoid ID conflicts when an experimental feature component is taken to `main`.
 
 Example of .proto:
 ```

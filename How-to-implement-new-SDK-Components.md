@@ -80,7 +80,7 @@ For the branch PR to be approved and functional you will also need to:
 After that is done, the GitHub Bot comment in the PR will expose a test package so that you install that in your test scene and be able to use the new component from the SDK in the scene (see [this wiki page](https://github.com/decentraland/unity-explorer/wiki/How-to-connect-to-a-local-scene-(Unity-Editor---Custom-Build---Latest-Released-Build)) on setting up a local scene and running it)
 
 ### Last-Write-Wins Component (LWW) and GrowOnly-Value-Set Component (GOVS)
-In general, any component will be defined by default to be a LWW, so that every update to it throught CRDT will overwrite the whole state of it for whoever reads it later.
+In general, any component will be defined by default to be a LWW, so that every update to it through CRDT will overwrite the whole state of it for whoever reads it later, if not specified or needed, always go for a LWW Component approach.
 
 In some cases, specially for some "result components" populated by the Explorer, instead of a LWW, a less-used kind of CRDT component called GrowOnly-Value-Set is needed. That kind of component always holds a collection of all the previous states of the component. 
 

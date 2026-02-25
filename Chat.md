@@ -1,5 +1,7 @@
 # Chat Architecture Overview
 
+> See also: [[Chat Emojis|Chat-Emojis]] | [[Chat History Storage|Chat-history-local-storage]]
+
 ## 1.) Purpose & Scope
 
 The chat system is designed as a modular, event-driven UI feature. Its design prioritizes a clear separation of concerns, testability, and scalability. This document outlines the architecture, core components, and development guidelines for contributing to the chat system.

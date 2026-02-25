@@ -100,6 +100,8 @@ In order to benefit from an asynchronous resolution there is a concept of `Promi
 - `Promise` is polled by a system each frame to check if it is resolved
 - Once `Promise` is consumed by the system that originated it, the `entity` is destroyed
 
+> For documentation on the third-party libraries used (ArchECS, ClearScript, Sentry), see [[Third-Party Libraries|Third-Party-Libraries]].
+
 # Dependencies management
 
 ## Plugins System

@@ -1,3 +1,5 @@
+> For the Plugins System architecture (how plugins and containers are structured), see [[Architecture Overview|Architecture-Overview#plugins-system]].
+
 # ArchECS
 
 For maximum performance we utilise [ArchECS](https://github.com/genaray/Arch) which is a high-performance C# based Archetype & Chunks [Entity Component System](https://www.wikiwand.com/en/Entity_component_system) (ECS) for game development and data-oriented programming.

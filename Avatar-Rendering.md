@@ -1,4 +1,6 @@
 
+> See also: [[Emotes]] | [[Skeleton Loading Animation|Skeleton-loading-animation]] | [[Avatar Animation for Demos|Avatar-animation-for-demos-using-Timeline]]
+
 This section describes how Avatar are structured in unity-explorer, and how we take advantage of a custom Avatar rendering technique for maximum performance.
 
 # Avatar structure

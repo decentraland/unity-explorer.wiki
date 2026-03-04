@@ -1,5 +1,7 @@
 # Unity Explorer
 
+> **Note:** The documentation has been migrated to the main repository. The canonical and most up-to-date version can be found at [docs/README.md](https://github.com/decentraland/unity-explorer/blob/dev/docs/README.md).
+
 Welcome to the official documentation for Unity Explorer — the Decentraland client built on Unity. This wiki covers architecture, development standards, feature guides, and tooling.
 
 ---
